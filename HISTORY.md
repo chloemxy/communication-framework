@@ -4,9 +4,24 @@ Every change to the site is recorded here, newest first. Each entry names the br
 what changed, why, and where it is deployed on Vercel (pushes to a branch make a
 Preview deployment; `master` is Production).
 
-## 2026-11-29 — Search: title, description, sitemap; libraries self-hosted
+## 2026-11-30 — Demo files no longer published
 
 Branch: `refresh-and-fixes` · Merged to `master` (Production)
+
+- **`presentation/demo-files/` taken off the site and out of the repo:** the Light Collective "Take Action"
+  doc, the TLC guide (Word and PDF), the UHN poster, `health-data-basics.docx` and `water-pill.html` are
+  removed from Git (`git rm --cached`) and the folder is now in `.gitignore`. The files stay on the
+  presenter's computer, so the talk's live demos still work from localhost and the offline copy. They remain
+  in older commits on GitHub; erasing them from history was considered and not done.
+- **Studio's `?demo=` modes fall back:** if a demo's file isn't there (as on prismcheck.org), the page reloads
+  as the ordinary Studio, without `?demo`, instead of showing an empty cropped demo layout. The four demo
+  slides that use them are all in the hidden Appendix, so nothing visible in the deck changes.
+- Tested on localhost: `?demo=edit` still opens the Take Action draft with the file present; with the TLC guide
+  renamed away, `?studio&demo=checks` reloaded as plain Studio.
+
+## 2026-11-29 — Search: title, description, sitemap; libraries self-hosted
+
+Branch: `refresh-and-fixes` · Merged to `master` in PR #75 (Production)
 
 - **Studio (`index.html`):** the tab title is now "PRISM Check — Plain Language & Communication Framework
   Checker" (it was "PRISM — Studio"), with a meta description, a canonical link to https://prismcheck.org/,
