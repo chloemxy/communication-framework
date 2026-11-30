@@ -1,0 +1,8 @@
+English language data for Tesseract (eng.traineddata, 4.0.0 best, integer model)
+
+Source: @tesseract.js-data/eng 1.0.0 (https://github.com/naptha/tessdata), packaged under the
+MIT License, from the Tesseract OCR project's tessdata_best
+(https://github.com/tesseract-ocr/tessdata_best), which is licensed under the
+Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+
+eng.traineddata.gz is an unmodified copy of the file served by jsDelivr.
