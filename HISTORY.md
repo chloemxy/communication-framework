@@ -6,7 +6,7 @@ Preview deployment; `master` is Production).
 
 ## 2026-11-30 — Demo files no longer published
 
-Branch: `refresh-and-fixes` · Merged to `master` (Production)
+Branch: `refresh-and-fixes` · Merged to `master` in PR #76 (Production)
 
 - **`presentation/demo-files/` taken off the site and out of the repo:** the Light Collective "Take Action"
   doc, the TLC guide (Word and PDF), the UHN poster, `health-data-basics.docx` and `water-pill.html` are
