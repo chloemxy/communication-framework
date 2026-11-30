@@ -7485,6 +7485,17 @@ document.addEventListener('dblclick', e => {
 });
 </script>
 <script>
+// The demo files are not published (they belong to other organisations; presentation/demo-files/ is
+// git-ignored and kept only on the presenter's computer). Where a demo's file is missing, as on the live
+// site, the page reloads as the ordinary Studio instead of a cropped, empty demo layout.
+{ const DEMO_FILE = { poster:'uhn-welcome-poster.png', edit:'Take_Action_LightCollective.docx',
+                      checks:'TLC_guide_v6_final.docx', frameworks:'Take_Action_LightCollective.docx' }[DEMO];
+  if(DEMO_FILE){
+    const leaveDemo = () => { const u = new URL(location.href); u.searchParams.delete('demo'); location.replace(u.href); };
+    fetch('presentation/demo-files/' + DEMO_FILE, { method:'HEAD', cache:'no-store' })
+      .then(r => { if(!r.ok) leaveDemo(); }, leaveDemo);
+  }
+}
 // DEMO MODE (?demo=frameworks), used by the talk deck: opens with the Take Action section loaded and
 // the Brief set to Patients + Handout, and shows only two panels side by side, the Frameworks list
 // (open) and the score cards. Nothing is read from or saved to this browser's stored work or theme.

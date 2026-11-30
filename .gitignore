@@ -7,3 +7,6 @@ Archive/
 # Remotion slide animations: dependencies and renders stay local
 video/node_modules/
 video/out/
+
+# Demo documents for the talk: other organisations' files, kept on the presenter's computer only, never published
+presentation/demo-files/
