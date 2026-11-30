@@ -6,7 +6,7 @@ Preview deployment; `master` is Production).
 
 ## 2026-11-29 — Search: title, description, sitemap; libraries self-hosted
 
-Branch: `refresh-and-fixes` · Merged to `master` (Production)
+Branch: `refresh-and-fixes` · Merged to `master` in PR #75 (Production)
 
 - **Studio (`index.html`):** the tab title is now "PRISM Check — Plain Language & Communication Framework
   Checker" (it was "PRISM — Studio"), with a meta description, a canonical link to https://prismcheck.org/,
