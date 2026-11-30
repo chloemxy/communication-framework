@@ -27,5 +27,16 @@ The following belong to their owners, and neither license above applies to them:
 - The video on slide 3, which is embedded from YouTube and is not part of this
   repository.
 
-Libraries and fonts load from public CDNs when the site runs and are not part of
-this repository. Each one keeps its own license.
+THIRD-PARTY CODE AND FONTS IN THIS REPOSITORY
+These keep their own licenses, included next to them:
+
+- vendor/mammoth-1.6.0/: Mammoth, (c) 2013 Michael Williamson, BSD 2-Clause.
+- vendor/pdfjs-3.11.174/: PDF.js, (c) 2023 Mozilla Foundation, Apache 2.0.
+- vendor/tesseract-5.1.1/ and vendor/tesseract-core-5.1.1/: Tesseract.js and
+  its core, Apache 2.0.
+- vendor/tesseract-eng-4.0.0_best_int/: English language data for Tesseract,
+  Apache 2.0 (packaged under MIT).
+- fonts/: Public Sans, Source Serif 4 and Newsreader, SIL Open Font License
+  (fonts/OFL.txt).
+
+The site loads no code or fonts from third-party servers.

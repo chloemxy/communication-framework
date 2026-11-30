@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+# Demo documents, slide images and working files: other people's material, kept out of search results
+Disallow: /presentation/demo-files/
+Disallow: /presentation/img/
+Disallow: /design/
+Disallow: /handoff/
+Disallow: /docs/
+Disallow: /Archive/
+Disallow: /A_Charter_for_Accountable_Use_of_AI-Canadian_Healthcare.pdf
+
+Sitemap: https://prismcheck.org/sitemap.xml

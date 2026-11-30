@@ -4,6 +4,34 @@ Every change to the site is recorded here, newest first. Each entry names the br
 what changed, why, and where it is deployed on Vercel (pushes to a branch make a
 Preview deployment; `master` is Production).
 
+## 2026-11-29 — Search: title, description, sitemap; libraries self-hosted
+
+Branch: `refresh-and-fixes` · Merged to `master` (Production)
+
+- **Studio (`index.html`):** the tab title is now "PRISM Check — Plain Language & Communication Framework
+  Checker" (it was "PRISM — Studio"), with a meta description, a canonical link to https://prismcheck.org/,
+  Open Graph tags for link previews, and schema.org `WebApplication` data that names the site "PRISM Check"
+  and lists "PRISM language check" and "PRISM communication framework" as other names. The goal is for
+  Google searches like "prism check", "prism language check" or "prism communication framework" to land
+  here. Switching between Studio and Compass in the site bar still sets the short in-app titles.
+- **New `robots.txt` and `sitemap.xml`** at the site root. The sitemap lists only the home page, so search
+  weight goes to prismcheck.org itself; the Framework Compass and the talk are left as they were.
+- **Other people's files kept out of search:** `robots.txt` asks search engines to skip
+  `/presentation/demo-files/`, `/presentation/img/`, `/design/`, `/handoff/`, `/docs/`, `/Archive/` and the
+  Canadian AI charter PDF. They still load on the slides; they just aren't listed in search results.
+- **Word and PDF readers served from our own site:** Mammoth 1.6.0 and PDF.js 3.11.174 (with its worker) now
+  load from a new `/vendor/` folder in place of cdnjs.cloudflare.com, so opening Studio no longer sends a
+  visitor's IP address to Cloudflare. Same versions, unmodified; each folder holds its license, and `NOTICE`
+  lists them. Tested: a .docx and a .pdf both open in Studio with no requests to cdnjs.
+- **Image text reader served from our own site:** Tesseract.js 5.1.1, its core (the two LSTM builds, with and
+  without SIMD) and the English data (4.0.0 best, integer) now load from `/vendor/` in place of jsDelivr,
+  about 11 MB in all. The main script is byte-identical, so its integrity check is unchanged. The paths are
+  full URLs because the worker resolves them from its own location. Tested on the UHN poster with the
+  language cache cleared: the server log shows every file coming from `/vendor/`, and the text reads as
+  before. The site now loads no code or fonts from third-party servers.
+- **Still to do by hand:** add prismcheck.org in Google Search Console, submit the sitemap and request
+  indexing.
+
 ## 2026-11-27 — Fonts served from our own site
 
 Branch: `refresh-and-fixes` · Merged to `master` in PR #74 (Production)

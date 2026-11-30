@@ -5,7 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>(function(){var m=location.search.match(/[?&]demo=([a-z]+)/);if(m){document.documentElement.classList.add('demo-'+m[1]);return}var t;try{t=localStorage.getItem('pea.theme')}catch(e){}if(t!=='light')document.documentElement.setAttribute('data-theme','dark')})()</script>
-<title>PRISM — Studio</title>
+<title>PRISM Check — Plain Language &amp; Communication Framework Checker</title>
+<meta name="description" content="Check health writing against 14 communication frameworks, including plain language and reading level. Free, runs in your browser, your text stays private.">
+<link rel="canonical" href="https://prismcheck.org/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PRISM Check">
+<meta property="og:url" content="https://prismcheck.org/">
+<meta property="og:title" content="PRISM Check — Plain Language &amp; Communication Framework Checker">
+<meta property="og:description" content="Check health writing against 14 communication frameworks, including plain language and reading level. Free, runs in your browser, your text stays private.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PRISM Check",
+  "alternateName": ["PRISM", "PRISM language check", "PRISM communication framework", "PRISM plain language checker"],
+  "url": "https://prismcheck.org/",
+  "description": "Check health writing against 14 communication frameworks, including plain language and reading level. Free, runs in your browser, your text stays private.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "keywords": "plain language checker, language check, communication framework, health literacy, reading level, patient education"
+}
+</script>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="design-system.css?v=20261116a">
 <script src="theme-switch.js?v=20261019e" defer></script>
@@ -14,8 +37,8 @@
 <script src="intro.js?v=20261127a" defer></script>
 <script src="drag-scroll.js?v=20261116b" defer></script>
 <script src="plan.js?v=20261027a" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="vendor/mammoth-1.6.0/mammoth.browser.min.js"></script>
+<script src="vendor/pdfjs-3.11.174/pdf.min.js"></script>
 <style>
 /* Studio page layout. Tokens (colour roles, type, space, radius, shadow) and the shared
    components (.btn, .rate-b, .seg, .tag, #tip, dialog, theme switch) come from
@@ -3833,7 +3856,7 @@ async function openPdf(entry){
     warnBanner('<b>'+escapeHtml(entry.name)+'</b> — the PDF renderer could not load (no network?). Export the text from your design file instead, or paste the copy into a text material.');
     return;
   }
-  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdfjs-3.11.174/pdf.worker.min.js';
   try {
     const doc = await pdfjsLib.getDocument({ data: entry.pdfData.slice(0) }).promise;
     if(entry.id !== activeFileId || !visualOn) return;      // you moved on while it loaded
@@ -4101,12 +4124,15 @@ function vmZoomFit(){ vmZoom = null; vmApplyZoom(); }
 // Tesseract.js, pinned and integrity-checked, loaded the first time it is needed. One worker is reused.
 // The result is evidence of words only: it fills "Text the tool read", which the person checks and corrects.
 // ════════════════════════════════════════
-const OCR_LIB = { src:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',
+// Served from our own /vendor/ folder (no third-party CDN). Full URLs, because the worker resolves
+// paths from its own location, not the page's.
+const OCR_BASE = new URL('vendor/', location.href).href;
+const OCR_LIB = { src: OCR_BASE + 'tesseract-5.1.1/tesseract.min.js',
                   sri:'sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F' };
 const OCR_PATHS = {
-  workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',
-  corePath:  'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1',
-  langPath:  'https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int',
+  workerPath: OCR_BASE + 'tesseract-5.1.1/worker.min.js',
+  corePath:   OCR_BASE + 'tesseract-core-5.1.1',
+  langPath:   OCR_BASE + 'tesseract-eng-4.0.0_best_int',
 };
 const OCR_MAX_PDF_PAGES = 3;
 let ocrLibP = null, ocrWorkerP = null, ocrOnProgress = null;
