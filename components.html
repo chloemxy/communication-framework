@@ -8,7 +8,7 @@
 <script>(function(){var t;try{t=localStorage.getItem('pea.theme')}catch(e){}if(t!=='light')document.documentElement.setAttribute('data-theme','dark')})()</script>
 <title>Components — PRISM</title>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="design-system.css?v=20261202j">
+<link rel="stylesheet" href="design-system.css?v=20261202k">
 <script src="site-menu.js?v=20261202j" defer></script>
 <script src="theme-switch.js?v=20261202k" defer></script>
 <script src="motion.js?v=20261019c" defer></script>
@@ -74,6 +74,8 @@
   <section class="ds-sec" id="type">
     <h2>Type</h2>
     <p>Seven treatments, two weights. Interface is Public Sans, the document is Source Serif 4.</p>
+    <h3 class="ds-sub">.title: a bar, panel or canvas title. .pop-title is the same look inside a popover.</h3>
+    <div class="ds-stage"><h2 class="title">Material</h2></div>
     <div class="ds-stage">
       <div class="stack gap-tight"><div class="t-display">Display, 24 over 600</div><div class="ds-val">--fs-2xl · --fw-strong · --lh-tight</div></div>
       <div class="stack gap-tight" style="margin-top:var(--sp-4)"><div class="t-heading">Heading, 20 over 600</div><div class="ds-val">--fs-lg · --fw-strong · --lh-heading</div></div>
@@ -122,6 +124,8 @@
     <p>One component, three variants, one 32px height. One primary per region. Labels are verbs.</p>
     <div class="ds-stage">
       <div class="row row-wrap"><button class="btn btn-primary" type="button">Save</button><button class="btn btn-secondary" type="button">Export</button><button class="btn btn-quiet" type="button">Clear</button><button class="btn btn-quiet btn-icon" type="button" aria-label="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#close"/></svg></button><button class="btn btn-secondary" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#upload"/></svg>Upload</button></div>
+      <h3 class="ds-sub">Other button forms: .row-btn (a whole row that opens), .link-btn (reads as a link), .btn-dot (round number)</h3>
+      <div class="row row-wrap gap-group"><button class="row-btn" type="button" style="padding:var(--sp-2)">Whole row opens a card</button><button class="link-btn" type="button">or change the text colour</button><button class="btn-dot is-fail" type="button" aria-label="Line 1">1</button><button class="btn-dot is-pass" type="button" aria-label="Line 2">2</button></div>
       <h3 class="ds-sub">States</h3>
       <div class="row row-wrap"><button class="btn btn-primary" type="button" disabled>Disabled</button><button class="btn btn-secondary" type="button" disabled>Disabled</button><button class="btn btn-quiet" type="button" disabled>Disabled</button><button class="btn btn-secondary on" type="button" aria-pressed="true">Pressed</button></div>
     </div>
@@ -153,7 +157,9 @@
       <input class="field" type="text" placeholder="Name this version" aria-label="Name this version">
       <select class="field" aria-label="Audience"><option>General public</option><option>Older adults</option></select>
       <textarea class="field" rows="3" placeholder="Notes for the brief" aria-label="Notes"></textarea>
+      <input class="field field-code" type="text" value="#1D4F91" maxlength="7" aria-label="Colour code">
     </div>
+    <p><code>.field-code</code> is the short form for a hex colour. An editable line of text in a card takes <code>class="input"</code> for the same border and radius.</p>
   </section>
 
   <section class="ds-sec" id="surfaces">
