@@ -1,7 +1,7 @@
 /* Dark mode toggle. Shared by every page; no dependencies.
  *
- * The site is dark by default (it does not follow the OS setting). One theme button in the
- * site bar switches dark mode on and off; the choice is saved in localStorage 'pea.theme'.
+ * The site is dark by default (it does not follow the OS setting). One item in the site
+ * menu (burger button) switches dark mode on and off; the choice is saved in localStorage 'pea.theme'.
  *
  * 1. Inline this snippet in <head> right after the two <meta> tags, BEFORE any stylesheet,
  *    so the first paint already has the chosen theme (no flash):
@@ -11,10 +11,10 @@
  *    Then design-system.css, and <script src="theme-switch.js" defer></script>.
  *
  * 2. Markup (in the site bar). Visible from the start, so an old cached copy of this file can't
- *    leave it hidden. The icon shows at 600px and below; the word stays the accessible name.
+ *    leave it hidden. In the site menu it is a plain item: the label names the mode it switches to.
  *
  *    <button type="button" class="btn btn-quiet theme-toggle" data-theme-toggle aria-pressed="false" title="Dark mode">
- *      <svg class="ts-ico" …aria-hidden="true" focusable="false">…</svg><span class="ts-lbl">Dark</span></button>
+ *      <svg class="ts-ico" …aria-hidden="true" focusable="false">…</svg><span class="ts-lbl">Dark mode</span></button>   (the icon is optional)
  *
  * Switching adds .theme-switching to <html> for two frames, which turns transitions off
  * (design-system.css), so colours flip at once instead of cross-fading.
@@ -35,7 +35,7 @@
       b.hidden = false;
       b.removeAttribute('aria-pressed');
       b.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
-      if(lbl) lbl.textContent = dark ? 'Light' : 'Dark';
+      if(lbl) lbl.textContent = dark ? 'Light mode' : 'Dark mode';
       if(ico) ico.innerHTML = ICON(dark ? 'sun' : 'moon');
     }
   }
@@ -71,6 +71,7 @@
     root.classList.add('theme-reveal');
     var applied = false, once = function(){ if(!applied){ applied = true; apply(next, true); } };
     var vt = document.startViewTransition(once);
+    if(vt.ready) vt.ready.catch(function(){});   // a skipped transition is fine: the theme still switches
     var done = function(){ root.classList.remove('theme-reveal'); };
     vt.finished.then(done, done);
     // backstop: a page that isn't painting never runs the transition; switch at once instead

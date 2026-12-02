@@ -4,6 +4,15 @@ Every change to the site is recorded here, newest first. Each entry names the br
 what changed, why, and where it is deployed on Vercel (pushes to a branch make a
 Preview deployment; `master` is Production).
 
+## 2026-12-02 — Burger menu: one place for the pages, What's new, theme and Clear all
+
+Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+
+- **Site bar cleaned up:** it now holds the logo, the page's own controls (mode toggle, What to do), the Private note and one burger button. The Studio / Framework Compass / About tabs, the Clear all button, the corner What's new pill and the theme toggle are gone from view.
+- **The menu** (new global `.site-menu`, `site-menu.js`): Studio, Framework Compass, About, then What's new and Dark / Light mode, then Clear all after a divider. It opens under the button, closes on a choice, Escape or a click outside, and arrow keys move through it. What's new opens as a panel under the button, and a dot on the burger shows unseen updates.
+- **Clear all** lives at the bottom of the menu, not in the Material panel: the Material panel already has a Clear that removes only the material.
+- The Compass and Components pages use the same menu. The front-door animation now lands on the chosen mode in the bar, since the Studio tab is gone.
+
 ## 2026-12-02 — Layout primitives: rows, stacks and grids from the design system
 
 Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
