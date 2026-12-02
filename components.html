@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem('pea.theme')}catch(e){}if(t!=='light')document.documentElement.setAttribute('data-theme','dark')})()</script>
+<title>Components — PRISM</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="design-system.css?v=20261202h">
+<script src="theme-switch.js?v=20261019e" defer></script>
+<script src="motion.js?v=20261019c" defer></script>
+<style>
+  /* Page layout only: every component below is the real global one from design-system.css */
+  .ds{max-width:1040px;margin:0 auto;padding:var(--sp-8) var(--sp-5) var(--sp-12)}
+  .ds-head p{margin-top:var(--sp-1);color:var(--ink-2);max-width:var(--measure)}
+  .ds-toc{margin:var(--sp-4) 0 var(--sp-8)}
+  .ds-sec{margin-bottom:var(--sp-12);scroll-margin-top:var(--sp-8)}
+  .ds-sec > h2{padding-bottom:var(--sp-2);border-bottom:var(--w-hair) solid var(--rule)}
+  .ds-sec > p{margin-top:var(--sp-2);color:var(--ink-2);max-width:var(--measure)}
+  .ds-sub{margin:var(--sp-6) 0 var(--sp-2)}
+  .ds-name{font-size:var(--fs-xs);font-weight:var(--fw-strong);color:var(--ink)}
+  .ds-val{font-size:var(--fs-xs);color:var(--ink-2);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .ds-chip{height:var(--h-control-xl);border:var(--w-hair) solid var(--rule);border-radius:var(--radius-control)}
+  /* the box hangs in the margin so its text shares the heading's left edge */
+  .ds-stage{margin-left:calc(-1 * (var(--pad-card) + var(--w-hair)));padding:var(--pad-card);background:var(--sheet);border:var(--w-hair) solid var(--rule);border-radius:var(--radius-sheet)}
+  .ds-stage.is-desk{background:var(--desk)}
+  .ds-pop-stage{position:relative;min-height:var(--sp-12);padding:var(--pad-card)}
+  .ds-pop-stage .pop{position:static;display:block}
+  .ds-pop-stage .menu{display:flex}
+  .ds-bar{height:var(--sp-4);background:var(--ink);border-radius:var(--radius-xs)}
+  .ds-box{width:var(--h-control-xl);height:var(--h-control-xl);background:var(--sheet-2);border:var(--w-hair) solid var(--control-border)}
+  .ds-icon{display:flex;flex-direction:column;align-items:center;gap:var(--gap-row);padding:var(--sp-3) var(--sp-2);border:var(--w-hair) solid var(--rule);border-radius:var(--radius-control);background:var(--sheet);color:var(--ink)}
+  .ds-icon span{font-size:var(--fs-xs);color:var(--ink-2)}
+  .ds-code{font-family:ui-monospace,Consolas,monospace;font-size:var(--fs-xs);color:var(--ink-2);overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-bar">
+  <a class="site-name" href="index.html?intro" title="PRISM front door"><span class="sr-only">PRISM</span><span aria-hidden="true">PR<span class="hl-i">I</span>SM</span></a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="index.html">Studio</a>
+    <a href="framework-compass.html">Framework Compass</a>
+    <a href="components.html" aria-current="page">Components</a>
+  </nav>
+  <span class="bar-divider" aria-hidden="true"></span>
+  <button type="button" class="btn btn-quiet theme-toggle" data-theme-toggle aria-pressed="false" title="Dark mode"><svg class="icon ts-ico" aria-hidden="true" focusable="false"><use href="/icons.svg#moon"/></svg><span class="ts-lbl">Dark</span></button>
+</header>
+
+<main class="ds" id="main" tabindex="-1">
+  <div class="ds-head">
+    <h1>Components</h1>
+    <p>Everything the studio and Compass are built from. Each item is the real component from <code>design-system.css</code>, and every value is read live from a token, so this page cannot drift from the site. Switch the theme to check both.</p>
+  </div>
+  <nav class="ds-toc row row-wrap gap-tight" aria-label="On this page">
+    <a class="btn btn-secondary" href="#colour">Colour</a><a class="btn btn-secondary" href="#type">Type</a><a class="btn btn-secondary" href="#space">Space</a><a class="btn btn-secondary" href="#shape">Size and shape</a><a class="btn btn-secondary" href="#icons">Icons</a><a class="btn btn-secondary" href="#buttons">Buttons</a><a class="btn btn-secondary" href="#choice">Choice</a><a class="btn btn-secondary" href="#status">Status</a><a class="btn btn-secondary" href="#fields">Fields</a><a class="btn btn-secondary" href="#surfaces">Surfaces</a><a class="btn btn-secondary" href="#layout">Layout</a><a class="btn btn-secondary" href="#log">Log list</a><a class="btn btn-secondary" href="#lists">Lists</a>
+  </nav>
+
+  <section class="ds-sec" id="colour">
+    <h2>Colour</h2>
+    <p>Roles, never raw hex. Dark is designed, not inverted, so the same role names carry both themes.</p>
+    <h3 class="ds-sub">Surfaces and ink</h3>
+    <div class="grid" style="--min:var(--w-menu)" data-tokens="--desk,--sheet,--sheet-2,--rule,--ink,--ink-2,--control-border,--hover,--selected"></div>
+    <h3 class="ds-sub">Accent and status</h3>
+    <div class="grid" style="--min:var(--w-menu)" data-tokens="--brand,--on-brand,--form-blue,--highlighter,--pass,--pass-bg,--warn,--warn-bg,--fail,--fail-bg,--on-fail"></div>
+  </section>
+
+  <section class="ds-sec" id="type">
+    <h2>Type</h2>
+    <p>Seven treatments, two weights. Interface is Public Sans, the document is Source Serif 4.</p>
+    <div class="ds-stage">
+      <div class="stack gap-tight"><div class="t-display">Display, 24 over 600</div><div class="ds-val">--fs-2xl · --fw-strong · --lh-tight</div></div>
+      <div class="stack gap-tight" style="margin-top:var(--sp-4)"><div class="t-heading">Heading, 17 over 600</div><div class="ds-val">--fs-lg · --fw-strong · --lh-heading</div></div>
+      <div class="stack gap-tight" style="margin-top:var(--sp-4)"><div class="t-body">Body, 14 over 400. Plain words, short sentences.</div><div class="ds-val">--fs-sm · --fw-regular · --lh-ui</div></div>
+      <div class="stack gap-tight" style="margin-top:var(--sp-4)"><div class="t-body-strong">Body strong, 14 over 600</div><div class="ds-val">--fs-sm · --fw-strong</div></div>
+      <div class="stack gap-tight" style="margin-top:var(--sp-4)"><div class="t-caption">Caption, 13 over 400</div><div class="ds-val">--fs-xs · --fw-regular · --ink-2</div></div>
+      <div class="stack gap-tight" style="margin-top:var(--sp-4)"><div class="t-caption-strong">Caption strong, 13 over 600</div><div class="ds-val">--fs-xs · --fw-strong</div></div>
+      <div class="stack gap-tight" style="margin-top:var(--sp-4)"><div class="t-reading">Reading, 15 over 400 in the serif. Used only for the document itself.</div><div class="ds-val">--font-doc · --fs-md · --lh-reading</div></div>
+    </div>
+  </section>
+
+  <section class="ds-sec" id="space">
+    <h2>Space</h2>
+    <p>One scale for every gap and padding. Named jobs sit on top of it, so a change is made once.</p>
+    <h3 class="ds-sub">Scale</h3>
+    <div class="grid" style="--min:var(--w-menu)" id="space-scale"></div>
+    <h3 class="ds-sub">Named jobs</h3>
+    <div class="grid" style="--min:var(--w-menu)" data-tokens="--inset,--pad-control-x,--pad-field-x,--pad-menu,--pad-item,--pad-card,--pad-section,--gap-tight,--gap-row,--gap-group,--gap-block" data-kind="length"></div>
+  </section>
+
+  <section class="ds-sec" id="shape">
+    <h2>Size and shape</h2>
+    <h3 class="ds-sub">Radius</h3>
+    <div class="grid" style="--min:var(--w-menu)">
+      <div class="stack gap-tight"><div class="ds-box" style="border-radius:var(--radius-xs)"></div><div class="ds-name">--radius-xs</div><div class="ds-val">marks, meters, checkboxes</div></div>
+      <div class="stack gap-tight"><div class="ds-box" style="border-radius:var(--radius-control)"></div><div class="ds-name">--radius-control</div><div class="ds-val">buttons, fields, menus</div></div>
+      <div class="stack gap-tight"><div class="ds-box" style="border-radius:var(--radius-sheet)"></div><div class="ds-name">--radius-sheet</div><div class="ds-val">panels, cards, dialogs</div></div>
+      <div class="stack gap-tight"><div class="ds-box" style="border-radius:var(--radius-pill)"></div><div class="ds-name">--radius-pill</div><div class="ds-val">status tags only</div></div>
+    </div>
+    <h3 class="ds-sub">Control heights and widths</h3>
+    <div class="grid" style="--min:var(--w-menu)" data-tokens="--h-control-sm,--h-control,--h-control-lg,--h-control-xl,--h-bar,--w-hair,--w-mark,--w-bar,--w-popover,--w-menu,--w-dialog,--w-drawer,--measure" data-kind="length"></div>
+    <h3 class="ds-sub">Layers</h3>
+    <div class="grid" style="--min:var(--w-menu)" data-tokens="--z-raised,--z-sticky,--z-menu,--z-panel,--z-bar,--z-site-bar,--z-fab,--z-popover,--z-drawer,--z-tip,--z-skip" data-kind="plain"></div>
+    <h3 class="ds-sub">Motion</h3>
+    <div class="grid" style="--min:var(--w-menu)" data-tokens="--dur-quick,--dur,--dur-slow,--ease-out,--ease-move" data-kind="plain"></div>
+  </section>
+
+  <section class="ds-sec" id="icons">
+    <h2>Icons</h2>
+    <p>One sprite, <code>icons.svg</code>, on a 16 grid with a 1.5 stroke. They take the colour of the text around them. Sizes: <code>.icon</code> 16, <code>.icon-md</code> 20, <code>.icon-lg</code> 24.</p>
+    <div class="grid" style="--min:var(--w-menu)" id="icon-grid"></div>
+  </section>
+
+  <section class="ds-sec" id="buttons">
+    <h2>Buttons</h2>
+    <p>One component, three variants, one 32px height. One primary per region. Labels are verbs.</p>
+    <div class="ds-stage">
+      <div class="row row-wrap"><button class="btn btn-primary" type="button">Save</button><button class="btn btn-secondary" type="button">Export</button><button class="btn btn-quiet" type="button">Clear</button><button class="btn btn-quiet btn-icon" type="button" aria-label="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#close"/></svg></button><button class="btn btn-secondary" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#upload"/></svg>Upload</button></div>
+      <h3 class="ds-sub">States</h3>
+      <div class="row row-wrap"><button class="btn btn-primary" type="button" disabled>Disabled</button><button class="btn btn-secondary" type="button" disabled>Disabled</button><button class="btn btn-quiet" type="button" disabled>Disabled</button><button class="btn btn-secondary on" type="button" aria-pressed="true">Pressed</button></div>
+    </div>
+  </section>
+
+  <section class="ds-sec" id="choice">
+    <h2>Choice</h2>
+    <h3 class="ds-sub">Segmented control: one exclusive choice</h3>
+    <div class="ds-stage"><div class="seg" role="group" aria-label="Example"><button type="button" aria-pressed="true">Studio</button><button type="button" aria-pressed="false">Plan</button><button type="button" aria-pressed="false">Check</button></div></div>
+    <h3 class="ds-sub">Rating buttons: met, not met, not applicable</h3>
+    <div class="ds-stage"><div class="rate"><button class="rate-b on pos" type="button">Met</button><button class="rate-b on neg" type="button">Not met</button><button class="rate-b on neu" type="button">N/A</button><button class="rate-b sug pos" type="button">Suggested</button><button class="rate-b" type="button">Unrated</button></div></div>
+  </section>
+
+  <section class="ds-sec" id="status">
+    <h2>Status</h2>
+    <h3 class="ds-sub">Tags: always a word, never colour alone</h3>
+    <div class="ds-stage"><div class="row row-wrap"><span class="tag tag-pass">AA ready</span><span class="tag tag-warn">2 to check</span><span class="tag tag-fail">1 not met</span><span class="tag tag-info">New</span><span class="tag">55 words</span></div></div>
+    <h3 class="ds-sub">Notes</h3>
+    <div class="ds-stage"><div class="note note-pass">Everything here meets the target.</div><div class="note note-warn" style="margin-top:var(--sp-2)">Two items need a second look.</div><div class="note note-fail" style="margin-top:var(--sp-2)">This card needs a different brief.</div></div>
+    <h3 class="ds-sub">Meter and stat</h3>
+    <div class="ds-stage"><div class="meter-track"><div class="meter-fill is-pass" style="width:62%"></div></div>
+      <div class="stat-row"><div class="stat-cell"><div class="stat-v">4.2</div><div class="stat-k">words per sentence</div></div><div class="stat-cell"><div class="stat-v">11</div><div class="stat-k">sentences</div></div><div class="stat-cell"><div class="stat-v">55</div><div class="stat-k">words</div></div></div></div>
+  </section>
+
+  <section class="ds-sec" id="fields">
+    <h2>Fields</h2>
+    <p>Text input, select and textarea share one look. <code>.field</code> makes them fill the row.</p>
+    <div class="ds-stage" style="display:grid;gap:var(--gap-group);max-width:var(--w-dialog)">
+      <input class="field" type="text" placeholder="Name this version" aria-label="Name this version">
+      <select class="field" aria-label="Audience"><option>General public</option><option>Older adults</option></select>
+      <textarea class="field" rows="3" placeholder="Notes for the brief" aria-label="Notes"></textarea>
+    </div>
+  </section>
+
+  <section class="ds-sec" id="surfaces">
+    <h2>Surfaces</h2>
+    <p>Hairlines for things in the page, a shadow only for things that float.</p>
+    <h3 class="ds-sub">Sheet, floating</h3>
+    <div class="ds-stage is-desk"><div class="row row-wrap" style="align-items:stretch"><div class="sheet" style="padding:var(--pad-card);flex:1 1 200px">.sheet: a panel or card on the desk</div><div class="floating" style="padding:var(--pad-card);flex:1 1 200px">.floating: a menu or panel above the page</div></div></div>
+    <h3 class="ds-sub">Popover and menu</h3>
+    <div class="ds-stage ds-pop-stage is-desk"><div class="row row-wrap" style="align-items:flex-start">
+      <div class="pop pop-sm" style="position:static"><div class="pop-title">Popover</div><p class="t-caption" style="margin-top:var(--sp-1)">Opens under its button, closes on Esc.</p></div>
+      <div class="pop pop-fit menu menu-check" role="menu" style="position:static"><button class="btn btn-quiet" role="menuitemradio" aria-checked="true" type="button">All outputs</button><button class="btn btn-quiet" role="menuitemradio" aria-checked="false" type="button">Reports</button><button class="btn btn-quiet" role="menuitemradio" aria-checked="false" type="button">Handouts</button></div>
+    </div></div>
+    <h3 class="ds-sub">Panel header, drawer and dialog</h3>
+    <div class="ds-stage is-desk"><div class="sheet" style="max-width:var(--w-drawer)"><div class="panel-head"><span>History</span><button class="btn btn-quiet btn-icon" type="button" aria-label="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#close"/></svg></button></div><div style="padding:var(--pad-card)" class="t-caption">The same header sits in the History drawer.</div></div>
+      <div class="row row-wrap" style="margin-top:var(--sp-4)"><button class="btn btn-secondary" type="button" id="open-dialog">Open a dialog</button></div></div>
+    <h3 class="ds-sub">Disclosure and score-sheet rows</h3>
+    <div class="ds-stage"><details class="disclose"><summary>How it is scored</summary><p class="t-caption" style="margin-top:var(--sp-2)">The contents rise in as it opens.</p></details></div>
+  </section>
+
+  <section class="ds-sec" id="layout">
+    <h2>Layout</h2>
+    <p>Smart auto layout. Compose these in markup instead of writing flex or grid in a page. Space comes from <code>--gap</code> (8 by default); change it with a <code>.gap-*</code> class.</p>
+    <h3 class="ds-sub">.row: items in a line, centred, so an icon beside text lines up by default</h3>
+    <div class="ds-stage"><div class="row"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#lock"/></svg><span>Your work stays on this computer</span><span class="tag tag-pass push">Private</span></div></div>
+    <h3 class="ds-sub">.row-between and .row-wrap with .gap-tight</h3>
+    <div class="ds-stage"><div class="row row-between gap-group"><span class="t-body-strong">Contrast scan</span><button class="btn btn-secondary" type="button">Apply all</button></div>
+      <div class="row row-wrap gap-tight" style="margin-top:var(--gap-group)"><span class="tag">Plain language</span><span class="tag">Readability</span><span class="tag">CCI</span><span class="tag">PEMAT</span><span class="tag">WCAG</span></div></div>
+    <h3 class="ds-sub">.stack: one column</h3>
+    <div class="ds-stage"><div class="stack gap-tight" style="max-width:var(--w-menu)"><span class="t-caption-strong">Label</span><input class="field" type="text" aria-label="Example" placeholder="Value"><span class="t-caption">Helper text sits 4 below.</span></div></div>
+    <h3 class="ds-sub">.grid: equal columns that fill the width</h3>
+    <div class="ds-stage"><div class="grid gap-group" style="--min:var(--w-menu)"><div class="sheet" style="padding:var(--pad-card)">One</div><div class="sheet" style="padding:var(--pad-card)">Two</div><div class="sheet" style="padding:var(--pad-card)">Three</div></div></div>
+    <h3 class="ds-sub">Gap steps</h3>
+    <div class="ds-stage"><div class="grid" style="--min:var(--w-menu)"><div class="stack gap-tight"><span class="ds-name">.gap-tight</span><span class="ds-val">4</span></div><div class="stack gap-tight"><span class="ds-name">default</span><span class="ds-val">8, --gap-row</span></div><div class="stack gap-tight"><span class="ds-name">.gap-group</span><span class="ds-val">12</span></div><div class="stack gap-tight"><span class="ds-name">.gap-block</span><span class="ds-val">16</span></div><div class="stack gap-tight"><span class="ds-name">.gap-section</span><span class="ds-val">24</span></div></div></div>
+  </section>
+
+  <section class="ds-sec" id="log">
+    <h2>Log list</h2>
+    <p>Dated entries, as in What’s new. A tag and the date on one line, the sentence under them, all on one left edge.</p>
+    <div class="ds-stage"><ul class="log-list" style="max-width:var(--w-menu)">
+      <li class="log-item"><div class="row row-wrap gap-tight"><span class="tag tag-info">New</span><span class="log-date">Nov 29, 2026</span></div><p class="log-text">Search for “PRISM Check” and this site now comes up.</p></li>
+      <li class="log-item"><div class="row row-wrap gap-tight"><span class="tag">Improved</span><span class="log-date">Nov 27, 2026</span></div><p class="log-text">Fonts now load from this site instead of Google, for the same privacy reason.</p></li>
+    </ul></div>
+  </section>
+
+  <section class="ds-sec" id="lists">
+    <h2>Lists</h2>
+    <div class="ds-stage"><ol class="row-list has-num"><li value="1"><span class="row-num">1</span><div>The image has alt text.</div></li><li value="2"><span class="row-num">2</span><div>The alt text says what the image tells the reader.</div></li><li value="3"><span class="row-num">3</span><div>The alt text is 150 characters or fewer.</div></li></ol></div>
+  </section>
+</main>
+
+<dialog id="ds-dialog" style="margin:auto;width:min(var(--w-dialog),calc(100vw - 2 * var(--sp-4)));padding:0">
+  <div class="panel-head"><span>Dialog</span><button class="btn btn-quiet btn-icon" type="button" aria-label="Close" onclick="this.closest('dialog').close()"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#close"/></svg></button></div>
+  <div style="padding:var(--pad-card)"><p>A floating sheet over a scrim. The header is the same panel header.</p></div>
+</dialog>
+
+<script>
+(function(){
+  var root=document.documentElement, cs=function(){return getComputedStyle(root)};
+  function val(n){return cs().getPropertyValue(n).trim()}
+  document.querySelectorAll('[data-tokens]').forEach(function(g){
+    var kind=g.getAttribute('data-kind')||'colour';
+    g.getAttribute('data-tokens').split(',').forEach(function(n){
+      var c=document.createElement('div'); c.className='stack gap-tight';
+      var chip='';
+      if(kind==='colour') chip='<div class="ds-chip" style="background:var('+n+')"></div>';
+      else if(kind==='length') chip='<div class="ds-bar" style="width:min(100%,var('+n+'))"></div>';
+      c.innerHTML=chip+'<div class="ds-name">'+n+'</div><div class="ds-val" data-v="'+n+'"></div>';
+      g.appendChild(c);
+    });
+  });
+  var sc=document.getElementById('space-scale');
+  ['--sp-1','--sp-2','--sp-3','--sp-4','--sp-5','--sp-6','--sp-8','--sp-12'].forEach(function(n){
+    var c=document.createElement('div'); c.className='stack gap-tight';
+    c.innerHTML='<div class="ds-bar" style="width:var('+n+')"></div><div class="ds-name">'+n+'</div><div class="ds-val" data-v="'+n+'"></div>';
+    sc.appendChild(c);
+  });
+  function fill(){document.querySelectorAll('[data-v]').forEach(function(e){e.textContent=val(e.getAttribute('data-v'))})}
+  fill();
+  new MutationObserver(function(){requestAnimationFrame(fill)}).observe(root,{attributes:true,attributeFilter:['data-theme']});
+  var ig=document.getElementById('icon-grid');
+  ['chev-down','chev-right','lock','checklist','moon','sun','filter','sort','history','upload','text-edit','external','sparkle','close','check'].forEach(function(n){
+    var d=document.createElement('div'); d.className='ds-icon';
+    d.innerHTML='<svg class="icon icon-lg" aria-hidden="true" focusable="false"><use href="/icons.svg#'+n+'"/></svg><span>'+n+'</span>';
+    ig.appendChild(d);
+  });
+  document.getElementById('open-dialog').addEventListener('click',function(){document.getElementById('ds-dialog').showModal()});
+  document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})});
+})();
+</script>
+</body>
+</html>

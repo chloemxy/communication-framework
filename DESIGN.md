@@ -69,6 +69,37 @@ alone on the swipe. The wordmark carries `PRISM` as screen-reader text.
   choice is saved in `localStorage` (`pea.theme`) and applied as `data-theme="dark"` on `<html>`
   before first paint (no flash).
 
+## Tokens, components, icons: no raw values on a page
+
+- **Everything is a variable.** Font family (`--font-ui`, `--font-doc`), size (`--fs-*`), weight
+  (`--fw-regular`, `--fw-strong`), line height (`--lh-*`), colour roles, space (`--sp-*`, plus named jobs
+  `--pad-*` and `--gap-*`), control heights (`--h-control*`), line widths (`--w-hair`, `--w-mark`, `--w-bar`),
+  radius (`--radius-*`), layers (`--z-*`), motion (`--dur-*`, `--ease-*`) and shadows. A page stylesheet uses them
+  and never writes a raw px, hex, weight or z-index. If a value is missing, add a token to `design-system.css` first.
+- **The grid:** space comes from the 4px scale (`--sp-1` 4, 8, 12, 16, 20, 24, 32, 48); big blocks prefer the
+  8 steps. No 2, 6, 10 or 1px padding, margin or gap. Control heights are 24 (tag, segmented option, small
+  button), 32 (every control), 40 (touch) and 48 (the one big action). A segmented control is a 32px frame: 4px
+  inside, 24px options, its hairline drawn as an inset ring so it adds no height.
+- **Icon and text alignment:** an icon is a 16px frame (`.icon`, 20 and 24 for the larger steps) centred on the
+  text's line, never nudged by hand. A control beside the first line of text (checkbox, round icon) is centred on
+  that line with `calc((1lh - size) / 2)`. Offsets that line text up with other text (a hanging chip, a
+  right-aligned label) are calculated from the same padding and border tokens, never typed as a number.
+- **Layout primitives** (`design-system.css`, shown on `components.html`): compose `.row`, `.stack` and `.grid`
+  in markup instead of writing flex or grid in a page. `.row` centres items on the cross axis, so an icon beside
+  text lines up by default; modifiers `.row-wrap`, `.row-between`, `.row-top`, `.row-baseline`, `.row-stretch`;
+  gaps `.gap-tight` (4), default (8), `.gap-group` (12), `.gap-block` (16), `.gap-section` (24); items take
+  `.push`, `.fill`, `.no-shrink`. `.icon-label` pairs an icon with its text. Set `--min` on `.grid` for the
+  narrowest column.
+- **Global components** (in `design-system.css`, shown live on `components.html`): `.btn`, `.seg`, `.rate-b`,
+  `.tag`, `.note`, `.field`, `.pop` and `.menu`, `.panel-head`, `.drawer`, `dialog`, `.stat-*`, `.row-list`,
+  `.meter-*`, `details.disclose`, `.sheet` and `.floating`. A new look starts by composing these, not by writing
+  a new component in a page.
+- **Icons** come from one sprite, `icons.svg`: `<svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#name"/></svg>`.
+  16 grid, 1.5 stroke, colour from the surrounding text. Never paste a new inline `<svg>` icon into a page.
+- **Left to the page on purpose:** the front door (`intro.css`) and the talk (`presentation/`) keep their own
+  projected-size type scales and the artwork overlay colours; inline `style="display:none"` toggled by script;
+  colours that are the user's own data (swatches picked from their artwork).
+
 ## Alignment: one left edge
 
 - Every container (bar, panel, card, dialog, list) has **one left edge** for its text — the

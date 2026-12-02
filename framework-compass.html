@@ -8,7 +8,7 @@
 <script>(function(){var t;try{t=localStorage.getItem('pea.theme')}catch(e){}if(t!=='light')document.documentElement.setAttribute('data-theme','dark')})()</script>
 <title>Framework Compass — PRISM</title>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="design-system.css?v=20261116a">
+<link rel="stylesheet" href="design-system.css?v=20261202g">
 <script src="theme-switch.js?v=20261019e" defer></script>
 <script src="motion.js?v=20261019c" defer></script>
 <style>
@@ -19,11 +19,11 @@
   .compass:focus { outline: none; }
   .compass { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-5) var(--sp-12); }
   .compass-head { margin-bottom: var(--sp-6); }
-  .compass-head p { color: var(--ink-2); margin-top: var(--sp-1); max-width: 70ch; }
+  .compass-head p { color: var(--ink-2); margin-top: var(--sp-1); max-width:var(--measure); }
 
   .compass-tools { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; margin-bottom: var(--sp-6); }
   /* search and area filter stay pinned at the top while the list scrolls */
-  .compass-tools { position: sticky; top: 0; z-index: 5; background: var(--desk); padding: var(--sp-3) 0; border-bottom: 1px solid var(--rule); margin-bottom: var(--sp-5); }
+  .compass-tools { position: sticky; top: 0; z-index: 5; background: var(--desk); padding: var(--sp-3) 0; border-bottom: var(--w-hair) solid var(--rule); margin-bottom: var(--sp-5); }
   .compass-tools input, .compass-tools select { min-height: 36px; padding: 0 var(--sp-3); }
   .compass-tools input { flex: 1 1 240px; min-width: 0; }
   .compass-tools select { max-width: 100%; }
@@ -35,55 +35,51 @@
   .zone-title { margin-bottom: var(--sp-3); color: var(--ink); }
   .zone-list { list-style: none; overflow: hidden; }
 
-  .fw { padding: var(--sp-4) var(--inset); border-bottom: 1px solid var(--rule); scroll-margin-top: 88px; }
+  .fw { padding: var(--sp-4) var(--inset); border-bottom: var(--w-hair) solid var(--rule); scroll-margin-top: 88px; }
   .fw:last-child { border-bottom: none; }
   .fw[hidden] { display: none; }
   .fw:target { background: var(--sheet-2); box-shadow: inset 2px 0 0 var(--form-blue); }
   .fw-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-3); }
-  .fw-label { font-size: var(--fs-sm); font-weight: 600; color: var(--ink); }
+  .fw-label { font-size: var(--fs-sm); font-weight:var(--fw-strong); color: var(--ink); }
   .fw-name { font-size: var(--fs-xs); color: var(--ink-2); }
   /* output type: plain caption text, the same as the studio's Frameworks list (no status colour) */
   .fw-out { margin-left: auto; font-size: var(--fs-xs); color: var(--ink-2); white-space: nowrap; }
-  .fw-desc { margin-top: var(--sp-1); color: var(--ink); max-width: 70ch; }
+  .fw-desc { margin-top: var(--sp-1); color: var(--ink); max-width:var(--measure); }
   /* which canvas offers it, then the output type: one caption line */
   .fw-mode::after { content: '·'; margin-left: var(--sp-3); }
   /* Cut from the library: collapsed, after the zones */
   .cut { margin-top: var(--sp-6); }
   .cut ul { margin-top: var(--sp-2); }
-  .cut li { padding: var(--sp-2) 0; border-bottom: 1px solid var(--rule); }
+  .cut li { padding: var(--sp-2) 0; border-bottom: var(--w-hair) solid var(--rule); }
   .cut li:last-child { border-bottom: none; }
-  .cut p { font-size: var(--fs-xs); color: var(--ink-2); max-width: 70ch; }
+  .cut p { font-size: var(--fs-xs); color: var(--ink-2); max-width:var(--measure); }
   .fw-tags { display: flex; flex-wrap: wrap; gap: var(--sp-1); margin-top: var(--sp-2); }
-  .fw-utag { font-size: var(--fs-xs); font-weight: 400; line-height: 1.4; padding: 0 6px; border: 1px solid var(--rule); border-radius: var(--radius-control); color: var(--ink-2); background: var(--sheet); }
+  .fw-utag { font-size: var(--fs-xs); font-weight:var(--fw-regular); line-height:var(--lh-snug); padding: 0 var(--sp-2); border: var(--w-hair) solid var(--rule); border-radius: var(--radius-control); color: var(--ink-2); background: var(--sheet); }
   .fw-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-5); margin-top: var(--sp-1); }
-  .fw-source { display: inline-flex; align-items: center; gap: var(--sp-1); min-height: 32px; font-size: var(--fs-xs); font-weight: 600; }
-  .fw-source:focus-visible, details.disclose > summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+  .fw-source { display: inline-flex; align-items: center; gap: var(--sp-1); min-height:var(--h-control); font-size: var(--fs-xs); font-weight:var(--fw-strong); }
+  .fw-source:focus-visible, details.disclose > summary:focus-visible { outline: var(--w-mark) solid var(--focus-ring); outline-offset: 2px; }
   /* "How it’s scored" and "All references" are buttons in the row that never move; what they open
      appears full width under the row (the details elements live there, their own summaries hidden) */
-  .fw-disc { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 32px; font-size: var(--fs-xs); font-weight: 600; color: var(--ink-2); border-radius: var(--radius-control); }
-  .fw-disc::before { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform .12s; }
+  .fw-disc { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: var(--sp-2); min-height:var(--h-control); font-size: var(--fs-xs); font-weight:var(--fw-strong); color: var(--ink-2); border-radius: var(--radius-control); }
+  .fw-disc::before { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform var(--dur-quick); }
   .fw-disc[aria-expanded="true"]::before { transform: rotate(45deg); }
   .fw-disc:hover, .fw-disc[aria-expanded="true"] { color: var(--ink); }
-  .fw-disc:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+  .fw-disc:focus-visible { outline: var(--w-mark) solid var(--focus-ring); outline-offset: 2px; }
   .fw-panels > details > summary { display: none; }
 
   /* "How it's scored": facts, then the score sheet */
   .sc-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--sp-1) var(--sp-4); margin-top: var(--sp-2); }
-  .sc-facts dt { font-size: var(--fs-xs); font-weight: 600; color: var(--ink-2); }
+  .sc-facts dt { font-size: var(--fs-xs); font-weight:var(--fw-strong); color: var(--ink-2); }
   .sc-facts dd { font-size: var(--fs-xs); color: var(--ink); overflow-wrap: anywhere; }
-  .sc-note { font-size: var(--fs-xs); color: var(--ink-2); margin-top: var(--sp-3); max-width: 70ch; }
+  .sc-note { font-size: var(--fs-xs); color: var(--ink-2); margin-top: var(--sp-3); max-width:var(--measure); }
   .sc-list { margin-top: var(--sp-2); padding-bottom: var(--sp-2); }
   /* Section label: one step heavier rule than the row hairlines, like a printed score sheet */
-  .sc-dom { font-size: var(--fs-xs); font-weight: 600; line-height: 1.5; color: var(--ink); margin-top: var(--sp-5); padding-bottom: var(--sp-1); border-bottom: 1px solid var(--ink-2); }
+  .sc-dom { font-size: var(--fs-xs); font-weight:var(--fw-strong); line-height:var(--lh-ui); color: var(--ink); margin-top: var(--sp-5); padding-bottom: var(--sp-1); border-bottom: var(--w-hair) solid var(--ink-2); }
   .sc-list > .sc-dom:first-child { margin-top: var(--sp-3); }
   /* Score-sheet rows: item number in a fixed margin column, then the text */
-  .sc-items { list-style: none; }
-  .sc-items li { display: grid; grid-template-columns: 4ch minmax(0, 1fr); column-gap: var(--sp-3); padding: var(--sp-2) 0; border-bottom: 1px solid var(--rule); }
-  .sc-items li:last-child { border-bottom: none; }
-  .sc-n { text-align: right; font-size: var(--fs-xs); color: var(--ink-2); font-variant-numeric: tabular-nums; padding-top: 1px; }
   .sc-t { font-size: var(--fs-sm); color: var(--ink); overflow-wrap: anywhere; }
   .sc-tags { display: inline-flex; flex-wrap: wrap; gap: var(--sp-1); margin-left: var(--sp-2); vertical-align: 1px; }
-  .sc-rule { font-size: var(--fs-xs); color: var(--ink-2); margin-top: 2px; }
+  .sc-rule { font-size: var(--fs-xs); color: var(--ink-2); margin-top: var(--sp-1); }
 
   .fw-refs ol { margin: var(--sp-2) 0 var(--sp-2) var(--sp-5); font-size: var(--fs-xs); color: var(--ink); }
   .fw-refs li { margin-bottom: var(--sp-1); overflow-wrap: anywhere; }
@@ -97,7 +93,7 @@
     .compass-count { margin-left: 0; flex-basis: 100%; }
   }
   @media (max-width: 600px), (pointer: coarse) {
-    .compass-tools input, .compass-tools select { min-height: 40px; }
+    .compass-tools input, .compass-tools select { min-height:var(--h-control-lg); }
   }
 </style>
 <script src="drag-scroll.js?v=20261116b" defer></script>
@@ -113,7 +109,7 @@
     <a href="index.html#about">About</a>
   </nav>
   <span class="bar-divider" aria-hidden="true"></span>
-  <button type="button" class="btn btn-quiet theme-toggle" data-theme-toggle aria-pressed="false" title="Dark mode"><svg class="ts-ico" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.25 9.6A5.5 5.5 0 0 1 6.4 2.75a5.5 5.5 0 1 0 6.85 6.85z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="ts-lbl">Dark</span></button>
+  <button type="button" class="btn btn-quiet theme-toggle" data-theme-toggle aria-pressed="false" title="Dark mode"><svg class="icon ts-ico" aria-hidden="true" focusable="false"><use href="/icons.svg#moon"/></svg><span class="ts-lbl">Dark</span></button>
 </header>
 
 <main class="compass" id="main" tabindex="-1">
@@ -166,12 +162,12 @@
     let items = '', dom = null, n = 0;
     (reg.criteria || []).forEach(c => {
       n++;   // items keep their instrument numbers across parts (official number when the engine has one)
-      if(c.domain !== dom){ items += (dom === null ? '' : '</ol>') + '<h4 class="sc-dom">' + esc(c.domain) + '</h4><ol class="sc-items">'; dom = c.domain; }
+      if(c.domain !== dom){ items += (dom === null ? '' : '</ol>') + '<h4 class="sc-dom">' + esc(c.domain) + '</h4><ol class="row-list has-num">'; dom = c.domain; }
       const tags = [c.requiresVisual ? 'needs the design' : '', c.notAssessableFromDoc ? 'needs records beyond the material' : ''].filter(Boolean);
       const idNo = /^[A-Z][A-Z_-]*?-(\d+)$/.exec(c.id || '');   // e.g. PEMAT-26 → 26; SHARE-S, UPL-1.2 → in order
       const no = c.itemNo || (idNo ? +idNo[1] : n);
       // Score-sheet row: the number sits in the margin column (list marker hidden; value keeps the semantics)
-      items += '<li value="' + esc(no) + '"><span class="sc-n">' + esc(no) + '</span><div class="sc-t">' + esc(c.text) +
+      items += '<li value="' + esc(no) + '"><span class="row-num">' + esc(no) + '</span><div class="sc-t">' + esc(c.text) +
         (tags.length ? '<span class="sc-tags">' + tags.map(t => '<span class="tag">' + t + '</span>').join('') + '</span>' : '') +
         (c.rule ? '<div class="sc-rule">' + esc(c.rule) + '</div>' : '') + '</div></li>';
     });
