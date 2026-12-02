@@ -4,6 +4,28 @@ Every change to the site is recorded here, newest first. Each entry names the br
 what changed, why, and where it is deployed on Vercel (pushes to a branch make a
 Preview deployment; `master` is Production).
 
+## 2026-12-02 — What's new: top 3 shown, practical features and fixes only
+
+Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+
+- **Shows the three newest** (was five); "Show all updates" opens the rest.
+- **`updates.js` trimmed to four entries** for now: Contrast scan, Plan from an idea's simpler outline, the
+  multi-word fix bug, and the contrast fix painted on the poster. Search, privacy, fonts, the domain move, the
+  burger menu and the 14px minimum came out; they can go back in if wanted.
+
+## 2026-12-02 — What's new list filled with the major features and fixes
+
+Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+
+- **`updates.js` now has ten entries**, newest first: the Contrast scan, the burger menu, Plan from an idea as
+  a work in progress, the 14px text minimum, search for "PRISM Check", Word/PDF readers and fonts served from
+  our own site, prismcheck.org, the multi-word fix that joined the next word (Fixed), and the contrast fix
+  painted onto the poster with Download fixed copy. Each is one plain sentence for visitors; internal work
+  (design tokens, talk slides, demo files) is left out.
+- **Standing practice:** a major feature or a bug fix visitors would notice gets a line at the top of
+  `updates.js` as well as its entry here, and the script tag's `?v=` is bumped.
+- Tested on localhost: the panel lists the five newest with a "Show all updates" link; no console errors.
+
 ## 2026-12-02 — Burger menu: one place for the pages, What's new, theme and Clear all
 
 Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
@@ -21,6 +43,15 @@ Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
 - **Front door:** its fluid sizes moved into `--fs-intro-*` tokens in `design-system.css`, with both ends on 4px steps; no raw font sizes are left in `intro.css`.
 - Not tokenised on purpose: the sample poster's artwork text, and the em-based superscript in the editor.
 - The studio at 1024px has no sideways scroll and every text element measures 14, 16, 20 or 24px. `DESIGN.md` and the Components page list the new sizes.
+
+## 2026-12-02 — Same job, same component: fields, titles and button forms
+
+Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+
+- **Fields:** the three Brief and artwork text boxes use `.field` (their own copy of the padding is gone); the hex box in the contrast scan is `.field-code` (new token `--w-field-code`).
+- **Titles:** Brief, Frameworks and Material share one `.title`; the scan section labels use the Caption strong style. Their local font rules are gone.
+- **Button forms:** new `.row-btn` (card header, finding header), `.link-btn` (the "or change…" text button) and `.btn-dot` (round numbered button, now on the 24px grid, green once applied). Look and focus ring come from the design system; pages keep only layout.
+- All shown on the components page (Type, Buttons, Fields).
 
 ## 2026-12-02 — Layout primitives: rows, stacks and grids from the design system
 
@@ -83,6 +114,9 @@ Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
 
 - The **Plan from an idea** toggle carries a "Work in progress" tag, and the plan page shows a short
   "Work in progress" notice under its title.
+- **Outline stage cut to two fields:** the main message and what people should do. The key points, length
+  and medical-words fields are gone (PRISM never checked them; the draft stage's checks cover them). "Draft
+  from outline" now writes the title and "What to do"; the video storyboard starts with two scenes.
 
 ## 2026-12-02 — About: credits reworded
 

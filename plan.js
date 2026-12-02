@@ -84,7 +84,7 @@ const PLAN_FLOWS = {
 };
 const PLAN_FORMATS = [['handout','Handout'], ['poster','Poster'], ['digital','Web page'], ['video','Video / animation']];
 
-const PLAN_EMPTY = () => ({ stage:'outline', outline:{ message:'', action:'', points:'', terms:'', length:'' }, scenes:[], done:{}, handoff:null });
+const PLAN_EMPTY = () => ({ stage:'outline', outline:{ message:'', action:'' }, scenes:[], done:{}, handoff:null });
 let plan = PLAN_EMPTY();
 try { const saved = JSON.parse(localStorage.getItem(PLAN_LS) || 'null'); if(saved) plan = Object.assign(plan, saved); } catch(e){}
 function planSave(){ try { localStorage.setItem(PLAN_LS, JSON.stringify(plan)); } catch(e){} }
@@ -158,9 +158,6 @@ function renderPlanStage(){
     h += '<div class="plan-form stack gap-group">' +
       '<label class="plan-f stack gap-tight"><span>The one main message</span><input type="text" value="' + pEsc(o.message) + '" oninput="planField(\'message\', this.value)" placeholder="e.g. Check your blood pressure at home twice a day."></label>' +
       '<label class="plan-f stack gap-tight"><span>What should people do?</span><input type="text" value="' + pEsc(o.action) + '" oninput="planField(\'action\', this.value)" placeholder="e.g. Write each reading in your log book."></label>' +
-      '<label class="plan-f stack gap-tight"><span>What do they need to know? One point per line, up to 3.</span><textarea rows="3" oninput="planField(\'points\', this.value)" placeholder="e.g. Sit quietly for 5 minutes first.">' + pEsc(o.points) + '</textarea></label>' +
-      '<label class="plan-f stack gap-tight"><span>How long?</span><input type="text" value="' + pEsc(o.length) + '" oninput="planField(\'length\', this.value)" placeholder="' + (fl === PLAN_FLOWS.video ? 'e.g. 60 seconds' : 'e.g. 1 page') + '"></label>' +
-      '<label class="plan-f stack gap-tight"><span>Medical words you must use, separated by commas (optional)</span><input type="text" value="' + pEsc(o.terms) + '" oninput="planField(\'terms\', this.value)" placeholder="e.g. hypertension, diuretic"></label>' +
     '</div>' +
     '<p class="plan-sub">Before you move on</p>' + planChecks('outline', PLAN_OUTLINE_CHECKS);
   }
@@ -216,8 +213,8 @@ function planEditorLines(){
 function planStarterScenes(){
   const script = planEditorLines().slice(0, 20);
   if(script.length) return script.map(t => ({ shown:'', said:t, onscreen:'' }));
-  const o = plan.outline, pts = planLines(o.points).slice(0, 3);
-  return [{ shown:'', said:o.message, onscreen:'' }, ...pts.map(p => ({ shown:'', said:p, onscreen:'' })), { shown:'', said:o.action, onscreen:'' }];
+  const o = plan.outline;
+  return [{ shown:'', said:o.message, onscreen:'' }, { shown:'', said:o.action, onscreen:'' }];
 }
 function planScenesFromScript(){
   if(plan.scenes.some(sc => sc.shown || sc.onscreen) && !confirm('Replace these scenes with one scene per paragraph of the script?')) return;
@@ -268,16 +265,12 @@ function planSendToEditor(html, label){
   editor.focus();
 }
 function planOutlineHtml(){
-  const o = plan.outline, pts = planLines(o.points).slice(0, 3);
+  const o = plan.outline;
   const P = t => '<p>' + pEsc(t) + '</p>';
-  // each medical word gets a line to explain it, so it is defined the first time it is used (PEMAT item 4)
-  const terms = (o.terms || '').split(',').map(x => x.trim()).filter(Boolean).map(t => P(t + ': [say what it means in everyday words]')).join('');
   if(planFlow() === PLAN_FLOWS.video)
-    return (o.message ? P(o.message) : '') + terms + pts.map(t => P(t)).join('') + (o.action ? P(o.action) : '') || '<p></p>';
+    return (o.message ? P(o.message) : '') + (o.action ? P(o.action) : '') || '<p></p>';
   return (o.message ? '<h1>' + pEsc(o.message) + '</h1>' : '') +
-    (o.action ? '<h2>What to do</h2>' + P(o.action) : '') +
-    (terms ? '<h2>Words to know</h2>' + terms : '') +
-    (pts.length ? '<h2>What to know</h2><ul>' + pts.map(p => '<li>' + pEsc(p) + '</li>').join('') + '</ul>' : '') || '<p></p>';
+    (o.action ? '<h2>What to do</h2>' + P(o.action) : '') || '<p></p>';
 }
 // Into the editor, with a way back to the next stage of the Plan
 function planLeave(){
