@@ -65,7 +65,7 @@ alone on the swipe. The wordmark carries `PRISM` as screen-reader text.
   per region. Labels are verbs, no trailing arrows. External links may keep a small ↗.
 - Rating buttons: same height and radius as buttons; pressed state uses the status colour
   as a 2px inset border plus the word — never colour alone.
-- Theme: dark by default (does not follow the OS). One theme button in the site bar names the mode it switches to (**Dark** with a moon in light mode, **Light** with a sun in dark mode); the
+- Theme: dark by default (does not follow the OS). The theme item in the site menu names the mode it switches to (**Dark mode** in light, **Light mode** in dark); the
   choice is saved in `localStorage` (`pea.theme`) and applied as `data-theme="dark"` on `<html>`
   before first paint (no flash).
 
@@ -90,8 +90,11 @@ alone on the swipe. The wordmark carries `PRISM` as screen-reader text.
   gaps `.gap-tight` (4), default (8), `.gap-group` (12), `.gap-block` (16), `.gap-section` (24); items take
   `.push`, `.fill`, `.no-shrink`. `.icon-label` pairs an icon with its text. Set `--min` on `.grid` for the
   narrowest column.
+- **Site menu:** one burger button at the right end of the site bar opens a `.pop.menu` (`site-menu.js`) with the pages
+  (Studio, Framework Compass, About), What's new, Dark / Light mode, then Clear all after a divider. The bar itself keeps only the logo,
+  the page's own controls (mode toggle, What to do), Private and the menu button. A dot on the button shows unseen updates.
 - **Global components** (in `design-system.css`, shown live on `components.html`): `.btn`, `.seg`, `.rate-b`,
-  `.tag`, `.note`, `.field`, `.pop` and `.menu`, `.panel-head`, `.drawer`, `dialog`, `.stat-*`, `.row-list`,
+  `.tag`, `.note`, `.field`, `.pop` and `.menu`, `.panel-head`, `.drawer`, `.site-menu`, `.log-list`, `dialog`, `.stat-*`, `.row-list`,
   `.meter-*`, `details.disclose`, `.sheet` and `.floating`. A new look starts by composing these, not by writing
   a new component in a page.
 - **Icons** come from one sprite, `icons.svg`: `<svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#name"/></svg>`.

@@ -8,8 +8,9 @@
 <script>(function(){var t;try{t=localStorage.getItem('pea.theme')}catch(e){}if(t!=='light')document.documentElement.setAttribute('data-theme','dark')})()</script>
 <title>Framework Compass — PRISM</title>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="design-system.css?v=20261202g">
-<script src="theme-switch.js?v=20261019e" defer></script>
+<link rel="stylesheet" href="design-system.css?v=20261202k">
+<script src="site-menu.js?v=20261202j" defer></script>
+<script src="theme-switch.js?v=20261202k" defer></script>
 <script src="motion.js?v=20261019c" defer></script>
 <style>
 /* Inside the studio (?embed): the studio's bar is the bar */
@@ -103,13 +104,16 @@
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-bar">
   <a class="site-name" href="index.html?intro" title="PRISM front door"><span class="sr-only">PRISM</span><span aria-hidden="true">PR<span class="hl-i">I</span>SM</span></a>
-  <nav class="site-nav" aria-label="Site">
-    <a href="index.html">Studio</a>
-    <a href="framework-compass.html" aria-current="page">Framework Compass</a>
-    <a href="index.html#about">About</a>
-  </nav>
-  <span class="bar-divider" aria-hidden="true"></span>
-  <button type="button" class="btn btn-quiet theme-toggle" data-theme-toggle aria-pressed="false" title="Dark mode"><svg class="icon ts-ico" aria-hidden="true" focusable="false"><use href="/icons.svg#moon"/></svg><span class="ts-lbl">Dark</span></button>
+  <div class="site-menu push" id="site-menu">
+    <button type="button" class="btn btn-quiet btn-icon site-menu-btn" id="site-menu-btn" aria-expanded="false" aria-controls="site-menu-pop" aria-haspopup="true" aria-label="Menu" title="Menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#menu"/></svg><span class="site-menu-dot" id="site-menu-dot" hidden></span></button>
+    <div class="pop menu site-menu-pop" id="site-menu-pop" hidden>
+      <a class="btn btn-quiet" href="index.html">Studio</a>
+      <a class="btn btn-quiet" href="framework-compass.html" aria-current="page">Framework Compass</a>
+      <a class="btn btn-quiet" href="index.html#about">About</a>
+      <div class="menu-sep" role="separator"></div>
+      <button type="button" class="btn btn-quiet" data-theme-toggle title="Switch theme"><span class="ts-lbl">Dark mode</span></button>
+    </div>
+  </div>
 </header>
 
 <main class="compass" id="main" tabindex="-1">

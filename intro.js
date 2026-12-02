@@ -140,13 +140,13 @@
   // The hand-off into the Studio, as one movement (about 0.8 s):
   //  · the handout paper flies into the Material panel (or the Plan, after "Plan from an idea"),
   //    its words fading as it lands, so the page you were shown becomes the page you work on;
-  //  · the yellow countdown line gathers into the yellow "Studio" tab in the site bar;
+  //  · the yellow countdown line gathers into the yellow chosen mode in the site bar;
   //  · the headline lifts away and the dark cover dissolves, uncovering the Studio underneath.
   function handoff(ghosts, finish){
     var EASE = 'cubic-bezier(.2,.7,.2,1)', T = 760;
     var plate = box.querySelector('.intro-handout');
     var target = (!$('plan') || $('plan').hidden) ? $('canvas') : $('plan');
-    var tab = document.querySelector('.site-bar .site-nav a[aria-current="page"]');
+    var tab = document.querySelector('.site-bar .seg button.on') || document.querySelector('.site-bar .site-nav a[aria-current="page"]');
     var bar = $('intro-progress');
     function ghostFrom(el, css){
       var r = el.getBoundingClientRect(), g = document.createElement('div');

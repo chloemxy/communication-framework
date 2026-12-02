@@ -30,8 +30,9 @@
 }
 </script>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="design-system.css?v=20261202h">
-<script src="theme-switch.js?v=20261019e" defer></script>
+<link rel="stylesheet" href="design-system.css?v=20261202k">
+<script src="site-menu.js?v=20261202j" defer></script>
+<script src="theme-switch.js?v=20261202k" defer></script>
 <script src="motion.js?v=20261019f" defer></script>
 <link rel="stylesheet" href="intro.css?v=20261118d">
 <script src="intro.js?v=20261127a" defer></script>
@@ -900,19 +901,13 @@ h2.canvas-title{flex-shrink:0;margin:0;font-size:var(--fs-sm);font-weight:var(--
 .privacy-pop b{color:var(--ink);font-weight:var(--fw-strong)}
 @media (max-width:600px){ .privacy-btn .pv-lbl{display:none} .privacy{order:1} }
 
-/* What's new: a pill in the bottom-right corner; the list opens upward. The dot shows until the list is opened. */
-.whatsnew{position:fixed;right:var(--sp-4);bottom:var(--sp-4);z-index:var(--z-fab);display:flex;flex-direction:column;align-items:flex-end;gap:var(--sp-2)}
-.whatsnew-btn{gap:var(--sp-2);background:var(--sheet);border:var(--w-hair) solid var(--control-border);border-radius:var(--radius-pill);box-shadow:var(--shadow-float);color:var(--ink)}
-.whatsnew-btn:hover,.whatsnew-btn[aria-expanded="true"]{background:var(--hover)}
-.whatsnew-dot{width:8px;height:8px;border-radius:50%;background:var(--form-blue)}
-.whatsnew-dot[hidden]{display:none}
-.whatsnew-pop{order:-1;width:min(340px, calc(100vw - 32px));max-height:min(420px, 60vh);overflow:auto;padding:var(--sp-3) var(--pad-card);animation:m-drop var(--dur) var(--ease-out)}
+/* What’s new: a panel under the menu button; the dot shows until the list is opened. */
+.whatsnew-pop{width:min(340px, calc(100vw - 32px));max-height:min(420px, 60vh);overflow:auto;padding:var(--sp-3) var(--pad-card);animation:m-drop var(--dur) var(--ease-out)}
 .whatsnew-pop[hidden]{display:none}
 .whatsnew-list{margin:var(--sp-2) 0 0}
 .whatsnew-more{margin-top:var(--sp-1);padding:0;border:0;background:none;font:inherit;font-size:var(--fs-xs);color:var(--form-blue);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .whatsnew-more[hidden]{display:none}
-@media (max-width:600px){ .whatsnew-btn .wn-lbl{display:none} }
-@media print{ .whatsnew{display:none} }
+@media print{ .site-menu{display:none} }
 /* Workspace tools beside the mode toggle: What to do (steps popover) and Clear all */
 .steps{position:relative;display:flex}
 .steps-btn{gap:var(--sp-1)}
@@ -1110,17 +1105,10 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
           <ol class="steps-list" id="steps-list"></ol>
         </div>
       </div>
-      <button type="button" class="btn btn-quiet" id="clear-all-btn" onclick="clearAll()" title="Remove the material, Brief, frameworks, ratings and plan. Saved versions stay in History.">Clear all</button>
     </div>
   </div>
-  <nav class="site-nav" aria-label="Site">
-    <a href="index.html" id="nav-studio" aria-current="page">Studio</a>
-    <!-- shown inside the studio (below the same bar), so the material and ratings in this page stay -->
-    <a href="framework-compass.html" id="nav-compass" title="Every framework the studio uses, with its sources and how it's scored">Framework Compass</a>
-    <button type="button" id="about-btn" onclick="openAbout()" aria-haspopup="dialog">About</button>
-  </nav>
   <!-- Privacy: always on screen; opens the same note as the workspace guide -->
-  <div class="privacy" id="privacy">
+  <div class="privacy push" id="privacy">
     <button type="button" class="btn btn-quiet privacy-btn" id="privacy-btn" aria-expanded="false" aria-controls="privacy-pop" onclick="togglePrivacy()" title="Your work stays on this computer"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#lock"/></svg><span class="pv-lbl">Private</span><span class="sr-only">: your work stays on this computer</span></button>
     <div class="pop privacy-pop" id="privacy-pop" role="region" aria-labelledby="privacy-pop-h" hidden>
       <div class="pop-title privacy-pop-h row" id="privacy-pop-h"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#lock"/></svg>Your work stays on this computer</div>
@@ -1132,8 +1120,27 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
       </ul>
     </div>
   </div>
-  <span class="bar-divider" aria-hidden="true"></span>
-  <button type="button" class="btn btn-quiet theme-toggle" data-theme-toggle aria-pressed="false" title="Dark mode"><svg class="icon ts-ico" aria-hidden="true" focusable="false"><use href="/icons.svg#moon"/></svg><span class="ts-lbl">Dark</span></button>
+
+  <!-- Site menu: pages, What’s new (list lives in updates.js), theme, Clear all -->
+  <div class="site-menu" id="site-menu">
+    <button type="button" class="btn btn-quiet btn-icon site-menu-btn" id="site-menu-btn" aria-expanded="false" aria-controls="site-menu-pop" aria-haspopup="true" aria-label="Menu" title="Menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#menu"/></svg><span class="site-menu-dot" id="site-menu-dot" hidden></span></button>
+    <div class="pop menu site-menu-pop" id="site-menu-pop" hidden>
+      <a class="btn btn-quiet" href="index.html" id="nav-studio" aria-current="page">Studio</a>
+      <!-- shown inside the studio (below the same bar), so the material and ratings in this page stay -->
+      <a class="btn btn-quiet" href="framework-compass.html" id="nav-compass" title="Every framework the studio uses, with its sources and how it’s scored">Framework Compass</a>
+      <button type="button" class="btn btn-quiet" id="about-btn" onclick="openAbout()" aria-haspopup="dialog">About</button>
+      <div class="menu-sep" role="separator"></div>
+      <button type="button" class="btn btn-quiet" id="whatsnew-btn" aria-expanded="false" aria-controls="whatsnew-pop" onclick="toggleWhatsNew()" title="New features and fixes">What’s new<span class="menu-dot" id="whatsnew-dot" hidden></span><span class="sr-only" id="whatsnew-sr"></span></button>
+      <button type="button" class="btn btn-quiet" data-theme-toggle title="Switch theme"><span class="ts-lbl">Dark mode</span></button>
+      <div class="menu-sep" role="separator"></div>
+      <button type="button" class="btn btn-quiet" id="clear-all-btn" onclick="clearAll()" title="Remove the material, Brief, frameworks, ratings and plan. Saved versions stay in History.">Clear all</button>
+    </div>
+    <div class="pop whatsnew-pop" id="whatsnew-pop" role="region" aria-labelledby="whatsnew-h" hidden>
+      <div class="pop-title whatsnew-h" id="whatsnew-h">What’s new</div>
+      <ul class="log-list whatsnew-list" id="whatsnew-list"></ul>
+      <button type="button" class="whatsnew-more" id="whatsnew-more" onclick="showAllUpdates()" hidden>Show all updates</button>
+    </div>
+  </div>
 
   <!-- Workspace presets, add/save/reset and Clear inputs: hidden until the feature is ready for public use -->
   <div class="dock" id="dock" hidden>
@@ -7253,18 +7260,18 @@ function toggleWhatsNew(force){
   btn.setAttribute('aria-expanded', String(open));
   if(open){
     try{ localStorage.setItem(UPD_SEEN_KEY, updKey()); }catch(e){}
-    $('whatsnew-dot').hidden = true; $('whatsnew-sr').textContent = '';
+    $('whatsnew-dot').hidden = true; $('site-menu-dot').hidden = true; $('whatsnew-sr').textContent = '';
   }
 }
 function initWhatsNew(){
-  if(!updList().length){ $('whatsnew').hidden = true; return; }
+  if(!updList().length){ $('whatsnew-btn').hidden = true; return; }
   const fresh = !updSeen();
-  $('whatsnew-dot').hidden = !fresh;
+  $('whatsnew-dot').hidden = !fresh; $('site-menu-dot').hidden = !fresh;
   $('whatsnew-sr').textContent = fresh ? ': there are updates you haven’t seen' : '';
 }
 window.addEventListener('load', initWhatsNew);
-document.addEventListener('click', e => { if(!$('whatsnew-pop').hidden && !e.target.closest('#whatsnew')) toggleWhatsNew(false); });
-document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('whatsnew-pop').hidden){ toggleWhatsNew(false); $('whatsnew-btn').focus(); } });
+document.addEventListener('click', e => { if(!$('whatsnew-pop').hidden && !e.target.closest('#whatsnew-pop') && !e.target.closest('#whatsnew-btn')) toggleWhatsNew(false); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('whatsnew-pop').hidden){ toggleWhatsNew(false); $('site-menu-btn').focus(); } });
 function clearBrief(){
   Object.assign(brief, { audience:null, format:null, notes:'' });
   document.querySelectorAll('#seg-aud button, #seg-fmt button').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
@@ -7583,7 +7590,7 @@ function openAbout(){ const d = $("about"); if(!d.open) d.showModal(); }
 function closeAbout(){ $("about").close(); }
 $("about").addEventListener("click", e => { if(e.target === e.currentTarget) closeAbout(); });   // click outside closes
 $("about").addEventListener("close", () => {
-  $("about-btn").focus();                                                                    // back to where the reader was
+  $("site-menu-btn").focus();                                                                    // back to where the reader was
   if(location.hash === "#about"){ try { history.replaceState(history.state, "", location.pathname + location.search); } catch(e){} }
 });
 // The Compass's About link opens the studio at #about: show the dialog on arrival
@@ -7828,15 +7835,6 @@ if(DEMO === 'frameworks'){
   })();
 }
 </script>
-<!-- What's new: bottom-right corner; the list lives in updates.js -->
-<div class="whatsnew" id="whatsnew">
-  <div class="floating whatsnew-pop" id="whatsnew-pop" role="region" aria-labelledby="whatsnew-h" hidden>
-    <div class="pop-title whatsnew-h" id="whatsnew-h">What’s new</div>
-    <ul class="log-list whatsnew-list" id="whatsnew-list"></ul>
-    <button type="button" class="whatsnew-more" id="whatsnew-more" onclick="showAllUpdates()" hidden>Show all updates</button>
-  </div>
-  <button type="button" class="btn btn-quiet whatsnew-btn" id="whatsnew-btn" aria-expanded="false" aria-controls="whatsnew-pop" onclick="toggleWhatsNew()" title="New features and fixes"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#sparkle"/></svg><span class="wn-lbl">What’s new</span><span class="whatsnew-dot" id="whatsnew-dot" hidden></span><span class="sr-only" id="whatsnew-sr"></span></button>
-</div>
 <script>(function(){var r=document.getElementById('rail-scroll');if(r)document.documentElement.style.setProperty('--sbw',(r.offsetWidth-r.clientWidth)+'px');
 // a score card's thin scrollbar
 var t=document.createElement('div');t.className='mod-body';t.style.cssText='display:block;position:absolute;visibility:hidden;width:100px;height:50px;overflow-y:scroll';document.body.appendChild(t);document.documentElement.style.setProperty('--msbw',(t.offsetWidth-t.clientWidth)+'px');t.remove();})();</script>
