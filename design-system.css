@@ -67,7 +67,12 @@
      Caption 13/400, Caption strong 13/600, and Reading 15/400 in the serif (the document only). */
   --sans:'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --serif:'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --fs-xs:13px; --fs-sm:14px; --fs-md:15px; --fs-lg:17px; --fs-2xl:24px;
+  --fs-xs:14px; --fs-sm:16px; --fs-lg:20px; --fs-2xl:24px;   /* 14 is the smallest size anywhere; then 4px steps */
+  /* Front door only (projected, fluid): same 4px steps at both ends */
+  --fs-intro-h1:clamp(32px,min(6.4vh,4.6vw),60px); --fs-intro-h1-md:40px; --fs-intro-h1-sm:32px;
+  --fs-intro-lede:clamp(16px,2.2vh,20px); --fs-intro-read:clamp(16px,2.3vh,20px);
+  --fs-intro-step:clamp(20px,3vh,28px); --fs-intro-step-sub:clamp(16px,1.9vh,20px); --fs-intro-mark:clamp(20px,2.4vh,24px);
+  --fs-intro-h2:clamp(20px,2.8vh,24px); --fs-intro-fig:clamp(24px,4vh,40px); --fs-intro-hero:clamp(56px,13vw,168px);
 
   /* ── Space ── */
   --inset:16px;   /* the one left edge for text inside bars, panels and cards */
@@ -88,7 +93,7 @@
   --lh-snug:1.4;          /* tags, hints, compact rows */
   --lh-prose:1.6;         /* longer running text in dialogs */
   --lh-reading:1.7;       /* Reading (serif) */
-  --fs-mark:13px;         /* smallest size anywhere: badges and numbered marks (= --fs-xs) */
+  --fs-mark:14px;         /* badges and numbered marks (= --fs-xs) */
 
   /* ── Space tokens (named jobs, so a change is made once) ── */
   --pad-control-x:var(--sp-3);    /* buttons, segmented options, rating buttons */
@@ -103,6 +108,8 @@
   --gap-block:var(--sp-4);        /* blocks inside a panel */
 
   /* ── Size tokens ── */
+  --underline-gap:2px;      /* distance of a link underline from its text */
+  --w-field-code:88px;     /* short code field (hex colour) */
   --h-control-sm:24px;    /* segmented option, tag, dense toolbar button (sits inside a 32 frame with 4 around it) */
   --h-tag:24px;
   --h-control:32px;       /* every button, input, select, rating button */
@@ -227,7 +234,7 @@ select:not([multiple]):not([size]){appearance:none;-webkit-appearance:none;paddi
 .t-body-strong   {font-size:var(--fs-sm);font-weight:var(--fw-strong)}
 .t-caption       {font-size:var(--fs-xs);font-weight:var(--fw-regular);color:var(--ink-2)}
 .t-caption-strong{font-size:var(--fs-xs);font-weight:var(--fw-strong)}
-.t-reading       {font-family:var(--serif);font-size:var(--fs-md);font-weight:var(--fw-regular);line-height:var(--lh-reading)}
+.t-reading       {font-family:var(--serif);font-size:var(--fs-sm);font-weight:var(--fw-regular);line-height:var(--lh-reading)}
 h1{font-size:var(--fs-2xl);font-weight:var(--fw-strong);line-height:var(--lh-tight)}
 /* no orphan words: headings balance their lines; running text avoids a lone last word */
 h1, h2, h3, h4, .intro-display, figcaption{text-wrap:balance}
@@ -361,6 +368,7 @@ input[type=checkbox], input[type=radio], input[type=range], progress{accent-colo
 .field{width:100%}
 .field-lg{min-height:var(--h-control-lg)}
 textarea.field{resize:vertical;line-height:var(--lh-ui)}
+.field-code{width:var(--w-field-code);font-variant-numeric:tabular-nums}   /* short code entry: a hex colour */
 
 /* ── Popover: a small floating sheet that opens under its trigger (menus, privacy note, steps list).
    Markup: parent{position:relative} > button + <div class="pop" hidden>. Width: .pop-sm 240 · default 320 · .pop-lg 340.
@@ -373,6 +381,19 @@ textarea.field{resize:vertical;line-height:var(--lh-ui)}
 .pop-fit{width:auto;max-width:calc(100vw - 2 * var(--sp-4))}
 .pop-sm{width:min(var(--w-menu), calc(100vw - 2 * var(--sp-4)))}
 .pop-title{font-size:var(--fs-sm);font-weight:var(--fw-strong);color:var(--ink)}
+.title{margin:0;font-size:var(--fs-sm);font-weight:var(--fw-strong);line-height:var(--lh-heading);color:var(--ink)}   /* a bar, panel or canvas title */
+
+/* ── Button variants that are not .btn ──
+   .row-btn: a whole row that opens or jumps (card header, finding header). Lay it out in the page; look and focus are here.
+   .link-btn: a text button that reads as an underlined link.
+   .btn-dot: a round numbered button (24 frame); status colour comes from .is-fail / .is-pass. ── */
+.row-btn{border:0;border-radius:var(--radius-control);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.row-btn:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:calc(-1 * var(--w-mark))}
+.link-btn{padding:0;border:0;background:none;font:inherit;color:var(--ink-2);text-align:left;text-decoration:underline;text-underline-offset:var(--underline-gap);cursor:pointer}
+.link-btn:hover,.link-btn[aria-pressed="true"]{color:var(--ink)}
+.btn-dot{display:inline-flex;align-items:center;justify-content:center;width:var(--h-control-sm);height:var(--h-control-sm);padding:0;border:var(--w-hair) solid var(--control-border);border-radius:50%;background:var(--sheet);color:var(--ink);font-size:var(--fs-xs);font-weight:var(--fw-strong);line-height:1;font-variant-numeric:tabular-nums;cursor:pointer}
+.btn-dot.is-fail{border-color:var(--fail);color:var(--fail)}
+.btn-dot.is-pass{border-color:var(--pass);color:var(--pass)}
 /* Menu: a popover made of one column of buttons */
 .menu{display:flex;flex-direction:column;align-items:stretch;padding:var(--pad-menu);z-index:var(--z-menu);top:calc(100% + var(--sp-1))}
 .menu > .btn{justify-content:flex-start;width:100%}

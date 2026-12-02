@@ -30,7 +30,7 @@
 }
 </script>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="design-system.css?v=20261202k">
+<link rel="stylesheet" href="design-system.css?v=20261202j">
 <script src="site-menu.js?v=20261202j" defer></script>
 <script src="theme-switch.js?v=20261202k" defer></script>
 <script src="motion.js?v=20261019f" defer></script>
@@ -211,10 +211,9 @@ body.resizing{cursor:col-resize;user-select:none}
 .top-bar-col:last-child{flex:1}
 .fw-topbar{display:flex;align-items:center;gap:var(--sp-3);height:52px;background:var(--sheet);border:var(--w-hair) solid var(--rule);border-radius:var(--radius-sheet);transition:border-color var(--dur-quick)}
 .fw-topbar:hover{border-color:var(--ink-2)}
-.bar-title{flex:0 0 auto;margin:0;padding-left:var(--inset);font-size:var(--fs-sm);font-weight:var(--fw-strong);line-height:var(--lh-heading);color:var(--ink);white-space:nowrap;cursor:pointer}
+.bar-title{flex:0 0 auto;padding-left:var(--inset);white-space:nowrap;cursor:pointer}
 .fw-top-btn{flex:1 1 auto;min-width:0;align-self:stretch;display:flex;align-items:center;gap:var(--sp-3);padding:0 var(--sp-4) 0 0;
-  border:none;border-radius:var(--radius-sheet);background:transparent;font-size:var(--fs-sm);font-weight:var(--fw-regular);line-height:var(--lh-heading);color:var(--ink);text-align:left;cursor:pointer}
-.fw-top-btn:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:-2px}
+  border-radius:var(--radius-sheet);font-size:var(--fs-sm);font-weight:var(--fw-regular);line-height:var(--lh-heading)}
 .fw-top-count{font-size:var(--fs-xs);font-weight:var(--fw-regular);color:var(--ink-2);white-space:nowrap;flex-shrink:0;font-variant-numeric:tabular-nums}
 .fw-top-chips{display:flex;gap:var(--sp-1);flex:1;overflow:hidden;min-width:0}
 .fw-top-chips .tag{flex-shrink:0}
@@ -257,7 +256,6 @@ body.resizing{cursor:col-resize;user-select:none}
 .brief-targets > div + div{margin-top:var(--sp-1)}
 .brief-targets .bt-k{display:inline-block;min-width:64px;font-weight:var(--fw-strong);color:var(--ink-2)}
 .brief-targets .bt-empty{color:var(--ink-2)}
-.brief-input{width:100%;padding:var(--sp-1) var(--pad-field-x)}
 
 /* Frameworks panel: a score-sheet list of checkbox rows (hairline separators, no cards, no pills).
    Box | name and description | output type and how it's scored, as caption text. Selected = form blue. */
@@ -335,7 +333,7 @@ body.resizing{cursor:col-resize;user-select:none}
   background:var(--sheet);border:var(--w-hair) solid var(--rule);border-radius:var(--radius-sheet)}
 .canvas-hdr{display:flex;align-items:center;flex-wrap:nowrap;gap:var(--sp-2);min-height:48px;padding:var(--sp-2) var(--sp-3) var(--sp-2) var(--inset);flex-shrink:0;overflow:hidden;
   background:var(--sheet);border-bottom:var(--w-hair) solid var(--rule)}
-h2.canvas-title{flex-shrink:0;margin:0;font-size:var(--fs-sm);font-weight:var(--fw-strong);line-height:var(--lh-heading);color:var(--ink)}
+h2.canvas-title{flex-shrink:0}
 .canvas-file{flex:0 1 auto;min-width:0;overflow:hidden;padding-left:var(--sp-2);border-left:var(--w-hair) solid var(--rule)}
 .cf-kind{flex-shrink:0;padding:0 var(--sp-1);border:var(--w-hair) solid var(--rule);border-radius:var(--radius-control);font-size:var(--fs-xs);font-weight:var(--fw-strong);color:var(--ink-2)}
 .cf-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-xs);font-weight:var(--fw-regular);color:var(--ink-2)}
@@ -418,7 +416,7 @@ h2.canvas-title{flex-shrink:0;margin:0;font-size:var(--fs-sm);font-weight:var(--
 .canvas-body:has(#editor:focus){outline:var(--w-mark) solid var(--focus-ring);outline-offset:-2px}
 .canvas-body.drag-over{outline:2px dashed var(--form-blue);outline-offset:-8px;border-radius:var(--radius-sheet)}
 #editor{min-height:100%;max-width:68ch;margin:0 auto;padding:var(--sp-8) var(--sp-6) var(--sp-12);outline:none;word-break:break-word;text-underline-offset:2px;
-  font-family:var(--serif);font-size:var(--fs-md);font-weight:var(--fw-regular);line-height:var(--lh-reading);color:var(--ink);background:var(--sheet)}
+  font-family:var(--serif);font-size:var(--fs-sm);font-weight:var(--fw-regular);line-height:var(--lh-reading);color:var(--ink);background:var(--sheet)}
 #editor:focus-visible{outline:none}
 #editor h1{margin:.8em 0 .35em;font-family:var(--sans);font-size:var(--fs-2xl);font-weight:var(--fw-strong);line-height:var(--lh-tight)}
 #editor h2, #editor h3, #editor h4{margin:.8em 0 .3em;font-family:var(--sans);font-size:var(--fs-lg);font-weight:var(--fw-strong);line-height:var(--lh-heading)}
@@ -578,7 +576,7 @@ h2.canvas-title{flex-shrink:0;margin:0;font-size:var(--fs-sm);font-weight:var(--
 .score-why:empty{display:none}
 .score-why b{font-weight:var(--fw-strong)}
 .score-why p{margin:0}
-.why-head{font-size:var(--fs-md);line-height:var(--lh-snug);font-variant-numeric:tabular-nums}
+.why-head{font-size:var(--fs-sm);line-height:var(--lh-snug);font-variant-numeric:tabular-nums}
 .why-aside{font-size:var(--fs-xs);color:var(--ink-2)}
 .why-pts{margin:var(--sp-1) 0 0;padding:0;list-style:none;font-size:var(--fs-xs);color:var(--ink-2)}
 .why-pts li{margin-top:var(--sp-1)}
@@ -626,8 +624,7 @@ h2.canvas-title{flex-shrink:0;margin:0;font-size:var(--fs-sm);font-weight:var(--
 .issue .sug-btns .btn:hover{background:var(--selected);border-color:var(--form-blue);color:var(--form-blue)}
 .issue:last-child{border-bottom:none}
 .issue-main{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--sp-3);width:100%;padding:var(--sp-2);
-  border:0;border-radius:var(--radius-control);background:none;font:inherit;text-align:left;color:inherit;cursor:pointer}
-.issue-main:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:-2px}
+  }
 /* Suggested rewrite: removed words struck through, new words in strong ink with a pass-green underline */
 .issue-fix{display:grid;gap:var(--sp-1);justify-items:start;padding:0 var(--sp-2) var(--sp-3)}
 .issue-fix-lbl{font-size:var(--fs-xs);font-weight:var(--fw-strong);color:var(--ink)}
@@ -767,7 +764,7 @@ h2.canvas-title{flex-shrink:0;margin:0;font-size:var(--fs-sm);font-weight:var(--
 .fwo-src-link{margin-top:var(--sp-1)}
 
 /* ── Artwork cards: text, alt text, colour ── */
-.vm-sec-lbl{margin:0 0 var(--sp-1);font-size:var(--fs-xs);font-weight:var(--fw-strong);color:var(--ink)}
+.vm-sec-lbl{margin:0 0 var(--sp-1)}
 .vm-sec-gap{margin-top:var(--sp-4);padding-top:var(--sp-3);border-top:var(--w-hair) solid var(--rule)}
 .vm-help{margin:0 0 var(--sp-2);font-size:var(--fs-xs);font-weight:var(--fw-regular);line-height:var(--lh-ui);color:var(--ink-2)}
 .vm-count{margin-top:var(--sp-1);text-align:right;font-size:var(--fs-xs);font-weight:var(--fw-regular);color:var(--ink-2);font-variant-numeric:tabular-nums}
@@ -837,15 +834,12 @@ h2.canvas-title{flex-shrink:0;margin:0;font-size:var(--fs-sm);font-weight:var(--
 .scan-btn{flex-shrink:0}
 .scan-row{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:var(--sp-2);padding:var(--sp-2) 0;border-bottom:var(--w-hair) solid var(--rule);font-size:var(--fs-xs);line-height:var(--lh-snug)}
 .scan-row.sel{background:var(--sheet-2)}
-.scan-n{width:22px;height:22px;padding:0;border-radius:50%;border:var(--w-hair) solid var(--fail);background:var(--sheet);color:var(--fail);font-size:var(--fs-xs);font-weight:var(--fw-strong);line-height:1;cursor:pointer}
-.scan-row.done .scan-n{border-color:var(--pass);color:var(--pass)}
 .scan-line{font-weight:var(--fw-strong);color:var(--ink)}
 .scan-txt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .scan-r{flex-shrink:0;font-variant-numeric:tabular-nums}
 .scan-r.bad{color:var(--fail)} .scan-r.ok{color:var(--pass)}
 .scan-pair{color:var(--ink-2);font-variant-numeric:tabular-nums}
 .scan-fix{margin-top:var(--sp-1)}
-.scan-hex{width:88px;padding:var(--sp-1) var(--sp-2);border:var(--w-hair) solid var(--control-border);border-radius:var(--radius-control);background:var(--sheet);color:var(--ink);font:inherit;font-variant-numeric:tabular-nums}
 .scan-hint{flex:1;min-width:0;color:var(--ink-2)}
 .scan-alt{display:block;margin-top:var(--sp-1);padding:0;border:0;background:none;color:var(--ink-2);font:inherit;text-decoration:underline;cursor:pointer;text-align:left}
 .vm-scan-layer{z-index:var(--z-sticky)}
@@ -863,8 +857,7 @@ h2.canvas-title{flex-shrink:0;margin:0;font-size:var(--fs-sm);font-weight:var(--
 .mod-hdr .mod-fold svg{transform:translateX(4px)}
 .ck-bulk .rate-b:last-child{padding-right:0;border-right-width:0}
 
-.cr-alt{display:block;margin:var(--sp-1) 0 0;padding:0;border:0;background:none;font:inherit;color:var(--ink-2);text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:left}
-.cr-alt[aria-pressed="true"]{color:var(--ink)}
+.cr-alt{display:block;margin:var(--sp-1) 0 0}
 .cr-fix-t b{font-weight:var(--fw-strong)}
 .cr-fix .btn{min-width:112px}
 .cr-verdict{padding-top:var(--sp-2);font-size:var(--fs-xs);font-weight:var(--fw-strong);line-height:var(--lh-snug)}
@@ -1162,8 +1155,8 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
 
     <div class="top-bar-col">
       <div class="fw-topbar" id="brief-topbar">
-        <h2 class="bar-title" id="brief-h" data-bar-for="brief-top-btn">Brief</h2>
-        <button type="button" class="fw-top-btn" id="brief-top-btn" aria-expanded="false" aria-controls="brief-top-panel" aria-labelledby="brief-h brief-top-toggle" aria-describedby="brief-top-summary" onclick="toggleBriefTop()" title="Your brief sets the targets every other card scores against.">
+        <h2 class="title bar-title" id="brief-h" data-bar-for="brief-top-btn">Brief</h2>
+        <button type="button" class="row-btn fw-top-btn" id="brief-top-btn" aria-expanded="false" aria-controls="brief-top-panel" aria-labelledby="brief-h brief-top-toggle" aria-describedby="brief-top-summary" onclick="toggleBriefTop()" title="Your brief sets the targets every other card scores against.">
           <span class="fw-top-chips" id="brief-top-summary"></span>
           <span class="fw-top-toggle" id="brief-top-toggle">Edit brief</span>
           <svg class="icon fw-top-chev" aria-hidden="true" focusable="false"><use href="/icons.svg#chev-down"/></svg>
@@ -1200,7 +1193,7 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
           <div id="req-list"></div>
           <button type="button" class="btn btn-quiet" id="notes-add" onclick="showNotes()">＋ Add another constraint</button>
           <div id="notes-wrap" style="display:none">
-            <textarea class="brief-input" id="brief-notes" rows="3"
+            <textarea class="field" id="brief-notes" rows="3"
                       placeholder="Brand rules, legal copy, print specs, translations…"
                       oninput="setBrief('notes',this.value)" onblur="maybeHideNotes()"></textarea>
           </div>
@@ -1211,8 +1204,8 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
 
     <div class="top-bar-col">
       <div class="fw-topbar" id="fw-topbar">
-        <h2 class="bar-title" id="fw-h" data-bar-for="fw-top-btn">Frameworks</h2>
-        <button type="button" class="fw-top-btn" id="fw-top-btn" aria-expanded="false" aria-controls="fw-top-panel" aria-labelledby="fw-h fw-top-toggle" aria-describedby="fw-top-count fw-top-chips" onclick="toggleFwTop()" title="Tick the frameworks to apply. Ones the tool scores get their own cards; the rest become checklists.">
+        <h2 class="title bar-title" id="fw-h" data-bar-for="fw-top-btn">Frameworks</h2>
+        <button type="button" class="row-btn fw-top-btn" id="fw-top-btn" aria-expanded="false" aria-controls="fw-top-panel" aria-labelledby="fw-h fw-top-toggle" aria-describedby="fw-top-count fw-top-chips" onclick="toggleFwTop()" title="Tick the frameworks to apply. Ones the tool scores get their own cards; the rest become checklists.">
           <span class="fw-top-count" id="fw-top-count"></span>
           <span class="fw-top-chips" id="fw-top-chips"></span>
           <span class="fw-top-toggle" id="fw-top-toggle">Show all 11</span>
@@ -1275,7 +1268,7 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
   <!-- ── CANVAS ── -->
   <div class="canvas is-empty" id="canvas">
     <div class="canvas-hdr">
-      <h2 class="canvas-title">Material</h2>
+      <h2 class="title canvas-title">Material</h2>
       <span class="canvas-file row" id="canvas-file" style="display:none">
         <span class="cf-kind" id="canvas-file-kind">DOC</span>
         <span class="cf-name" id="canvas-file-name"></span>
@@ -1516,7 +1509,7 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
           <button type="button" class="btn btn-quiet" id="vm-ocr-confirm-no">Cancel</button>
         </div>
         <p class="vm-help" id="vm-txt-help">Fix any misread words — the scores use this text.</p>
-        <textarea class="brief-input" id="vm-transcript" aria-label="Text the tool read" aria-describedby="vm-txt-help vm-ocr-msg" rows="8" placeholder="Headline…&#10;Body copy…&#10;Chart labels, captions, call to action…" oninput="onVisualInput()"></textarea>
+        <textarea class="field" id="vm-transcript" aria-label="Text the tool read" aria-describedby="vm-txt-help vm-ocr-msg" rows="8" placeholder="Headline…&#10;Body copy…&#10;Chart labels, captions, call to action…" oninput="onVisualInput()"></textarea>
         <div class="hl-miss" id="vm-txt-miss" role="status"></div>
         <div class="vm-count" id="vm-txt-count">0 words</div>
         <div class="vm-note" id="vm-txt-hint"><b>Add the text to start scoring.</b> The scores can’t read an image, so type or paste every word from the artwork here.</div>
@@ -1531,7 +1524,7 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
       </div>
       <div class="mod-body">
         <p class="vm-help" id="vm-alt-help">Say what the image tells the reader.</p>
-        <textarea class="brief-input" id="vm-alt" aria-label="Alt text" aria-describedby="vm-alt-help" rows="3" placeholder="e.g. Blood pressure log with three steps: sit, measure, record" oninput="onVisualInput()"></textarea>
+        <textarea class="field" id="vm-alt" aria-label="Alt text" aria-describedby="vm-alt-help" rows="3" placeholder="e.g. Blood pressure log with three steps: sit, measure, record" oninput="onVisualInput()"></textarea>
         <div class="vm-count" id="vm-alt-count" hidden>0 characters</div>
         <div class="vm-alt-checks" id="vm-alt-checks" aria-live="polite"></div>
         <p class="vm-help" id="vm-alt-empty">Write alt text to download or copy it.</p>
@@ -1550,13 +1543,13 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
         <button type="button" class="btn btn-quiet btn-icon mod-min mod-fold" onclick="toggleCollapse('mod-vcolour')" title="Collapse or expand" aria-label="Collapse or expand"><svg class="icon chev" aria-hidden="true" focusable="false"><use href="/icons.svg#chev-down"/></svg></button><button type="button" class="btn btn-quiet btn-icon mod-min mod-hide" aria-label="Remove from this workspace" onclick="hideModule('mod-vcolour')" title="Remove from this workspace">✕</button>
       </div>
       <div class="mod-body">
-        <h3 class="vm-sec-lbl">Contrast scan</h3>
+        <h3 class="t-caption-strong vm-sec-lbl">Contrast scan</h3>
         <div id="vm-scan"></div>
-        <h3 class="vm-sec-lbl vm-sec-gap">Palette from the artwork</h3>
+        <h3 class="t-caption-strong vm-sec-lbl vm-sec-gap">Palette from the artwork</h3>
         <p class="vm-help">Pick two to check their contrast.</p>
         <div class="vm-palette row row-stretch row-wrap gap-tight" id="vm-palette" role="group" aria-label="Colours in the artwork"></div>
         <div class="vm-pair" id="vm-pair"></div>
-        <h3 class="vm-sec-lbl vm-sec-gap">Colour-blind simulation</h3>
+        <h3 class="t-caption-strong vm-sec-lbl vm-sec-gap">Colour-blind simulation</h3>
         <p class="vm-help">If two parts turn the same colour here, add labels or patterns.</p>
         <div class="seg seg-row5" id="seg-cvd" role="group" aria-label="Colour-blind simulation">
           <button type="button" class="on" data-v="none" aria-pressed="true" onclick="setCvd('none',this)" title="As designed">Normal</button>
@@ -3239,7 +3232,7 @@ function analyze(){
       const ba = i.fix ? fixBeforeAfter(i) : { before: markedSentenceHtml(i), after: '' };
       const src = SCAN_BASIS[i.basis] || (i.fix ? FIX_SOURCES[i.fixKind] : null);
       return '<div class="issue">'+
-        '<button type="button" class="issue-main" onclick="jumpTo('+idx+')">'+
+        '<button type="button" class="row-btn issue-main" onclick="jumpTo('+idx+')">'+
           '<span class="issue-lbl">'+escapeHtml(i.lbl)+'</span>'+
           '<span class="issue-sev '+i.sev+'">'+(i.sev==='error'?'Fix':'Review')+'</span>'+
           '<span class="issue-msg">'+escapeHtml(i.msg)+'</span>'+
@@ -3858,7 +3851,7 @@ function renderContrastCard(){
       '<div class="cr-fix">'+
         '<span class="cr-dot" style="background:'+a.s.hex+'"></span>'+
         '<span class="cr-fix-t">'+verb(a)+' ('+(Math.round(a.s.ratio*100)/100).toFixed(2)+':1) to pass '+name+
-          (b ? '<button type="button" class="cr-alt" aria-pressed="'+isOn(b)+'" onclick="previewFix(\''+b.s.hex+'\',\''+b.side+'\')">or '+verb(b).replace(/<\/?b>/g,'').toLowerCase()+(isOn(b) ? ' (showing)' : '')+'</button>' : '')+
+          (b ? '<button type="button" class="link-btn cr-alt" aria-pressed="'+isOn(b)+'" onclick="previewFix(\''+b.s.hex+'\',\''+b.side+'\')">or '+verb(b).replace(/<\/?b>/g,'').toLowerCase()+(isOn(b) ? ' (showing)' : '')+'</button>' : '')+
         '</span>'+
         '<button type="button" class="btn btn-secondary" aria-pressed="'+isOn(a)+'" onclick="previewFix(\''+a.s.hex+'\',\''+a.side+'\')">'+(isOn(a)?'Show original':'Preview')+'</button>'+
       '</div>');
@@ -4047,17 +4040,17 @@ function renderScan(){
     const ratioNew = x.cur ? contrastRatio(x.side === 'fg' ? x.cur : x.fg, x.side === 'bg' ? x.cur : x.bg) : 0;
     const label = x.label.length > 34 ? x.label.slice(0, 33) + '…' : x.label;
     return '<div class="scan-row'+(vmScan.sel === i ? ' sel' : '')+(x.applied ? ' done' : '')+'">'+
-      '<button type="button" class="scan-n" aria-pressed="'+(vmScan.sel === i)+'" onclick="vmScanSel('+i+')" aria-label="Show line '+(i+1)+' on the artwork">'+(i+1)+'</button>'+
+      '<button type="button" class="btn-dot is-fail scan-n" aria-pressed="'+(vmScan.sel === i)+'" onclick="vmScanSel('+i+')" aria-label="Show line '+(i+1)+' on the artwork">'+(i+1)+'</button>'+
       '<div class="scan-main">'+
         '<div class="scan-line row row-stretch row-between"><span class="scan-txt">'+vmEsc(label)+'</span>'+
           '<span class="scan-r '+(x.applied ? (now >= SCAN_TARGET ? 'ok' : 'bad') : 'bad')+'">'+(Math.round(now*100)/100).toFixed(2)+':1</span></div>'+
         '<div class="scan-pair">'+vmEsc(x.fg)+' on '+vmEsc(x.bg)+(x.approx ? ' · approximate, the background isn’t flat' : '')+'</div>'+
         (x.cur
           ? '<div class="scan-fix row row-wrap"><span class="cr-dot" style="background:'+vmEsc(vmIsHex(x.cur) ? x.cur : '#ffffff')+'"></span>'+
-              '<input class="scan-hex" type="text" value="'+vmEsc(x.cur)+'" maxlength="7" spellcheck="false" aria-label="Suggested '+what+' colour for line '+(i+1)+', editable" onchange="vmScanHex('+i+',this.value)">'+
+              '<input class="field field-code" type="text" value="'+vmEsc(x.cur)+'" maxlength="7" spellcheck="false" aria-label="Suggested '+what+' colour for line '+(i+1)+', editable" onchange="vmScanHex('+i+',this.value)">'+
               '<span class="scan-hint">'+what+' → '+(Math.round(ratioNew*100)/100).toFixed(2)+':1</span>'+
               '<button type="button" class="btn btn-secondary scan-btn" aria-pressed="'+(!!x.applied)+'" onclick="vmScanApply('+i+')">'+(x.applied ? 'Undo' : 'Apply')+'</button></div>'+
-            (other ? '<button type="button" class="cr-alt scan-alt" onclick="vmScanPick('+i+',\''+other.side+'\')">or change the '+(other.side === 'fg' ? 'text' : 'background')+' to '+vmEsc(other.hex)+(other.side === 'bg' ? ' (every area this colour)' : '')+'</button>' : '')
+            (other ? '<button type="button" class="link-btn cr-alt scan-alt" onclick="vmScanPick('+i+',\''+other.side+'\')">or change the '+(other.side === 'fg' ? 'text' : 'background')+' to '+vmEsc(other.hex)+(other.side === 'bg' ? ' (every area this colour)' : '')+'</button>' : '')
           : '<div class="scan-pair">No shade of either colour reaches 4.5:1. Pick a different pair.</div>')+
       '</div></div>';
   }).join('');

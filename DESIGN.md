@@ -46,8 +46,9 @@ alone on the swipe. The wordmark carries `PRISM` as screen-reader text.
 
 - Interface: **Public Sans** (the U.S. Web Design System typeface — plain-language government
   forms are this tool's world). Document text: **Source Serif 4**.
-- Exactly seven treatments: Display 24/600 · Heading 17/600 · Body 14/400 · Body strong 14/600 ·
-  Caption 13/400 · Caption strong 13/600 · Reading (serif) 15/400. Nothing below 13px.
+- Exactly seven treatments: Display 24/600 · Heading 20/600 · Body 16/400 · Body strong 16/600 ·
+  Caption 14/400 · Caption strong 14/600 · Reading (serif) 16/400. Nothing below 14px. Four sizes
+  only (`--fs-xs` 14, `--fs-sm` 16, `--fs-lg` 20, `--fs-2xl` 24); the front door's fluid sizes are `--fs-intro-*` tokens.
 - Weights 400 and 600 only. No italics, uppercase or letter-spacing. Numbers in scores, counts
   and item margins use `font-variant-numeric: tabular-nums`.
 
@@ -155,5 +156,5 @@ on every surface, decorative numbering, emoji in the interface.
 ## Checks before shipping
 
 - `avoid-ai-design` scanner: no P0, no SD tells.
-- Both themes: every text pair ≥ 4.5:1; focus visible; nothing under 13px; still 7 treatments.
+- Both themes: every text pair ≥ 4.5:1; focus visible; nothing under 14px; still 7 treatments.
 - 375px: no horizontal scroll. `prefers-reduced-motion` respected.
