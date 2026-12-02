@@ -13,6 +13,15 @@ Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
 - **Clear all** lives at the bottom of the menu, not in the Material panel: the Material panel already has a Clear that removes only the material.
 - The Compass and Components pages use the same menu. The front-door animation now lands on the chosen mode in the bar, since the Studio tab is gone.
 
+## 2026-12-02 — Font sizes: four steps, 14px smallest
+
+Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+
+- **Four sizes only:** 14 (caption), 16 (body, reading), 20 (heading), 24 (display), all from `--fs-*` tokens. Before: 13, 14, 15, 17 and 24. `--fs-md` is gone (it was 15, now 16 like body).
+- **Front door:** its fluid sizes moved into `--fs-intro-*` tokens in `design-system.css`, with both ends on 4px steps; no raw font sizes are left in `intro.css`.
+- Not tokenised on purpose: the sample poster's artwork text, and the em-based superscript in the editor.
+- The studio at 1024px has no sideways scroll and every text element measures 14, 16, 20 or 24px. `DESIGN.md` and the Components page list the new sizes.
+
 ## 2026-12-02 — Layout primitives: rows, stacks and grids from the design system
 
 Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
