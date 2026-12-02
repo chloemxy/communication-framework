@@ -43,3 +43,7 @@ gives you structural context (callers, dependents, test coverage) that file sear
 3. Use `get_affected_flows_tool` to understand impact.
 4. Use `query_graph_tool` pattern="tests_for" to check coverage.
 <!-- /code-review-graph MCP tools -->
+
+## Alignment rule
+
+All text shares one left edge. Containers (card borders, fills), icons and list numbers may hang outside it, in the margin, but text never moves in. Use a negative margin equal to the container padding, or `position:absolute; right:100%` for numbers and icons.

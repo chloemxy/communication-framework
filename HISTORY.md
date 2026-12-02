@@ -4,6 +4,113 @@ Every change to the site is recorded here, newest first. Each entry names the br
 what changed, why, and where it is deployed on Vercel (pushes to a branch make a
 Preview deployment; `master` is Production).
 
+## 2026-12-02 — Layout primitives: rows, stacks and grids from the design system
+
+Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+
+- **New in `design-system.css`:** `.row` (centred line, so an icon beside text lines up by default), `.stack`
+  (one column), `.grid` (equal columns that fill the width), `.icon-label`, with modifiers `.row-wrap`,
+  `.row-between`, `.row-top`, `.row-baseline`, `.row-stretch`, gap steps `.gap-tight` / `.gap-group` /
+  `.gap-block` / `.gap-section`, and `.push`, `.fill`, `.no-shrink`. Space comes from one `--gap` variable that
+  does not pass down into nested rows.
+- **Adopted:** 27 hand-written flex rows and 3 grid rows in the studio, five Plan layouts in `plan.js`, and the
+  components page itself now use the primitives; their local layout rules are gone. Computed layout checked
+  unchanged.
+- **Left as they were:** rules with state or media overrides, and rows that script builds, stay local.
+- **What's new list fixed:** each entry is now a tag and date on one line with the sentence under them (the tag used to sit inside the sentence, so wrapped lines and gaps were uneven). It is a new global `.log-list` component, shown on the components page.
+- **Suggested-rewrite box:** the text inside the New box now starts exactly where the Now text starts (the box hangs out by its padding and border, calculated from tokens); the Now and New lines have 8px between them so the box no longer touches the line above.
+- The components page has a new Layout section, and `DESIGN.md` documents the primitives.
+
+## 2026-12-02 — Spacing snapped to the 4/8 grid
+
+Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+
+- **Off-grid spacing removed:** the 2px, 6px and 10px steps are gone. On the studio page the off-grid share of
+  spacing values fell from 19% to about 4%, and what is left is browser-set (auto margins, scrollbar gutters).
+- **Component sizes:** tags are 24px tall (12px sides), segmented options are 24px inside a 32px frame, the big
+  Plan action is 48px, the small control step is 24px. The artwork number marks are 16px.
+- **Alignment:** checkboxes and the round icons in finding rows are centred on their first text line; the
+  privacy and guide lists indent by the real icon width (16px, was a stale 14px); chip and label offsets that line
+  text up with other text are now calculated from the padding and border tokens. Segmented options centre their
+  content, so a tag inside one no longer makes the option taller.
+- `DESIGN.md` records the grid, the control heights and the icon-and-text alignment rule.
+
+## 2026-12-02 — Design system consolidated: tokens, global components, icon sprite, components page
+
+Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+
+- **Tokens for every value:** `design-system.css` now has variables for font family, weight, line height, named
+  paddings and gaps, control heights, line widths, widths, layers (z-index), shadows and motion. The studio, Compass,
+  front door and the system file itself use them in place of raw px, hex, weight and z-index values (about 600 swaps).
+- **Shared components:** new global `.field`, `.pop` and `.menu`, `.panel-head`, `.drawer`, `.stat-*`, `.row-list`.
+  The three text-input rules, the five hand-built popovers and menus, the History drawer header, the figure rows and
+  Compass's score-sheet rows now use them. `.pill`, `.ck-tag` and `.upd-tag` became the one `.tag`.
+- **One icon sprite:** `icons.svg` replaces 27 pasted inline icons; the theme switch uses it too.
+- **Small fixes found on the way:** numbered marks on artwork use a dark-on-salmon text colour in dark mode (white
+  was 2.2:1); the dotted long-sentence underline has a dark-mode colour; the "What's new" list and menus share one radius.
+- **New page `components.html`:** every token and component, read live from the stylesheet, in both themes.
+- `DESIGN.md` records the rule: no raw values on a page; compose global components; icons only from the sprite.
+
+## 2026-12-02 — RULES.md: all site and talk rules in one file
+
+Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+
+- Added `RULES.md` at the repo root, gathering the workflow, layout, typography and talk rules
+  from CLAUDE.md, the global CLAUDE.md and project memory, plus two pending talk notes.
+  Documentation only; no site files changed.
+
+## 2026-12-02 — Plan from an idea marked as a work in progress
+
+Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+
+- The **Plan from an idea** toggle carries a "Work in progress" tag, and the plan page shows a short
+  "Work in progress" notice under its title.
+
+## 2026-12-02 — About: credits reworded
+
+Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+
+- The "Made by" block now reads **Created and designed by** Chloe Ma (GoInvo) and **Content experts**
+  Sonia Seto (Sonia Seto Studios): a heading above each card instead of one shared heading.
+- **Text alignment on About:** the credit cards and the "How it works" step numbers now hang in the margin,
+  so every line of text starts at the same left edge. Written down as a standing rule in `CLAUDE.md`.
+- **Same rule elsewhere:** editor quote blocks and lists, the "How to judge" notes, and the contrast preview box
+  now hang their bar, bullets, numbers or box in the margin, so their text lines up with the text around them.
+
+## 2026-12-02 — Contrast scan: every line of text checked on upload
+
+Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+
+- **New "Contrast scan" section at the top of Colour and contrast:** as soon as an image's text has been
+  read (or a file with already-read text is opened), each line is checked at 4.5:1. The text and background
+  colours come from the pixels under the line's box. Failing lines get a numbered row and a matching numbered
+  box on the artwork. Click either to find the other.
+- **Each row has a ready fix:** the nearest passing shade (same hue, lightness moved least) in an editable
+  hex field with the new ratio, plus **Apply** / **Undo**, an "or change the background" alternative, and
+  **Apply all**. Applied fixes show on the artwork and are included in **Download fixed copy**.
+- A text fix repaints that line only; a background fix repaints every area of that colour. Lines on photos or
+  gradients are marked "approximate". Images only for now: PDFs are not scanned. All lines use AA body
+  (4.5:1), with no large-text exception.
+- Word boxes now keep their original text (`s`) so rows can show the line as written.
+- Tested on localhost with the sample poster: the low-contrast footer is the only failing line, the edited
+  hex reached the pixels (5.66:1), and the console was clean.
+
+## 2026-12-02 — "What's new" button in the Studio's bottom-right corner
+
+Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+
+- **New pill, bottom right of the Studio:** "What's new" (icon only under 600px wide) opens a list upward
+  showing the five newest entries, each with a date and a New / Improved / Fixed tag. A blue dot shows until
+  the list has been opened once since the newest entry changed (remembered in the browser's localStorage under
+  `prism-updates-seen`). Esc or a click outside closes it; hidden when printing.
+- **The list is `updates.js`:** one array, newest first; to announce something, add a line at the top (date,
+  type, one plain sentence) and bump the `?v=` on its script tag in `index.html`. More than five entries adds a
+  "Show all updates" link inside the popover.
+- **Started with the November changes visitors would notice:** search for "PRISM Check", Word/PDF readers and
+  fonts served from our own site, and the move to prismcheck.org. The Contrast scan (entry above) is not
+  listed yet; add it to `updates.js` when it ships.
+- Tested on localhost: pill and popover in dark mode, dot clears after opening, no console errors.
+
 ## 2026-11-30 — Demo files no longer published
 
 Branch: `refresh-and-fixes` · Merged to `master` in PR #76 (Production)

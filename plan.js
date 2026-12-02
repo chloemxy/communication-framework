@@ -155,33 +155,33 @@ function renderPlanStage(){
   let h = '<h3 class="plan-stage-h" id="plan-stage-h" tabindex="-1">' + (i + 1) + '. ' + st.name + '</h3><p class="plan-line">' + st.line + '</p>';
 
   if(st.key === 'outline'){
-    h += '<div class="plan-form">' +
-      '<label class="plan-f"><span>The one main message</span><input type="text" value="' + pEsc(o.message) + '" oninput="planField(\'message\', this.value)" placeholder="e.g. Check your blood pressure at home twice a day."></label>' +
-      '<label class="plan-f"><span>What should people do?</span><input type="text" value="' + pEsc(o.action) + '" oninput="planField(\'action\', this.value)" placeholder="e.g. Write each reading in your log book."></label>' +
-      '<label class="plan-f"><span>What do they need to know? One point per line, up to 3.</span><textarea rows="3" oninput="planField(\'points\', this.value)" placeholder="e.g. Sit quietly for 5 minutes first.">' + pEsc(o.points) + '</textarea></label>' +
-      '<label class="plan-f"><span>How long?</span><input type="text" value="' + pEsc(o.length) + '" oninput="planField(\'length\', this.value)" placeholder="' + (fl === PLAN_FLOWS.video ? 'e.g. 60 seconds' : 'e.g. 1 page') + '"></label>' +
-      '<label class="plan-f"><span>Medical words you must use, separated by commas (optional)</span><input type="text" value="' + pEsc(o.terms) + '" oninput="planField(\'terms\', this.value)" placeholder="e.g. hypertension, diuretic"></label>' +
+    h += '<div class="plan-form stack gap-group">' +
+      '<label class="plan-f stack gap-tight"><span>The one main message</span><input type="text" value="' + pEsc(o.message) + '" oninput="planField(\'message\', this.value)" placeholder="e.g. Check your blood pressure at home twice a day."></label>' +
+      '<label class="plan-f stack gap-tight"><span>What should people do?</span><input type="text" value="' + pEsc(o.action) + '" oninput="planField(\'action\', this.value)" placeholder="e.g. Write each reading in your log book."></label>' +
+      '<label class="plan-f stack gap-tight"><span>What do they need to know? One point per line, up to 3.</span><textarea rows="3" oninput="planField(\'points\', this.value)" placeholder="e.g. Sit quietly for 5 minutes first.">' + pEsc(o.points) + '</textarea></label>' +
+      '<label class="plan-f stack gap-tight"><span>How long?</span><input type="text" value="' + pEsc(o.length) + '" oninput="planField(\'length\', this.value)" placeholder="' + (fl === PLAN_FLOWS.video ? 'e.g. 60 seconds' : 'e.g. 1 page') + '"></label>' +
+      '<label class="plan-f stack gap-tight"><span>Medical words you must use, separated by commas (optional)</span><input type="text" value="' + pEsc(o.terms) + '" oninput="planField(\'terms\', this.value)" placeholder="e.g. hypertension, diuretic"></label>' +
     '</div>' +
     '<p class="plan-sub">Before you move on</p>' + planChecks('outline', PLAN_OUTLINE_CHECKS);
   }
   else if(st.key === 'draft'){
     const names = fl.fws.map(k => (window.PEA_FRAMEWORKS.FRAMEWORKS.find(f => f.key === k) || {}).label || k);
     h += '<p class="plan-p">The editor opens with your outline in place. These checks are turned on for you: <b>' + names.map(pEsc).join(', ') + '</b>.</p>' +
-      '<div class="plan-actions"><button type="button" class="btn btn-primary plan-cta" onclick="planToEditor()">' + (fl === PLAN_FLOWS.video ? 'Write the script in the editor' : 'Write the draft in the editor') + '</button></div>' +
+      '<div class="plan-actions row row-stretch row-wrap"><button type="button" class="btn btn-primary plan-cta" onclick="planToEditor()">' + (fl === PLAN_FLOWS.video ? 'Write the script in the editor' : 'Write the draft in the editor') + '</button></div>' +
       '<p class="plan-sub">PRISM scores these in the editor</p>' + planAutoList(st.checks);
   }
   else if(st.key === 'board' && fl === PLAN_FLOWS.video){
     if(!plan.scenes.length) plan.scenes = planStarterScenes();
     const hasScript = !!editor.innerText.trim();
-    h += '<div class="plan-scenes" role="list">' + plan.scenes.map((sc, k) =>
+    h += '<div class="plan-scenes stack gap-group" role="list">' + plan.scenes.map((sc, k) =>
       '<div class="plan-scene" role="listitem">' +
-        '<div class="plan-scene-hd"><span class="plan-scene-n">Scene ' + (k + 1) + '</span>' +
+        '<div class="plan-scene-hd row row-between"><span class="plan-scene-n">Scene ' + (k + 1) + '</span>' +
           '<button type="button" class="btn btn-quiet plan-scene-x" onclick="planSceneDel(' + k + ')" aria-label="Remove scene ' + (k + 1) + '">Remove</button></div>' +
-        '<label class="plan-f plan-scene-shown"><span>Shown</span><textarea rows="4" oninput="planScene(' + k + ',\'shown\',this.value)" placeholder="What the viewer sees, e.g. a person at a table with a blood pressure cuff on">' + pEsc(sc.shown) + '</textarea></label>' +
-        '<label class="plan-f plan-scene-said"><span>Said</span><textarea rows="2" oninput="planScene(' + k + ',\'said\',this.value)" placeholder="Narration or dialogue">' + pEsc(sc.said) + '</textarea></label>' +
-        '<label class="plan-f plan-scene-os"><span>Words on screen</span><input type="text" value="' + pEsc(sc.onscreen) + '" oninput="planScene(' + k + ',\'onscreen\',this.value)" placeholder="Caption or title, if any"></label>' +
+        '<label class="plan-f stack gap-tight plan-scene-shown"><span>Shown</span><textarea rows="4" oninput="planScene(' + k + ',\'shown\',this.value)" placeholder="What the viewer sees, e.g. a person at a table with a blood pressure cuff on">' + pEsc(sc.shown) + '</textarea></label>' +
+        '<label class="plan-f stack gap-tight plan-scene-said"><span>Said</span><textarea rows="2" oninput="planScene(' + k + ',\'said\',this.value)" placeholder="Narration or dialogue">' + pEsc(sc.said) + '</textarea></label>' +
+        '<label class="plan-f stack gap-tight plan-scene-os"><span>Words on screen</span><input type="text" value="' + pEsc(sc.onscreen) + '" oninput="planScene(' + k + ',\'onscreen\',this.value)" placeholder="Caption or title, if any"></label>' +
       '</div>').join('') + '</div>' +
-      '<div class="plan-actions"><button type="button" class="btn btn-secondary" onclick="planSceneAdd()">Add a scene</button>' +
+      '<div class="plan-actions row row-stretch row-wrap"><button type="button" class="btn btn-secondary" onclick="planSceneAdd()">Add a scene</button>' +
       (hasScript ? '<button type="button" class="btn btn-secondary" onclick="planScenesFromScript()">Fill scenes from the script</button>' : '') +
       (planBoardLive
         ? '</div><p class="plan-p plan-live" role="status">Scoring the storyboard words. The cards on the right update as you edit the scenes.</p>'
@@ -190,14 +190,14 @@ function renderPlanStage(){
   }
   else if(st.key === 'board'){
     h += '<p class="plan-p">Lay out the page in your design tool. When you have a draft layout, open it here as an image or PDF to check contrast and alt text.</p>' +
-      '<div class="plan-actions"><button type="button" class="btn btn-secondary" onclick="planOpenFile()">Open a layout to check</button></div>' +
+      '<div class="plan-actions row row-stretch row-wrap"><button type="button" class="btn btn-secondary" onclick="planOpenFile()">Open a layout to check</button></div>' +
       '<p class="plan-sub">Check the layout</p>' + planChecks('board', st.checks);
   }
   else {
     h += '<p class="plan-p">' + (fl === PLAN_FLOWS.video
         ? 'Score the final script with PEMAT-A/V, then run through the list for the finished video.'
         : 'Open the finished file to score it and check contrast and alt text.') + '</p>' +
-      '<div class="plan-actions"><button type="button" class="btn btn-primary plan-cta" onclick="' + (fl === PLAN_FLOWS.video ? 'planToEditor(true)' : 'planOpenFile()') + '">' +
+      '<div class="plan-actions row row-stretch row-wrap"><button type="button" class="btn btn-primary plan-cta" onclick="' + (fl === PLAN_FLOWS.video ? 'planToEditor(true)' : 'planOpenFile()') + '">' +
         (fl === PLAN_FLOWS.video ? 'Score the final script' : 'Open the finished file') + '</button></div>' +
       '<p class="plan-sub">Before it goes out</p>' + planChecks('final', st.checks);
   }
