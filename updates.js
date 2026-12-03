@@ -1,12 +1,12 @@
 /* What's new: the list behind "What's new" in the Studio's site menu.
    Add a line at the TOP when a practical feature or a bug fix visitors would notice ships.
    For now: features people use and fixes to them only (not privacy, hosting, search, look and feel).
-   area: the feature or section that got better (shown as the tag), e.g. 'Contrast scan', 'Plan from an idea'.
+   area: the feature or section that got better (shown as the tag), e.g. 'Contrast scan', 'Plan storyboard'.
    text: one plain sentence for visitors; say what changed or what was fixed.
    Bump the ?v= on this file's script tag in index.html.   date: 'YYYY-MM-DD' (newest first) */
 window.PRISM_UPDATES = [
   { date:'2026-12-02', area:'Contrast scan',     text:'Every line of text in an image is checked, with a ready fix you can apply and download.' },
-  { date:'2026-12-02', area:'Plan from an idea', text:'Now planned around animation: upload your script or storyboard, or write it here. Marked as a work in progress.' },
+  { date:'2026-12-02', area:'Plan storyboard', text:'Now planned around animation: upload your script or storyboard, or write it here. Marked as a work in progress.' },
   { date:'2026-11-17', area:'Fixes',             text:'Applying a fix made of several words no longer joins it to the next word.' },
   { date:'2026-11-17', area:'Colour and contrast', text:'A contrast fix is painted onto your poster, and you can download the fixed copy.' }
 ];

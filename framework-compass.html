@@ -186,7 +186,7 @@
   // one filter: by area, or by situation (the same recommended sets the studio offers)
   $('zone-filter').innerHTML = '<option value="">All frameworks</option>'
     + '<optgroup label="Situation">' + SITUATIONS.filter(x => x.fws.length).map(x => '<option value="s:' + x.key + '">' + esc(x.name) + '</option>').join('') + '</optgroup>'
-    + '<optgroup label="Canvas">' + [['plan', 'Plan from an idea'], ['evaluate', 'Evaluate a draft']].map(([k, n]) => '<option value="c:' + k + '">' + n + '</option>').join('') + '</optgroup>'
+    + '<optgroup label="Canvas">' + [['plan', 'Plan storyboard'], ['evaluate', 'Evaluate a draft']].map(([k, n]) => '<option value="c:' + k + '">' + n + '</option>').join('') + '</optgroup>'
     + '<optgroup label="Area">' + ZONES.map(z => '<option value="z:' + z.key + '">' + esc(z.name) + '</option>').join('') + '</optgroup>';
 
   $('zones').innerHTML = ZONES.map(z => {
