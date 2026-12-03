@@ -37,10 +37,10 @@
 <script src="motion.js?v=20261019f" defer></script>
 <link rel="stylesheet" href="intro.css?v=20261118d">
 <script src="intro.js?v=20261202a" defer></script>
-<script src="updates.js?v=20261203c" defer></script>
+<script src="updates.js?v=20261203d" defer></script>
 <script src="drag-scroll.js?v=20261116b" defer></script>
-<script src="plan.js?v=20261203d" defer></script>
-<script src="guide.js?v=20261203b" defer></script>
+<script src="plan.js?v=20261203e" defer></script>
+<script src="guide.js?v=20261203f" defer></script>
 <script src="vendor/mammoth-1.6.0/mammoth.browser.min.js"></script>
 <script src="vendor/pdfjs-3.11.174/pdf.min.js"></script>
 <style>
@@ -958,7 +958,6 @@ h2.canvas-title{flex-shrink:0}
 .steps-btn[aria-expanded="true"]{background:var(--hover);color:var(--ink)}
 .steps-count{color:var(--ink-2);font-weight:var(--fw-regular)}
 .steps-count:not(:empty)::before{content:"·";margin:0 var(--sp-1)}
-body:has(.stage.is-plan) .steps{display:none}   /* Plan has its own stages */
 .steps-pop{--w-popover:340px}
 
 
@@ -3012,7 +3011,7 @@ function syncGuide(){
   // so it doesn't count: the steps stay until a card has something to score
   const anyCard = MODS.some(id => { const m = $(id); return id !== 'mod-a11y' && m && !m.classList.contains('hidden') && !m.classList.contains('na-hidden'); });
   const done = {
-    'gs-brief': !!(brief.audience || brief.format),
+    'gs-brief': !!(brief.audience || (brief.format && !fwPlanning())),   // the storyboard's locked format isn't a step done
     'gs-text':  hasContent(),
     // frameworks the Brief ticked for you count too
     'gs-fw':    Object.keys(fwManual).some(k => fwManual[k] === true) || briefPicks().some(k => selectedFrameworks().includes(k)),
@@ -3042,18 +3041,35 @@ const STEPS = [
   { id:'gs-fw', h:'Pick your frameworks', p:'Choose the published tools to check against, such as CCI or PEMAT.', btn:['Open Frameworks', 'toggleFwTop'] },
   { id:'gs-review', h:'Review the results', p:'Scores appear in the cards. Rate the items the tool can’t check from the text.' },
 ];
+// In Plan storyboard the steps follow its stages (or, with the step-by-step guide off, the sheet)
+function planStepList(){
+  const s = plan.story, words = planWordCount() > 0, checked = planTicked() === PLAN_SKETCH().length;
+  const aud = { h:'Pick your audience', p:'Say who it’s for in the Brief. The format is already Video / animation.', btn:['Open Brief', 'toggleBriefTop()'], done:!!brief.audience };
+  const checks = { h:'Check the frames', p:'Check each frame’s colour contrast, then tick the checks on the right.', done:plan.scenes.length > 0 && checked };
+  if(!plan.guided) return [aud,
+    { h:'Add your frames', p:'Add a frame for each scene.', done:plan.scenes.length > 0 },
+    { h:'Write what is said and shown', p:'Fill in the narration and the words on screen. Scores appear on the right.', done:words },
+    checks];
+  return [aud,
+    { h:'Set the story', p:'Say who it’s for and the one thing they should do.', btn:['Go to Story', "planGo('story')"], done:!!(s.who.trim() && s.action.trim()) },
+    { h:'Write the script', p:'Write what the narrator says. A blank line starts a new scene.', btn:['Go to Script', "planGo('script')"], done:words },
+    Object.assign(checks, { h:'Sketch and check the frames', btn:['Go to Sketch', "planGo('sketch')"] })];
+}
 function renderSteps(done, reviewing){
   const list = $('steps-list'); if(!list) return;
-  const isDone = s => s.id === 'gs-review' ? reviewing : !!done[s.id];
-  const next = STEPS.find(s => !isDone(s));
-  const n = STEPS.filter(isDone).length;
-  $('steps-count').textContent = n + ' of ' + STEPS.length;
-  $('steps-btn').setAttribute('aria-label', 'What to do: ' + n + ' of ' + STEPS.length + ' steps done');
-  list.innerHTML = STEPS.map((s, i) => {
-    const d = isDone(s), open = s === next;
+  const pl = fwPlanning() && typeof planTicked === 'function';
+  const steps = pl ? planStepList()
+    : STEPS.map(s => ({ h:s.h, p:s.p, btn:s.btn && [s.btn[0], s.btn[1] + '()'], done:s.id === 'gs-review' ? reviewing : !!done[s.id] }));
+  $('steps-pop-h').textContent = pl ? 'How to plan your storyboard' : 'How to check your material';
+  const next = steps.find(s => !s.done);
+  const n = steps.filter(s => s.done).length;
+  $('steps-count').textContent = n + ' of ' + steps.length;
+  $('steps-btn').setAttribute('aria-label', 'What to do: ' + n + ' of ' + steps.length + ' steps done');
+  list.innerHTML = steps.map((s, i) => {
+    const d = s.done, open = s === next;
     return '<li' + (d ? ' class="done"' : '') + '><span class="sn" aria-hidden="true">' + (d ? '✓' : i + 1) + '</span><div>'
       + '<div class="sh">' + s.h + (d ? '<span class="sr-only"> (done)</span>' : '') + '</div>'
-      + (open ? '<p>' + s.p + '</p>' + (s.btn ? '<button type="button" class="btn btn-secondary" onclick="toggleSteps(false);' + s.btn[1] + '()">' + s.btn[0] + '</button>' : '') : '')
+      + (open ? '<p>' + s.p + '</p>' + (s.btn ? '<button type="button" class="btn btn-secondary" onclick="toggleSteps(false);' + s.btn[1] + '">' + s.btn[0] + '</button>' : '') : '')
       + '</div></li>';
   }).join('');
 }

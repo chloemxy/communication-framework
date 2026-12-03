@@ -11,9 +11,15 @@ All rules for the site and the talk, gathered from CLAUDE.md, the global CLAUDE.
 5. **Review on localhost.** `.claude/launch.json` "studio" serves the checked-out branch at http://localhost:5173.
 6. **Graph first, then source.** Use the code-review-graph tools to narrow scope, then read the source. The source wins when they disagree. An empty graph result does not mean "does not exist".
 
+**Learn from repeat requests.** When the same kind of fix is asked for a second time, add a standing rule here (and in CLAUDE.md or project memory) without being asked, apply it to every similar spot, and say what was added.
+
 ## Layout and typography (site and talk)
 
 7. **One left edge for text.** Cards, borders, icons and list numbers hang outside it, in the margin. Use a negative margin equal to the container padding, or `position:absolute; right:100%` for numbers and icons. Text never moves in.
+   - Borders line up too: boxes stacked in one column share one border edge, text on the text edge.
+   - The header follows the same edges: logo with the left titles, menu icon with the right-most arrow.
+   - **Nothing runs into anything else.** Keep visible padding between text, icons, arrows and dividers (8px between a label and its arrow); use flex or grid, in chat mockups too.
+   - After building, measure at 1440, 1100, 800 and 375px wide.
 8. **Hang opening quote marks.** The first letters line up, not the quote marks. Use `hanging-punctuation: first` plus a negative text-indent of about .4em on lines that start with “. Check the highlight box still covers the quote.
 9. **One type treatment per block.**
    - At most 4 treatments on any slide, source line included.

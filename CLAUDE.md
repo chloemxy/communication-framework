@@ -49,3 +49,11 @@ gives you structural context (callers, dependents, test coverage) that file sear
 **Before you design or restyle anything, re-read this rule; after building, measure it** (compare the left edge of every text element in the new piece with its neighbours, e.g. with `getBoundingClientRect` in the browser) and fix any that sit in from the edge. Dates, counts and other secondary values align to the right edge of the same block.
 
 All text shares one left edge. Containers (card borders, fills), icons and list numbers may hang outside it, in the margin, but text never moves in. Use a negative margin equal to the container padding, or `position:absolute; right:100%` for numbers and icons.
+
+Borders line up too: boxes stacked in one column (field, button under it) share one border edge, with their text on the text edge. The page header follows the same edges: the logo with the left titles, the menu icon with the right-most arrow.
+
+**Nothing runs into anything else.** Text, icons, arrows and dividers keep visible padding (8px between a label and its arrow). Let flex or grid lay things out rather than fixed positions, and this applies to chat mockups as well. Check at 1440, 1100, 800 and 375px wide.
+
+## Learn from repeat requests
+
+When Chloe asks for the same kind of fix a second time, turn it into a standing rule without being asked: add it here or in `RULES.md` (and project memory), apply it to every similar spot, and say what was added.
