@@ -81,7 +81,7 @@
   /* ── Shape ── */
   --radius-control:4px;   /* buttons, inputs, segmented controls, rating buttons, menus, tooltips */
   --radius-sheet:6px;     /* sheets: panels, cards, dialogs, Brief/Frameworks bars and panels */
-  --radius-pill:999px;    /* status tags only */
+  --radius-pill:999px;    /* tags only: static labels */
   --radius-xs:2px;        /* marks and tiny parts: meter bars, checkbox, overlay boxes, focus rings on small links */
 
   /* ── Type tokens (the seven treatments are built from these; pages use these, never raw values) ── */
@@ -341,14 +341,16 @@ input[type=checkbox], input[type=radio], input[type=range], progress{accent-colo
 .menu-sep{height:0;margin:var(--sp-1) 0;border-top:var(--w-hair) solid var(--rule)}
 .bar-divider{flex:none;width:1px;height:24px;margin:0 var(--sp-2);background:var(--rule)}
 
-/* ── Status tags (pills allowed). Every tag carries its word or a glyph with sr-only text. ── */
+/* ── Tags: static pills, never pressable. A flat filled capsule with no outline and regular weight, so they never
+   read as buttons (squarer corners, outlined or ink fill, strong text). Status tags are strong and tinted.
+   Every tag carries its word or a glyph with sr-only text. ── */
 .tag{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--h-tag);padding:0 var(--sp-3);border-radius:var(--radius-pill);
-  font-size:var(--fs-xs);font-weight:var(--fw-strong);line-height:var(--lh-snug);white-space:nowrap;font-variant-numeric:tabular-nums;
-  background:var(--sheet-2);color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--rule)}
-.tag-pass{background:var(--pass-bg);color:var(--pass);box-shadow:none}
-.tag-warn{background:var(--warn-bg);color:var(--warn);box-shadow:none}
-.tag-fail{background:var(--fail-bg);color:var(--fail);box-shadow:none}
-.tag-info{background:var(--selected);color:var(--form-blue);box-shadow:none}
+  font-size:var(--fs-xs);font-weight:var(--fw-regular);line-height:var(--lh-snug);white-space:nowrap;font-variant-numeric:tabular-nums;
+  background:var(--rule);color:var(--ink);cursor:default}
+.tag-pass{background:var(--pass-bg);color:var(--pass);font-weight:var(--fw-strong)}
+.tag-warn{background:var(--warn-bg);color:var(--warn);font-weight:var(--fw-strong)}
+.tag-fail{background:var(--fail-bg);color:var(--fail);font-weight:var(--fw-strong)}
+.tag-info{background:var(--selected);color:var(--form-blue);font-weight:var(--fw-strong)}
 
 /* ── Status note (warn banner, "what this needs"): flat, ink text, status rule on the left ── */
 .note{padding:var(--sp-2) var(--sp-3);border-left:var(--w-bar) solid var(--rule);font-size:var(--fs-xs);line-height:var(--lh-ui);color:var(--ink)}

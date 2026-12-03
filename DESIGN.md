@@ -54,7 +54,9 @@ alone on the swipe. The wordmark carries `PRISM` as screen-reader text.
 
 ## Shape and depth
 
-- Radius 4px for controls, 6px for sheets. No pills except status tags.
+- Radius 4px for controls, 6px for sheets. Pills are for tags only: static labels
+  (status, use case, framework name), drawn as a flat filled capsule with no outline and regular weight (status tags
+  strong and tinted), so a tag never looks like a button. Tags never light up or dim with the Brief.
 - Hairline borders (`rule`) instead of shadows. Shadows only on things that float: dialogs,
   menus, the Frameworks/Brief panels.
 - Score-sheet rows: item number in a fixed left margin column (tabular, ink-2), text, then
