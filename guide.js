@@ -40,7 +40,7 @@
       when:briefSet,
       done:function(){ return panelOpen('fw-top-panel') || pickedByHand(); },
       text:function(){
-        var n = selectedFrameworks().length;
+        var sel = selectedFrameworks(), n = briefPicks().filter(function(k){ return sel.indexOf(k) >= 0; }).length;   // only what the Brief ticked
         return n ? 'Your Brief ticked ' + count(n, 'framework', 'frameworks') + '. Open the list to check them.'
                  : 'Pick 2 or 3 frameworks to check against.';
       } },
@@ -55,11 +55,39 @@
         var n = vmScan.items.length;
         return count(n, 'line fails', 'lines fail') + ' contrast. Apply a fix line by line, or Apply all.';
       } },
-    { id:'contrast-download', target:'#vm-scan .cr-dl .scan-btn', also:'#mod-vcolour .mod-hdr',
+    { id:'contrast-download', target:'#vm-scan .cr-dl button', also:'#mod-vcolour .mod-hdr',
       when:function(){ return scanned() && vmScanApplied() && !pdfDoc; },
       done:function(){ return false; },   // retired by the click on Download
       text:function(){ return 'Your fixes only show here so far. Download the fixed copy to keep them.'; } },
   ];
+
+  // Plan storyboard has its own moments (plan: true)
+  function sheet(){ return !plan.guided || plan.stage === 'sketch'; }
+  function frame(){ return plan.scenes[plan.sel]; }
+  function started(){ return !!(plan.story.who.trim() || plan.story.action.trim() || plan.scenes.length); }
+  MOMENTS.push(
+    { id:'plan-audience', plan:true, target:'#brief-top-btn',
+      when:function(){ return started() && !brief.audience; },
+      done:function(){ return !!brief.audience; },
+      text:function(){ return 'Pick the audience in the Brief, so the scores aim at the right readers.'; } },
+    { id:'plan-script', plan:true, target:'#plan-stage .plan-next-btn',
+      when:function(){ return plan.guided && plan.stage === 'story' && !!(plan.story.who.trim() && plan.story.action.trim()); },
+      done:function(){ return planWordCount() > 0; },
+      text:function(){ return 'Your story is set. Next, write what the narrator says.'; } },
+    { id:'plan-sketch', plan:true, target:'#plan-stage .plan-next-btn',
+      when:function(){ return plan.guided && plan.stage === 'script' && plan.scenes.length >= 2; },
+      done:function(){ return plan.guided && plan.stage === 'sketch'; },
+      text:function(){ return plan.scenes.length + ' scenes so far. When the script reads well, go on to Sketch.'; } },
+    { id:'plan-contrast', plan:true, target:'#plan-stage .plan-cols', also:'#plan-stage .plan-frame-hd',
+      when:function(){ var f = frame(); return sheet() && !!f && !f.fg && !f.bg && !!(f.said.trim() || f.onscreen.trim()); },
+      done:function(){ return plan.scenes.some(function(f){ return f.fg || f.bg; }); },
+      text:function(){ return 'Pick this frame’s text and background colours to check the contrast.'; } },
+    { id:'plan-low', plan:true, target:'#plan-ratio', also:'#plan-stage .plan-frame-hd',
+      when:function(){ var f = frame(), r = f && planRatio(f); return sheet() && !!r && r.c === 'bad'; },
+      done:function(){ return false; },
+      text:function(){ return 'This pair is hard to read. Try darker text or a lighter background.'; } }
+  );
+  function here(m){ return m.offer || !!m.plan === fwPlanning(); }
 
   // The one-time offer, after a first full check (all four steps ticked)
   var OFFER = { id:'offer', target:'#steps-btn', offer:true,
@@ -83,14 +111,14 @@
     return el && onScreen(el) ? el : null;
   }
   function showMe(m){
-    var card = q('#mod-vcolour');
+    var card = m.id.indexOf('contrast-') === 0 && q('#mod-vcolour');
     if(card && card.classList.contains('collapsed')) toggleCollapse('mod-vcolour');
     var el = q(m.target);
     if(el) el.scrollIntoView({ block:'center', inline:'nearest' });
   }
-  // Nothing while the intro, a dialog, a menu or a panel is open, or in Plan storyboard
+  // Nothing while the intro, a dialog, a menu or a panel is open
   function blocked(){
-    return document.hidden || fwPlanning() || !!q('#intro, dialog[open], .pop:not([hidden]), .fw-topbar.open');
+    return document.hidden || !!q('#intro, dialog[open], .pop:not([hidden]), .fw-topbar.open');
   }
 
   /* ── the bubble ── */
@@ -183,18 +211,18 @@
     if(note) return;
     if(state.off) return;
     MOMENTS.forEach(function(m){
-      if(!state.seen[m.id] && m.done()){ retire(m.id); }
+      if(here(m) && !state.seen[m.id] && m.done()){ retire(m.id); }   // only in its own view
     });
     if(active){
       if(active.done()){ dismiss(); return; }
       var el = find(active);
-      if(blocked() || !active.when() || !el){ close(); return; }   // out of sight for now; back when it can be
+      if(blocked() || !here(active) || !active.when() || !el){ close(); return; }   // out of sight for now; back when it can be
       draw(active, el);
       return;
     }
     if(blocked()){ pending = null; return; }
     var next = null;
-    if(shown < MAX) next = MOMENTS.find(function(m){ return !state.seen[m.id] && m.when() && find(m); });
+    if(shown < MAX) next = MOMENTS.find(function(m){ return !state.seen[m.id] && here(m) && m.when() && find(m); });
     if(!next && !state.offered && OFFER.when() && find(OFFER)) next = OFFER;
     if(!next){ pending = null; return; }
     var now = Date.now();

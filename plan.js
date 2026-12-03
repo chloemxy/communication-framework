@@ -153,6 +153,7 @@ function renderPlan(){
   planSyncNow();
 }
 function renderPlanSteps(){
+  if(typeof syncGuide === 'function') syncGuide();   // What to do follows the plan
   $('plan').classList.toggle('plan-quick', !plan.guided);
   const sw = $('plan-guide');
   if(sw) sw.setAttribute('aria-checked', String(plan.guided));

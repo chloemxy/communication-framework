@@ -4,6 +4,15 @@ Every change to the site is recorded here, newest first. Each entry names the br
 what changed, why, and where it is deployed on Vercel (pushes to a branch make a
 Preview deployment; `master` is Production).
 
+## 2026-12-03 — Guided help in Plan storyboard too; download tip fixed
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
+
+- What to do now shows in Plan storyboard, with steps that follow its stages (or the sheet, with the
+  step-by-step guide off). The Guided help switch covers both views.
+- Storyboard tips: pick the audience, go on to Script, go on to Sketch, check a frame's contrast, low contrast.
+- The "download the fixed copy" tip now points at the Download button.
+
 ## 2026-12-03 — Alignment: header, Getting started guide, Plan buttons
 
 Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
