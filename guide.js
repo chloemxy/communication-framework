@@ -62,31 +62,12 @@
   ];
 
   // Plan storyboard has its own moments (plan: true)
-  function sheet(){ return !plan.guided || plan.stage === 'sketch'; }
-  function frame(){ return plan.scenes[plan.sel]; }
-  function written(){ return plan.scenes.filter(function(f){ return f.said.trim(); }).length; }
   function started(){ return !!(plan.story.who.trim() || plan.story.action.trim() || plan.scenes.some(function(f){ return !planBlank(f); })); }
   MOMENTS.push(
     { id:'plan-audience', plan:true, target:'#brief-top-btn',
       when:function(){ return started() && !brief.audience; },
       done:function(){ return !!brief.audience; },
-      text:function(){ return 'Pick the audience in the Brief, so the scores aim at the right readers.'; } },
-    { id:'plan-script', plan:true, target:'#plan-stage .plan-next-btn',
-      when:function(){ return plan.guided && plan.stage === 'story' && !!(plan.story.who.trim() && plan.story.action.trim()); },
-      done:function(){ return planWordCount() > 0; },
-      text:function(){ return 'Your story is set. Next, write what the narrator says.'; } },
-    { id:'plan-sketch', plan:true, target:'#plan-stage .plan-next-btn',
-      when:function(){ return plan.guided && plan.stage === 'script' && written() >= 2; },
-      done:function(){ return plan.guided && plan.stage === 'sketch'; },
-      text:function(){ return written() + ' scenes so far. When the script reads well, go on to Sketch.'; } },
-    { id:'plan-contrast', plan:true, target:'#plan-stage .plan-cols', also:'#plan-stage .plan-frame-hd',
-      when:function(){ var f = frame(); return sheet() && !!f && !f.fg && !f.bg && !!(f.said.trim() || f.onscreen.trim()); },
-      done:function(){ return plan.scenes.some(function(f){ return f.fg || f.bg; }); },
-      text:function(){ return 'Pick this frame’s text and background colours to check the contrast.'; } },
-    { id:'plan-low', plan:true, target:'#plan-ratio', also:'#plan-stage .plan-frame-hd',
-      when:function(){ var f = frame(), r = f && planRatio(f); return sheet() && !!r && r.c === 'bad'; },
-      done:function(){ return false; },
-      text:function(){ return 'This pair is hard to read. Try darker text or a lighter background.'; } }
+      text:function(){ return 'Pick the audience in the Brief, so the scores aim at the right readers.'; } }
   );
   function here(m){ return m.offer || !!m.plan === fwPlanning(); }
 

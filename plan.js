@@ -1,12 +1,10 @@
 // ════════════════════════════════════════
 // PLAN STORYBOARD — plan an animation from a blank page.
-// Guided: Story (who, the one action, 2 to 4 key points) → Script (narration) → Sketch (frames).
+// Three plain tabs, opened in any order: Story (who, the one action, 2 to 4 key points), Script (narration), Sketch (frames).
 // The left panel is only for writing and sketching; counts and checks sit on the right (#plan-side),
 // above the score cards. Only checks no framework card covers are listed there.
-// Quick (the guide switched off): just the storyboard sheet — a frame for each scene, with its script,
-// words on screen and a colour-contrast check.
 // The script lives in the frames: each frame's "Said" is its part of the narration, so one source feeds
-// both views, and the words (said + on screen) are what the score cards on the right read.
+// both Script and Sketch, and the words (said + on screen) are what the score cards on the right read.
 // Frameworks for animation only: PEMAT-A/V, Readability, UPL (window.PLAN_FWS; index.html fwAvailable).
 // Uses the studio's globals: brief, setBrief, setMode, editor, saveVersion, analyze, fwManual, fwRatings,
 // fwOpen, renderFwTopBar, contrastRatio, flashHint, escapeHtml, $.
@@ -17,7 +15,6 @@ const PLAN_SRC = {
   pemav: 'https://www.ahrq.gov/health-literacy/patient-education/pemat-av.html',
   cap:   'https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html',
   ad:    'https://www.w3.org/WAI/WCAG22/Understanding/audio-description-prerecorded.html',
-  con:   'https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html',
 };
 // [check text, short source label, full source name, url]
 const C = (t, s, n, u) => ({ t, s, n, u });
@@ -25,21 +22,16 @@ const PLAN_PACE = 130;   // words a minute for calm health narration
 const PLAN_STAGES = [
   { key:'story',  name:'Story' },
   { key:'script', name:'Script' },
-  { key:'sketch', name:'Sketch',
-    checks: [
-      Object.assign(C('Text and its background have enough contrast', 'WCAG 1.4.3', 'WCAG 2.2, 1.4.3 Contrast (Minimum)', PLAN_SRC.con), { id:'con' }),
-      Object.assign(C('Captions planned for everything that is said', 'WCAG 1.2.2', 'WCAG 2.2, 1.2.2 Captions (Prerecorded)', PLAN_SRC.cap), { id:'cap' }),
-      Object.assign(C('Audio description planned for what is only shown', 'WCAG 1.2.5', 'WCAG 2.2, 1.2.5 Audio Description (Prerecorded)', PLAN_SRC.ad), { id:'ad' }),
-    ] },
+  { key:'sketch', name:'Sketch' },
 ];
 const planStageBy = key => PLAN_STAGES.find(s => s.key === key) || PLAN_STAGES[0];
-const PLAN_SKETCH = () => planStageBy('sketch').checks;
 
-const newScene = () => ({ shown:'', said:'', onscreen:'', img:'', fg:'', bg:'' });
-const PLAN_EMPTY = () => ({ guided:true, stage:'story', story:{ who:'', action:'', points:['', ''] }, scenes:[], sel:0, done:{}, handoff:null });
+const newScene = () => ({ shown:'', said:'', onscreen:'', img:'', alt:'', altMark:null, check:true });
+const PLAN_EMPTY = () => ({ stage:'story', story:{ who:'', action:'', points:['', ''] }, scenes:[], sel:0, handoff:null });
 let plan = PLAN_EMPTY();
 try { const saved = JSON.parse(localStorage.getItem(PLAN_LS) || 'null'); if(saved) plan = Object.assign(plan, saved); } catch(e){}
 (function planNorm(){
+  delete plan.guided;                                              // earlier saves had a step-by-step switch
   const old = { draft:'script', board:'sketch', check:'sketch' };   // stages earlier saves may name
   plan.stage = old[plan.stage] || plan.stage;
   if(!PLAN_STAGES.some(s => s.key === plan.stage)) plan.stage = 'story';
@@ -49,10 +41,10 @@ try { const saved = JSON.parse(localStorage.getItem(PLAN_LS) || 'null'); if(save
   if(!Array.isArray(plan.story.points) || !plan.story.points.length) plan.story.points = ['', ''];
   plan.scenes = (Array.isArray(plan.scenes) ? plan.scenes : []).map(sc => Object.assign(newScene(), sc));
   plan.sel = Math.max(0, Math.min(plan.sel || 0, plan.scenes.length - 1));
-  plan.done = plan.done || {};
+  delete plan.done;                                                // earlier saves had reminder tick-boxes
 })();
 function planSave(){ try { localStorage.setItem(PLAN_LS, JSON.stringify(plan)); } catch(e){} }
-const planBlank = sc => !(sc.shown.trim() || sc.said.trim() || sc.onscreen.trim() || sc.img || sc.fg || sc.bg);
+const planBlank = sc => !(sc.shown.trim() || sc.said.trim() || sc.onscreen.trim() || sc.img);
 // The storyboard opens with PLAN_BOARDS boards ready to fill; after that, boards can be deleted down to one
 const PLAN_BOARDS = 5;
 function planDefaultFrame(){
@@ -61,7 +53,6 @@ function planDefaultFrame(){
   while(plan.scenes.length < n) plan.scenes.push(newScene());
   plan.boards = true; planSave();
 }
-const planCheckId = c => 'pc-sketch-' + c.id;
 const pEsc = s => escapeHtml(s || '');
 const planLines = t => (t || '').split('\n').map(x => x.trim()).filter(Boolean);
 const planDefaults = () => { window.PLAN_FWS.forEach(k => { if(fwManual[k] === undefined) fwManual[k] = true; }); };
@@ -78,6 +69,7 @@ function planClearEditor(){
   renderFileHistory(); if(typeof renderVersions === 'function') renderVersions();
   if(typeof syncVersionCount === 'function') syncVersionCount();
   if(typeof workStore !== 'undefined') workStore.save(true);
+  if(window.planArt){ window.planArt = null; planArtSync(); }   // Clear emptied the artwork cards too: fill them again
 }
 function planEnter(){
   if(planOwns) return;
@@ -92,6 +84,7 @@ function planEnter(){
 }
 function planExit(){
   if(!planOwns || planHanding) return;
+  planArtOff();
   planSyncNow();
   if(!activeFileId && editor.innerText.trim()) saveVersion('Plan work');
   const st = planStash; planStash = null; planOwns = false; plan.handoff = null; planSave();
@@ -137,23 +130,6 @@ function planBoardStop(){ clearTimeout(planSyncT); }
 function planSrcLink(c){
   return c.u ? ' <a class="plan-src" href="' + c.u + '" target="_blank" rel="noopener" title="' + pEsc(c.n) + '" aria-label="Source: ' + pEsc(c.n) + ' (opens in a new tab)">' + pEsc(c.s) + '</a>' : '';
 }
-function planChecks(list){
-  return '<ul class="plan-checks">' + list.map(c => {
-    const id = planCheckId(c), on = !!plan.done[id];
-    return '<li><label><input type="checkbox" id="' + id + '" ' + (on ? 'checked ' : '') + 'onchange="planTick(\'' + id + '\', this.checked)"> <span>' + pEsc(c.t) + '</span></label>' + planSrcLink(c) + '</li>';
-  }).join('') + '</ul>';
-}
-function planTick(id, on){ plan.done[id] = on; planSave(); renderPlanSteps(); const b = $(id); if(b) b.focus(); }
-function planTicked(){ return PLAN_SKETCH().filter(c => plan.done[planCheckId(c)]).length; }
-function planStatus(st){
-  if(st.key === 'story'){
-    const s = plan.story, n = (s.who.trim() ? 1 : 0) + (s.action.trim() ? 1 : 0) + (s.points.filter(p => p.trim()).length >= 2 ? 1 : 0);
-    return n === 0 ? '' : n === 3 ? 'Done' : n + ' of 3';
-  }
-  if(st.key === 'sketch'){ const n = planTicked(), all = PLAN_SKETCH().length; return n === 0 ? '' : n === all ? 'Done' : n + ' of ' + all; }
-  return '';
-}
-
 function renderPlan(){
   if(!$('plan')) return;
   planDefaults();
@@ -164,40 +140,33 @@ function renderPlan(){
 function renderPlanSteps(){
   planDefaultFrame();
   if(typeof syncGuide === 'function') syncGuide();   // What to do follows the plan
-  $('plan').classList.toggle('plan-quick', !plan.guided);
-  const sw = $('plan-guide');
-  if(sw) sw.setAttribute('aria-checked', String(plan.guided));
-  $('plan-steps').innerHTML = PLAN_STAGES.map((st, i) =>
-    '<li><button type="button" class="plan-step' + (plan.stage === st.key ? ' on' : '') + '"' + (plan.stage === st.key ? ' aria-current="step"' : '') + ' onclick="planGo(\'' + st.key + '\')">' +
-      '<span class="plan-n">' + (i + 1) + '</span><span class="plan-sname">' + st.name + '</span>' +
-      '<span class="plan-stat">' + planStatus(st) + '</span>' +
+  $('plan-steps').innerHTML = PLAN_STAGES.map(st =>
+    '<li><button type="button" class="plan-step' + (plan.stage === st.key ? ' on' : '') + '"' + (plan.stage === st.key ? ' aria-current="true"' : '') + ' onclick="planGo(\'' + st.key + '\')">' +
+      '<span class="plan-sname">' + st.name + '</span>' +
     '</button></li>').join('');
   renderPlanSide();
 }
 function planGo(key){ plan.stage = key; planSave(); renderPlanSteps(); renderPlanStage(); const h = $('plan-stage-h'); if(h) h.focus(); }
-function planToggleGuide(){ plan.guided = !plan.guided; planSave(); renderPlanSteps(); renderPlanStage(); }
 
 const planHint = (t, c) => '<p class="plan-hint">' + t + (c ? planSrcLink(c) : '') + '</p>';
 
 function renderPlanStage(){
   planDefaultFrame();
-  const guided = plan.guided, key = guided ? plan.stage : 'sketch';
-  const i = Math.max(0, PLAN_STAGES.findIndex(s => s.key === key)), st = PLAN_STAGES[i], next = PLAN_STAGES[i + 1];
-  let h = '<h3 class="plan-stage-h" id="plan-stage-h" tabindex="-1">' + (guided ? st.name : 'Storyboard sheet') + '</h3>';
+  const st = planStageBy(plan.stage), key = st.key;
+  let h = '<h3 class="plan-stage-h" id="plan-stage-h" tabindex="-1">' + st.name + '</h3>';
   if(key === 'story') h += planStoryHtml();
   else if(key === 'script') h += planScriptHtml();
   else h += planSheetHtml();
-  // Pinned to the bottom so the way forward is always in the same place
-  const open = '<button type="button" class="btn btn-primary plan-next-btn" onclick="planOpenInEvaluate()">Open script in Evaluate</button>';
-  h += '<div class="plan-next">' +
-    (guided && next ? '<button type="button" class="btn btn-primary plan-next-btn" onclick="planGo(\'' + next.key + '\')">Next: ' + next.name + ' <span aria-hidden="true">→</span></button>' : open) + '</div>';
+  // Pinned to the bottom of every tab
+  h += '<div class="plan-next"><button type="button" class="btn btn-primary plan-next-btn" onclick="planOpenInEvaluate()">Open script in Evaluate</button></div>';
   $('plan-stage').classList.toggle('is-script', key === 'script');
   $('plan-stage').innerHTML = h;
+  planArtSync();
 }
 
 // The right panel, above the score cards: what is counted and what is left to tick for this stage
 function planSideHtml(){
-  const key = plan.guided ? plan.stage : 'sketch';
+  const key = plan.stage;
   const n = plan.scenes.length, w = planWordCount(), sec = Math.round(w / PLAN_PACE * 60);
   const row = (l, v) => '<div class="plan-row"><dt>' + l + '</dt><dd>' + v + '</dd></div>';
   const length = row('Words', w) + row('Run time at a calm pace', w ? 'about ' + sec + ' s' : '0 s');
@@ -207,11 +176,10 @@ function planSideHtml(){
       (s.who.trim() ? '<p class="plan-recap">For <b>' + pEsc(s.who.trim()) + '</b></p>' : '') +
       (s.action.trim() ? '<p class="plan-recap">After watching: <b>' + pEsc(s.action.trim()) + '</b></p>' : '');
   }
-  const pics = plan.scenes.filter(x => x.img).length;
-  const low = plan.scenes.filter(x => (x.fg || x.bg) && planRatio(x).c === 'bad').length;
-  return '<h2 class="plan-side-h">Storyboard</h2><dl class="plan-rows">' + row('Frames', n) + row('With a picture', pics + ' of ' + n) +
-    (low ? row('Contrast below 3 to 1', low + (low === 1 ? ' frame' : ' frames')) : '') + length + '</dl>' +
-    planChecks(PLAN_SKETCH());
+  return '<h2 class="plan-side-h">Storyboard</h2><dl class="plan-rows">' + row('Frames', n) + length + '</dl>' +
+    '<div class="plan-cap-row row row-between"><h2 class="plan-side-h">Captions</h2>' +
+      '<button type="button" class="btn btn-secondary" onclick="planCaptions()" aria-label="Download captions draft (.srt)">Download draft (.srt)</button></div>' +
+    planHint('Made from what is said in your frames. Adjust the timing to your final audio.', C('', 'WCAG 1.2.2', 'WCAG 2.2, 1.2.2 Captions (Prerecorded)', PLAN_SRC.cap));
 }
 function renderPlanSide(){
   const el = $('plan-side');
@@ -223,15 +191,17 @@ function renderPlanSide(){
 // 1 Story: three questions that give the later stages something to measure against
 function planStoryHtml(){
   const s = plan.story;
-  return '<label class="plan-f stack gap-tight"><span>Who is it for?</span>' +
+  // said only where PRISM gives no feedback, so nobody waits for suggestions
+  return '<p class="plan-note">Just for you, to get your idea down. PRISM doesn’t check or score this tab.</p>' +
+    '<label class="plan-f stack gap-tight"><span>Who is it for?</span>' +
       '<input class="plan-fld" type="text" value="' + pEsc(s.who) + '" oninput="planStory(\'who\',this.value)" placeholder="Adults newly prescribed a blood thinner"></label>' +
     '<label class="plan-f stack gap-tight"><span>What should they do after watching?</span>' +
       '<input class="plan-fld" type="text" value="' + pEsc(s.action) + '" oninput="planStory(\'action\',this.value)" placeholder="Take one pill every morning">' +
-      planHint('One clear action is easier to remember than three.', C('', 'PEMAT-A/V 20', 'PEMAT-A/V item 20 (AHRQ)', PLAN_SRC.pemav)) + '</label>' +
+      planHint('One clear action is easier to remember than three.') + '</label>' +
     '<div class="plan-f stack gap-tight"><span id="plan-pts-l">Key points (2 to 4)</span>' +
       s.points.map((p, k) => '<div class="plan-point"><input class="plan-fld" type="text" aria-labelledby="plan-pts-l" aria-label="Key point ' + (k + 1) + '" value="' + pEsc(p) + '" oninput="planPoint(' + k + ',this.value)" placeholder="' + (k === 0 ? 'What the medicine does' : k === 1 ? 'When to take it' : 'Another point') + '">' +
         (s.points.length > 2 ? '<button type="button" class="btn btn-quiet" onclick="planPointDel(' + k + ')" aria-label="Remove key point ' + (k + 1) + '">Remove</button>' : '') + '</div>').join('') +
-      planHint('Short chunks are easier to follow.', C('', 'PEMAT-A/V 8', 'PEMAT-A/V item 8 (AHRQ)', PLAN_SRC.pemav)) +
+      planHint('Short chunks are easier to follow.') +
       (s.points.length < 4 ? '<div class="plan-actions"><button type="button" class="btn btn-secondary" onclick="planPointAdd()">Add a point</button></div>' : '') + '</div>';
 }
 function planStory(f, v){ plan.story[f] = v; planSave(); renderPlanSteps(); }
@@ -250,7 +220,7 @@ function planScript(v){
   paras.forEach((p, i) => { if(!plan.scenes[i]) plan.scenes[i] = newScene(); plan.scenes[i].said = p; });
   for(let i = plan.scenes.length - 1; i >= Math.max(paras.length, plan.boards ? PLAN_BOARDS : 0); i--){
     const sc = plan.scenes[i];
-    if(!sc.shown.trim() && !sc.onscreen.trim() && !sc.img && !sc.fg && !sc.bg) plan.scenes.pop(); else sc.said = '';
+    if(!sc.shown.trim() && !sc.onscreen.trim() && !sc.img) plan.scenes.pop(); else sc.said = '';
   }
   for(let i = paras.length; i < plan.scenes.length; i++) plan.scenes[i].said = '';
   plan.sel = Math.max(0, Math.min(plan.sel, plan.scenes.length - 1));
@@ -259,15 +229,6 @@ function planScript(v){
 }
 
 // 3 Sketch / the Quick sheet: a filmstrip, and the open frame below it
-function planRatio(sc){
-  if(!sc.fg && !sc.bg) return null;
-  const r = contrastRatio(sc.fg || '#000000', sc.bg || '#ffffff'), t = (Math.round(r * 10) / 10).toFixed(1) + ' to 1';
-  return r >= 7 ? { t, v:'passes AAA', c:'ok' } : r >= 4.5 ? { t, v:'passes AA', c:'ok' } : r >= 3 ? { t, v:'large text only', c:'warn' } : { t, v:'too low', c:'bad' };
-}
-function planRatioHtml(sc){
-  const r = planRatio(sc);
-  return r ? '<span class="plan-ratio ' + r.c + '"><b>' + r.t + '</b>, ' + r.v + '</span>' : '<span class="plan-ratio">Pick both colours to check the contrast.</span>';
-}
 function planSheetHtml(){
   const sc = plan.scenes[plan.sel], n = plan.scenes.length;
   const only = n === 1 && planBlank(plan.scenes[0]);   // the last empty board stays
@@ -277,20 +238,19 @@ function planSheetHtml(){
       (only ? '' : '<button type="button" class="plan-fr-x" onclick="planSceneDel(' + k + ')" aria-label="Delete frame ' + (k + 1) + '" title="Delete frame ' + (k + 1) + '"><span aria-hidden="true">×</span></button>') + '</li>').join('') +
     '<li><button type="button" class="plan-fr plan-fr-add" onclick="planSceneAdd()" aria-label="Add a frame">Add</button></li></ul>';
   const k = plan.sel;
-  h += '<div class="plan-frame"><div class="plan-frame-hd row row-between"><span class="plan-frame-n">Frame ' + (k + 1) + ' of ' + n + '</span>' +
-      (only ? '' : '<button type="button" class="btn btn-quiet" onclick="planSceneDel(' + k + ')" aria-label="Remove frame ' + (k + 1) + '">Remove</button>') + '</div>' +
-    '<div class="plan-picwrap"><button type="button" class="plan-pic' + (sc.img ? ' has' : '') + '" onclick="$(\'plan-pic-in\').click()">' +
-      (sc.img ? '<img src="' + sc.img + '" alt="Sketch for frame ' + (k + 1) + '">' : '<span>Add a picture or sketch</span>') + '</button>' +
+  h += '<div class="plan-frame"><div class="plan-frame-hd"><span class="plan-frame-n">Frame ' + (k + 1) + ' of ' + n + '</span></div>' +
+    '<div class="plan-picwrap"><div class="plan-picbox"><button type="button" class="plan-pic' + (sc.img ? ' has' : '') + '" onclick="$(\'plan-pic-in\').click()">' +
+      (sc.img ? '<img src="' + sc.img + '" alt="' + pEsc(sc.alt || 'Sketch for frame ' + (k + 1)) + '">' : '<span>Add a picture or sketch (optional)</span>') + '</button>' +
+      (sc.img ? '<div class="vm-scan-layer plan-scan-layer" id="plan-scan-layer" aria-hidden="true"></div>' : '') + '</div>' +
+      (sc.img ? '<label class="plan-artchk"><input type="checkbox" id="plan-artchk"' + (sc.check !== false ? ' checked' : '') + ' onchange="planArtCheck(this.checked)"><span>Check colours and alt text</span></label>' : '') +
       '<input type="file" id="plan-pic-in" accept="image/*" hidden onchange="planPic(this)">' +
       (sc.img ? '<button type="button" class="btn btn-quiet plan-pic-x" onclick="planPicDel()">Remove picture</button>' : '') + '</div>' +
     '<label class="plan-f stack gap-tight"><span>Shown</span><textarea class="plan-fld" rows="2" oninput="planScene(\'shown\',this.value)" placeholder="What the viewer sees, e.g. a pill bottle beside a cup of tea">' + pEsc(sc.shown) + '</textarea></label>' +
+    '<div class="plan-shown">' + planHint('Your note. PRISM doesn’t check it. If viewers need it to follow along, say it in the narration.', C('', 'WCAG 1.2.5', 'WCAG 2.2, 1.2.5 Audio Description (Prerecorded)', PLAN_SRC.ad)) +
+      '<button type="button" class="btn btn-secondary plan-act" id="plan-addsaid" onclick="planAddToSaid()"' + (sc.shown.trim() ? '' : ' hidden') + '>Add to Said</button></div>' +
     '<label class="plan-f stack gap-tight"><span>Said</span><textarea class="plan-fld" rows="3" oninput="planScene(\'said\',this.value)" placeholder="The narration for this frame">' + pEsc(sc.said) + '</textarea>' +
-      (plan.guided ? planHint('The same text as your script.') : '') + '</label>' +
-    '<label class="plan-f stack gap-tight"><span>Words on screen</span><input class="plan-fld" type="text" value="' + pEsc(sc.onscreen) + '" oninput="planScene(\'onscreen\',this.value)" placeholder="Caption or title, if any"></label>' +
-    '<div class="plan-f stack gap-tight"><span id="plan-col-l">Colour contrast</span><div class="plan-cols" role="group" aria-labelledby="plan-col-l">' +
-      '<label class="plan-col"><span>Text</span><input type="color" value="' + (sc.fg || '#000000') + '" oninput="planScene(\'fg\',this.value)"></label>' +
-      '<label class="plan-col"><span>Background</span><input type="color" value="' + (sc.bg || '#ffffff') + '" oninput="planScene(\'bg\',this.value)"></label>' +
-      '<span id="plan-ratio" role="status">' + planRatioHtml(sc) + '</span></div>' + '</div></div>';
+      planHint('The same text as your script.') + '</label>' +
+    '<label class="plan-f stack gap-tight"><span>Words on screen</span><input class="plan-fld" type="text" value="' + pEsc(sc.onscreen) + '" oninput="planScene(\'onscreen\',this.value)" placeholder="Caption or title, if any"></label>' + '</div>';
   return h;
 }
 function planSel(k){ plan.sel = k; planSave(); renderPlanStage(); }
@@ -309,8 +269,8 @@ function planSceneDel(k){
 function planScene(field, v){
   const sc = plan.scenes[plan.sel]; if(!sc) return;
   sc[field] = v; planSave();
+  if(field === 'shown'){ const b = $('plan-addsaid'); if(b) b.hidden = !v.trim(); }
   if(field === 'said' || field === 'onscreen'){ planSyncSoon(); renderPlanSteps(); }
-  if(field === 'fg' || field === 'bg'){ const el = $('plan-ratio'); if(el) el.innerHTML = planRatioHtml(sc); renderPlanSide(); }
 }
 // A picture is scaled down so a few frames fit in the browser's storage
 function planPic(inp){
@@ -322,20 +282,176 @@ function planPic(inp){
       const s = Math.min(1, 640 / im.width), c = document.createElement('canvas');
       c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
       c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-      plan.scenes[plan.sel].img = c.toDataURL('image/jpeg', 0.72); planSave(); renderPlanStage(); renderPlanSide();
+      Object.assign(plan.scenes[plan.sel], { img:c.toDataURL('image/jpeg', 0.72), alt:'', altMark:null, check:true }); planSave(); renderPlanStage(); renderPlanSide();
     };
     im.src = rd.result;
   };
   rd.readAsDataURL(f);
 }
-function planPicDel(){ plan.scenes[plan.sel].img = ''; planSave(); renderPlanStage(); renderPlanSide(); }
+function planPicDel(){ Object.assign(plan.scenes[plan.sel], { img:'', alt:'', altMark:null, check:true }); planSave(); renderPlanStage(); renderPlanSide(); }
+
+// ── Audio description: what is only shown goes into the narration, to be reworded there ──
+function planAddToSaid(){
+  const sc = plan.scenes[plan.sel]; if(!sc) return;
+  let add = planLines(sc.shown).join(' ');
+  if(!add) return;
+  if(!/[.!?]$/.test(add)) add += '.';
+  const said = planLines(sc.said).join('\n');
+  if(said.toLowerCase().includes(add.toLowerCase())){ flashHint('That is already in Said.'); return; }
+  sc.said = said ? said + (/[.!?]$/.test(said) ? ' ' : '. ') + add : add;
+  planSave(); renderPlanStage(); renderPlanSteps(); planSyncSoon();
+  const t = document.querySelector('#plan-stage textarea[oninput*="\'said\'"]');
+  if(t){ t.focus(); t.setSelectionRange(sc.said.length - add.length, sc.said.length); }
+  flashHint('Added to Said. Reword it as you would say it.');
+}
+
+// ── Captions: a draft .srt from what is said, timed at the calm pace. Final timing needs the real audio ──
+const PLAN_CAP_LINE = 42, PLAN_CAP_LINES = 2;
+function planCaptionCues(){
+  const cues = [];
+  plan.scenes.forEach(sc => {
+    // a cue never runs across two scenes or two sentences; long sentences split into two-line cues
+    (planLines(sc.said).join(' ').match(/[^.!?]+[.!?]*["'”’)]*\s*/g) || []).forEach(sentence => {
+      let lines = [''];
+      const flush = () => { const t = lines.join('\n').trim(); if(t) cues.push(t); lines = ['']; };
+      sentence.trim().split(/\s+/).filter(Boolean).forEach(word => {
+        const cur = lines[lines.length - 1];
+        if(!cur) lines[lines.length - 1] = word;
+        else if((cur + ' ' + word).length <= PLAN_CAP_LINE) lines[lines.length - 1] = cur + ' ' + word;
+        else if(lines.length < PLAN_CAP_LINES) lines.push(word);
+        else { flush(); lines[0] = word; }
+      });
+      flush();
+    });
+  });
+  return cues;
+}
+function planSrt(){
+  const stamp = ms => {
+    const p = (n, w) => String(n).padStart(w, '0');
+    return p(Math.floor(ms / 3600000), 2) + ':' + p(Math.floor(ms / 60000) % 60, 2) + ':' + p(Math.floor(ms / 1000) % 60, 2) + ',' + p(ms % 1000, 3);
+  };
+  let at = 0;
+  return planCaptionCues().map((t, i) => {
+    const from = at;
+    at += Math.max(1200, Math.round(t.split(/\s+/).length / PLAN_PACE * 60000));
+    return (i + 1) + '\r\n' + stamp(from) + ' --> ' + stamp(at) + '\r\n' + t.replace(/\n/g, '\r\n') + '\r\n';
+  }).join('\r\n');
+}
+function planCaptions(){
+  const srt = planSrt();
+  if(!srt){ flashHint('Write what is said first.'); return; }
+  const url = URL.createObjectURL(new Blob([srt], { type:'application/x-subrip;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url; a.download = 'captions-draft.srt';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  flashHint('Downloaded captions-draft.srt. Adjust the timing to your final audio.');
+}
+
+// ── Frame pictures in the artwork cards ──
+// A picture on a frame is optional. When the open frame has one (and its checks are ticked), the studio's own
+// Colour and contrast and Alt text cards read it: same canvas, palette, line scan and alt checks as Evaluate.
+// The editor keeps holding the script, so the text scores are not affected.
+window.planArt = null;                    // { sc, entry } while the cards are reading a frame picture
+const planReads = new Map();              // picture → word boxes, so a frame is read once a session
+function planArtWanted(){
+  if(!planOwns || !fwPlanning() || plan.stage !== 'sketch') return null;
+  const sc = plan.scenes[plan.sel];
+  return sc && sc.img && sc.check !== false ? sc : null;
+}
+function planArtReset(){
+  vmImage = null; vmPalette = []; vmPicked = []; vmPreviewFg = null; vmPreviewBg = null;
+  cvdMode = 'none';
+  document.querySelectorAll('#seg-cvd button').forEach(b => { const on = b.dataset.v === 'none'; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+  renderPalette(); renderContrastCard(); vmScanReset();
+  Object.keys(altMark).forEach(k => delete altMark[k]);
+  $('vm-alt-status').textContent = '';
+}
+function planArtOff(){
+  if(!window.planArt) return;
+  window.planArt = null;
+  planArtReset();
+  $('vm-alt').value = ''; vmAltChecks('');
+  updateApplicability();
+}
+function planArtSync(){
+  const sc = planArtWanted(), cur = window.planArt;
+  if(!sc){ planArtOff(); return; }
+  if(cur && cur.sc === sc && cur.entry.dataUrl === sc.img){ planArtMirror(); planArtBoxes(); return; }   // the stage redrew
+  planArtReset();
+  const art = window.planArt = { sc, entry:{ id:'plan-frame', kind:'image', name:'frame-' + (plan.sel + 1) + '.jpg', dataUrl:sc.img, alt:sc.alt || '' } };
+  $('vm-alt').value = sc.alt || '';
+  Object.assign(altMark, sc.altMark || {});
+  vmAltChecks(sc.alt || ''); vmAltSync();
+  updateApplicability();
+  const im = new Image();
+  im.onload = () => { if(window.planArt !== art) return; vmImage = im; drawArtwork({ sample:true }); planArtRead(art); };
+  im.src = sc.img;
+}
+const planScanNote = t => { $('vm-scan').innerHTML = '<p class="vm-help">' + t + '</p>'; };
+async function planArtRead(art){
+  const img = art.entry.dataUrl;
+  const show = words => {
+    if(window.planArt !== art) return;
+    art.entry.ocrWords = words;
+    if(words.length) vmRunScan(art.entry);
+    else planScanNote('No words found in this picture. Pick two palette colours below to check their contrast.');
+  };
+  if(planReads.has(img)){ show(planReads.get(img)); return; }
+  planScanNote('Reading the words in this picture…');
+  try {
+    const worker = await getOcrWorker();
+    const prep = ocrPrepare(vmImage);
+    const r = await worker.recognize(prep);
+    let second = null;
+    try { second = await worker.recognize(ocrInverted(prep)); } catch(e){}
+    let words;
+    if(r.data.lines && (r.data.lines.length || (second && second.data.lines)))
+      words = ocrLineBoxes(ocrMerge(ocrLines(r.data), second ? ocrLines(second.data) : []), prep, 0);
+    else words = ocrWordBoxes(r.data, prep, 0);
+    planReads.set(img, words);
+    show(words);
+  } catch(e){
+    if(window.planArt === art) planScanNote('Couldn’t read the words in this picture. Pick two palette colours below to check their contrast.');
+  }
+}
+// Contrast fixes and the colour-blind view are drawn on the studio canvas; the frame's picture shows the same
+function planArtMirror(){
+  const art = window.planArt, im = document.querySelector('#plan-stage .plan-pic img'), c = $('vm-canvas');
+  if(!art || !im || !vmImage || !c.width) return;
+  im.src = cvdMode !== 'none' || vmFixSwap() || vmScanApplied() ? c.toDataURL('image/jpeg', 0.85) : art.entry.dataUrl;
+}
+// The scan's numbered boxes, over the frame's picture
+function planArtBoxes(){
+  const layer = $('plan-scan-layer');
+  if(!layer) return;
+  layer.replaceChildren();
+  if(!window.planArt) return;
+  vmScan.items.forEach((it, i) => {
+    const d = document.createElement('div');
+    d.className = 'vm-scan-box' + (it.applied ? ' done' : '') + (vmScan.sel === i ? ' sel' : '');
+    d.style.left = (it.box.x0 * 100) + '%'; d.style.top = (it.box.y0 * 100) + '%';
+    d.style.width = ((it.box.x1 - it.box.x0) * 100) + '%'; d.style.height = ((it.box.y1 - it.box.y0) * 100) + '%';
+    d.onclick = () => vmScanSel(i);
+    const n = document.createElement('span'); n.className = 'vm-scan-n'; n.textContent = String(i + 1);
+    d.appendChild(n);
+    layer.appendChild(d);
+  });
+}
+function planArtCheck(on){
+  const sc = plan.scenes[plan.sel]; if(!sc) return;
+  sc.check = on; planSave(); renderPlanStage();
+  const b = $('plan-artchk'); if(b) b.focus();
+}
 
 // ── To the editor and back ──
 function planOpenInEvaluate(){
   if(!planWords().length){ flashHint('Write the script first.'); return; }
   planSyncNow();
+  planArtOff();
   saveVersion('Plan script');
-  plan.handoff = plan.guided ? plan.stage : 'sketch'; planSave();
+  plan.handoff = plan.stage; planSave();
   $('canvas-empty').style.display = 'none';
   planHanding = true;
   try { setMode('evaluate', document.querySelector('#mode-toggle [data-m="evaluate"]')); } finally { planHanding = false; }
@@ -345,7 +461,7 @@ function planBackSync(){
   if(!b) return;
   const st = plan.handoff && planStageBy(plan.handoff);
   b.hidden = !st;
-  if(st) b.textContent = plan.guided ? 'Back to plan: ' + st.name : 'Back to plan';
+  if(st) b.textContent = 'Back to plan: ' + st.name;
 }
 function planBack(){
   // what was changed in the editor stays in History; the plan goes on from its own frames
