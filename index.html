@@ -36,9 +36,9 @@
 <script src="motion.js?v=20261019f" defer></script>
 <link rel="stylesheet" href="intro.css?v=20261118d">
 <script src="intro.js?v=20261202a" defer></script>
-<script src="updates.js?v=20261202g" defer></script>
+<script src="updates.js?v=20261203b" defer></script>
 <script src="drag-scroll.js?v=20261116b" defer></script>
-<script src="plan.js?v=20261202c" defer></script>
+<script src="plan.js?v=20261203b" defer></script>
 <script src="vendor/mammoth-1.6.0/mammoth.browser.min.js"></script>
 <script src="vendor/pdfjs-3.11.174/pdf.min.js"></script>
 <style>
@@ -99,22 +99,45 @@ body.on-compass .site-page{visibility:hidden}
 .dock[hidden]{display:none}
 .mod-hide{display:none !important}   /* removing a card needs the hidden Workspace bar to undo */
 
-/* ── Plan storyboard: replaces the workspace (canvas, divider, score rails) in Plan mode ── */
-/* From the stages PRISM checks, the plan takes the document column and the score cards stay on the right,
-   the same layout as Evaluate a draft. The Outline stage has nothing to score, so it uses the full width. */
+/* ── Plan storyboard: replaces the document column in Plan mode; the Brief and Frameworks bars and the score cards stay,
+   the same layout as Evaluate a draft. The Brief's format is locked to Video / animation; the audience stays editable. ── */
 .stage.is-plan > .canvas{display:none !important}
-.stage.is-plan.plan-early > :not(.top-bars):not(.plan){display:none !important}
-.stage.is-plan.plan-early > .top-bars{display:none}   /* Outline: no Brief or Frameworks yet (plan.js) */
-.stage.is-plan.plan-early > .plan{grid-column:1 / -1}
+.stage.is-plan #brief-top-clear, .stage.is-plan .fmt-pick{display:none !important}   /* no Format section; Clear would also drop the locked format */
+.fw-tag .tag-lock{width:12px;height:12px;margin-right:var(--sp-1)}
 .plan{grid-column:1;grid-row:2;min-height:0;overflow-y:auto;background:var(--sheet);border:var(--w-hair) solid var(--rule);border-radius:var(--radius-sheet)}
+.plan{display:flex;flex-direction:column}
 .plan[hidden]{display:none}
-.plan-head{padding:var(--sp-6) var(--inset) var(--sp-3)}
-.plan-title-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-4)}
-.plan-wip{margin:0;color:var(--warn);font-size:var(--fs-sm)}
-.mode-wip{margin-left:var(--sp-2);padding:0 var(--sp-1);border:var(--w-mark) solid currentColor;border-radius:var(--radius-control);font-size:var(--fs-xs);font-weight:var(--fw-strong);line-height:1.4}
-.plan-title{margin:0;font-size:var(--fs-2xl);font-weight:var(--fw-strong);line-height:var(--lh-tight);color:var(--ink)}
-.plan-nav{padding:0 var(--inset);border-bottom:var(--w-hair) solid var(--rule)}
-.plan-steps{list-style:none;margin:0;padding:0;display:flex;gap:var(--sp-6)}
+/* Script: the writing field is the whole panel, like the Material canvas */
+.plan-stage{flex:1 0 auto}
+.plan-stage.is-script{display:flex;flex-direction:column}
+.plan-stage textarea.plan-script{flex:1;width:100%;min-height:240px;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;resize:none;font:inherit;font-size:var(--fs-sm);line-height:var(--lh-prose);color:var(--ink)}
+.plan-stage textarea.plan-script::placeholder{color:var(--ink-2)}
+.plan-stage textarea.plan-script:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:var(--sp-2)}
+/* The Plan's card on the right, above the score cards */
+.plan-side{margin-bottom:var(--sp-4);padding:var(--sp-4) var(--inset);background:var(--sheet);border:var(--w-hair) solid var(--rule);border-radius:var(--radius-sheet)}
+.plan-side[hidden], .stage:not(.is-plan) .plan-side{display:none}
+.plan-side-h{margin:0 0 var(--sp-3);font-size:var(--fs-sm);font-weight:var(--fw-strong);color:var(--ink)}
+.plan-rows{margin:0;border-top:var(--w-hair) solid var(--rule)}
+.plan-row{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-3);padding:var(--sp-2) 0;border-bottom:var(--w-hair) solid var(--rule);font-size:var(--fs-sm)}
+.plan-row dt{color:var(--ink)}
+.plan-row dd{margin:0;font-weight:var(--fw-strong);color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.plan-side .plan-recap{margin:var(--sp-3) 0 0}
+.plan-side .plan-checks{margin:0;border-top:0}
+.plan-side .plan-checks li:last-child{border-bottom:0;padding-bottom:0}
+.plan-side .plan-checks label{position:relative}
+.plan-side .plan-checks input{position:absolute;right:100%;top:3px;width:12px;height:12px;margin:0 2px 0 0;transform:none}
+.mode-wip{display:inline-block;margin-left:var(--sp-2);padding:1px var(--sp-1);border:var(--w-hair) solid currentColor;border-radius:var(--radius-control);font-size:var(--fs-xs);font-weight:var(--fw-strong);line-height:1.1;vertical-align:middle}   /* the outline stays clear of the button's own edges */
+/* Step-by-step guide switch: on = Story, Script, Sketch, Check; off = just the storyboard sheet */
+.plan-guide{display:inline-flex;align-items:center;gap:var(--sp-2);padding:0;border:0;background:none;font:inherit;font-size:var(--fs-sm);color:var(--ink);cursor:pointer}
+.plan-sw{position:relative;flex:none;width:30px;height:18px;border:var(--w-hair) solid var(--ink-2);border-radius:9px;transition:background-color var(--dur-quick),border-color var(--dur-quick)}
+.plan-sw::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--ink-2);transition:transform var(--dur-quick),background-color var(--dur-quick)}
+.plan-guide[aria-checked="true"] .plan-sw{background:var(--ink);border-color:var(--ink)}
+.plan-guide[aria-checked="true"] .plan-sw::after{background:var(--sheet);transform:translateX(12px)}
+.plan-guide:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:2px}
+.plan-bar{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--sp-6);min-height:52px;padding:var(--sp-2) var(--inset) 0;border-bottom:var(--w-hair) solid var(--rule)}
+.plan-bar .plan-guide{margin-bottom:var(--sp-1);min-height:32px}
+.plan-quick .plan-nav{display:none}
+.plan-steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 var(--sp-6)}
 .plan-step{display:flex;align-items:baseline;gap:var(--sp-2);padding:var(--sp-3) 0;border:0;border-bottom:var(--w-mark) solid transparent;margin-bottom:-1px;background:none;font:inherit;color:var(--ink-2);cursor:pointer}
 .plan-step:hover{color:var(--ink)}
 .plan-step.on{color:var(--ink);border-bottom-color:var(--ink)}
@@ -124,63 +147,66 @@ body.on-compass .site-page{visibility:hidden}
 .plan-stage{--ps-x:var(--inset);padding:var(--sp-5) var(--ps-x) var(--sp-8)}
 .plan-stage-h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* the stage name is already in the steps; kept for screen readers and focus */
 .plan-p{margin:0 0 var(--sp-4);font-size:var(--fs-sm);line-height:var(--lh-ui);color:var(--ink)}
-.plan-p b{font-weight:var(--fw-strong)}
-.plan-form{margin-bottom:var(--sp-5)}
-
+.plan-p b,.plan-recap b{font-weight:var(--fw-strong)}
+.plan-recap{margin:0 0 var(--sp-4);font-size:var(--fs-sm);line-height:var(--lh-ui);color:var(--ink-2)}
+.plan-recap b{color:var(--ink)}
+.plan-hint{margin:var(--sp-1) 0 0;font-size:var(--fs-xs);line-height:var(--lh-ui);color:var(--ink-2)}
+/* Fields hang: the box sits in the margin by its own padding and border, so the typed text lines up with every other line */
+.plan-f{--hang:calc(var(--pad-field-x) + var(--w-hair));margin-bottom:var(--sp-4)}
 .plan-f>span{font-size:var(--fs-sm);font-weight:var(--fw-strong);color:var(--ink)}
-.plan-f input,.plan-f textarea{width:100%;min-height:36px;padding:var(--pad-field-x);resize:vertical}
-.plan-f input::placeholder,.plan-f textarea::placeholder{color:var(--ink-2)}
-.plan-f input:focus-visible,.plan-f textarea:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:1px}
+.plan-fld{min-height:36px;padding:var(--pad-field-x);margin-left:calc(-1 * var(--hang));resize:vertical}
+.plan-f>.plan-fld{width:calc(100% + var(--hang))}
+.plan-fld::placeholder{color:var(--ink-2)}
+.plan-fld:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:1px}
+.plan-point{display:flex;align-items:center;gap:var(--sp-2)}
+.plan-point .plan-fld{flex:1 1 auto;min-width:0}
 .plan-sub{margin:0 0 var(--sp-2);font-size:var(--fs-sm);font-weight:var(--fw-strong);color:var(--ink)}
 .plan-checks{list-style:none;margin:0 0 var(--sp-5);padding:0;border-top:var(--w-hair) solid var(--rule)}
 .plan-checks li{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-3);padding:var(--sp-2) 0;border-bottom:var(--w-hair) solid var(--rule);font-size:var(--fs-sm);color:var(--ink)}
 .plan-checks label{display:flex;align-items:baseline;gap:var(--sp-2);flex:0 1 auto;cursor:pointer}
 .plan-checks input{margin:0;accent-color:var(--form-blue);transform:translateY(2px)}
 .plan-src{display:inline-flex;align-items:center;min-height:24px;font-size:var(--fs-xs);color:var(--ink-2);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
-.plan-auto li{padding-left:0}
 .plan-src:hover{color:var(--form-blue)}
-.plan-actions{margin-bottom:var(--sp-5)}
-.plan-cta{min-height:var(--h-control-lg);padding:0 var(--sp-5);font-size:var(--fs-sm)}
-.plan-scenes{margin-bottom:var(--sp-3)}
-/* Upload area: the dashed box hangs in the margin, its text lines up with everything else */
-.plan-drop{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-1);width:calc(100% + 2 * var(--sp-3));margin:0 calc(-1 * var(--sp-3)) var(--sp-3);padding:var(--sp-4) calc(var(--sp-3) - var(--w-mark));border:var(--w-mark) dashed var(--rule);border-radius:var(--radius-control);background:none;font:inherit;text-align:left;color:var(--ink);cursor:pointer}
-.plan-drop:hover{background:var(--hover)}
-.plan-drop:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:2px}
-.plan-drop-t{font-size:var(--fs-sm);font-weight:var(--fw-strong)}
-.plan-drop-s{font-size:var(--fs-xs);color:var(--ink-2)}
-.plan-alt{margin-left:calc(-1 * var(--sp-3))}
-/* A storyboard frame: the picture panel on the left, what's heard and read beside it */
-.plan-scene{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"hd hd" "a b" "a c";
-  gap:var(--sp-2) var(--sp-3);padding:var(--sp-3);margin:0 calc(-1 * var(--sp-3));border:var(--w-hair) solid var(--rule);border-radius:var(--radius-control);background:var(--sheet)}
-.plan-scene-hd{grid-area:hd}
-.plan-scene-n{font-size:var(--fs-sm);font-weight:var(--fw-strong);color:var(--ink);font-variant-numeric:tabular-nums}
-.plan-scene-x{min-height:var(--h-control-sm)}
-.plan-scene-shown{grid-area:a;grid-template-rows:auto 1fr}
-.plan-scene-said{grid-area:b}
-.plan-scene-os{grid-area:c;align-self:end}
-.plan-scene-shown textarea{height:100%;min-height:120px;background:var(--sheet-2);border-style:dashed}
-.plan-scene .plan-f>span{font-weight:var(--fw-regular);color:var(--ink-2);font-size:var(--fs-xs)}
+.plan-actions{margin:var(--sp-2) 0 var(--sp-5)}
+/* Filmstrip: one thumbnail a frame; the open frame is below it */
+.plan-strip{list-style:none;margin:0 0 var(--sp-5);padding:0;display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.plan-fr{position:relative;display:flex;align-items:center;justify-content:center;min-width:88px;height:56px;padding:0 var(--sp-3);border:var(--w-hair) solid var(--rule);border-radius:var(--radius-control);background:var(--sheet-2) center/cover no-repeat;font:inherit;font-size:var(--fs-sm);color:var(--ink-2);cursor:pointer}
+.plan-fr:hover{border-color:var(--ink-2)}
+.plan-fr.on{border:var(--w-mark) solid var(--ink);color:var(--ink)}
+.plan-fr:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:2px}
+.plan-fr-n{position:absolute;left:var(--sp-1);top:var(--sp-1);min-width:20px;padding:0 var(--sp-1);border-radius:var(--radius-xs);background:var(--sheet);font-size:var(--fs-xs);font-weight:var(--fw-strong);color:var(--ink);text-align:center;font-variant-numeric:tabular-nums}
+.plan-fr-add{border-style:dashed;background:none}
+.plan-frame-hd{margin-bottom:var(--sp-3)}
+.plan-frame-n{font-size:var(--fs-sm);font-weight:var(--fw-strong);color:var(--ink);font-variant-numeric:tabular-nums}
+.plan-picwrap{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-1);margin-bottom:var(--sp-4)}
+.plan-pic{display:flex;align-items:center;justify-content:center;width:100%;max-width:360px;aspect-ratio:16/9;padding:0;overflow:hidden;border:var(--w-mark) dashed var(--rule);border-radius:var(--radius-control);background:var(--sheet-2);font:inherit;font-size:var(--fs-sm);color:var(--ink-2);cursor:pointer}
+.plan-pic.has{border-style:solid;border-width:var(--w-hair)}
+.plan-pic:hover{border-color:var(--ink-2)}
+.plan-pic:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:2px}
+.plan-pic img{width:100%;height:100%;object-fit:cover}
+.plan-pic-x{margin-left:calc(-1 * var(--sp-3))}
+.plan-cols{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-5)}
+.plan-col{display:inline-flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-sm);color:var(--ink)}
+.plan-col input{width:36px;height:28px;padding:0;border:var(--w-hair) solid var(--rule);border-radius:var(--radius-control);background:none;cursor:pointer}
+.plan-ratio{font-size:var(--fs-sm);color:var(--ink-2)}
+.plan-ratio b{font-weight:var(--fw-strong);font-variant-numeric:tabular-nums}
+.plan-ratio.ok{color:var(--ink)}
+.plan-ratio.warn{color:var(--warn)}
+.plan-ratio.bad{color:var(--fail)}
 /* Next: pinned to the bottom of the plan's scroll area, full width of the stage column */
 .plan-next{position:sticky;bottom:0;z-index:var(--z-sticky);display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);
   margin:var(--sp-6) calc(-1 * var(--ps-x)) calc(-1 * var(--sp-8));padding:var(--sp-3) var(--ps-x);
   background:var(--sheet);border-top:var(--w-hair) solid var(--rule);box-shadow:var(--shadow-edge)}
 .plan-next-pos{font-size:var(--fs-sm);color:var(--ink-2);font-variant-numeric:tabular-nums}
 .plan-next-btn{min-height:var(--h-control-xl);padding:0 var(--sp-5);font-size:var(--fs-sm);font-weight:var(--fw-strong)}
-.plan-live{margin-top:calc(-1 * var(--sp-3));color:var(--ink-2)}
 /* Beside the score cards the plan is half width */
 .plan{container-type:inline-size}
 @container (max-width:720px){
   .plan-stage{--ps-x:var(--sp-4)}
-  .plan-head,.plan-nav{padding-left:var(--sp-4);padding-right:var(--sp-4)}
-}
-@container (max-width:520px){
-  .plan-scene{grid-template-columns:1fr;grid-template-areas:"hd" "a" "b" "c"}
-  .plan-scene-shown textarea{min-height:88px}
+  .plan-bar{padding-left:var(--sp-4);padding-right:var(--sp-4)}
 }
 @media (max-width:760px){
   .plan{overflow:visible;min-height:max-content}
-  .plan-scene{grid-template-columns:1fr;grid-template-areas:"hd" "a" "b" "c"}
-  .plan-scene-shown textarea{min-height:88px}
 }
 
 /* ── Stage: Brief + Frameworks bars on top; the document column and the score area below ── */
@@ -259,11 +285,8 @@ body.resizing{cursor:col-resize;user-select:none}
 .fw-top-grid-hdr .lbl{font-size:var(--fs-xs);font-weight:var(--fw-strong);color:var(--ink-2);font-variant-numeric:tabular-nums}
 .fw-top-grid-hdr .btn{margin-left:var(--sp-1)}
 .fw-top-grid{border-top:var(--w-hair) solid var(--rule)}
-/* Sort: a quiet select with an icon, matching the Filter button */
-.fw-sort{min-height:var(--h-control);padding:0 var(--sp-2);border-radius:var(--radius-control);color:var(--ink-2);cursor:pointer}
-.fw-sort:hover{background:var(--hover);color:var(--ink)}
-.fw-sort select{border:none;background:transparent;color:inherit;font-size:var(--fs-xs);font-weight:var(--fw-strong);cursor:pointer;padding:0 var(--sp-1)}
-.fw-sort select:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:2px;border-radius:var(--radius-xs)}
+/* Sort: a menu button next to Filter, same menu */
+.fw-sortwrap{margin-left:0}
 /* Frameworks panel: rows grouped by use case (default), area, or a flat sorted list */
 .fw-zone-h{padding:var(--sp-4) 0 var(--sp-2);font-size:var(--fs-xs);font-weight:var(--fw-strong);color:var(--ink);border-bottom:var(--w-hair) solid var(--rule)}
 .fw-zone-h span{font-weight:var(--fw-regular);color:var(--ink-2);font-variant-numeric:tabular-nums}
@@ -274,6 +297,8 @@ body.resizing{cursor:col-resize;user-select:none}
   align-items:start;margin:0 calc(-1 * var(--inset));padding:var(--sp-2) var(--inset);border-bottom:var(--w-hair) solid var(--rule);cursor:pointer;transition:background-color var(--dur-quick)}
 .fw-row:hover{background:var(--hover)}
 .fw-row:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:-2px;border-radius:var(--radius-control)}
+.fw-row.sug .fwc-box{border-style:dashed}
+.fwc-sug{color:var(--ink-2);font-style:italic}
 .fw-row.match{background:var(--selected)}
 .fwc-box{grid-area:box;width:var(--icon-sm);height:var(--icon-sm);margin-top:calc((1lh - var(--icon-sm)) / 2);border:var(--w-hair) solid var(--control-border);border-radius:var(--radius-xs);background:var(--sheet);
   display:flex;align-items:center;justify-content:center;font-size:var(--fs-xs);font-weight:var(--fw-strong);line-height:1;color:var(--sheet)}
@@ -1178,8 +1203,8 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
             <button type="button" data-v="idd" aria-pressed="false"       onclick="setBrief('audience','idd',this)" title="Intellectual or developmental disability, or extreme low literacy. Adds the CDC IDD/ELL score sheet.">IDD / extreme low literacy</button>
           </div>
 
-          <div class="tune-lbl"><span class="lbl-info" role="button" tabindex="0" id="fmt-hint" data-tip="Sets how many words to aim for. Web pieces must have alt text and clear links.">Format</span></div>
-          <div class="seg seg-wrap" id="seg-fmt" role="group" aria-label="Format">
+          <div class="tune-lbl fmt-pick"><span class="lbl-info" role="button" tabindex="0" id="fmt-hint" data-tip="Sets how many words to aim for. Web pieces must have alt text and clear links.">Format</span></div>
+          <div class="seg seg-wrap fmt-pick" id="seg-fmt" role="group" aria-label="Format">
             <button type="button" data-v="poster" aria-pressed="false"   onclick="setBrief('format','poster',this)">Poster</button>
             <button type="button" data-v="brochure" aria-pressed="false" onclick="setBrief('format','brochure',this)">Brochure</button>
             <button type="button" data-v="handout" aria-pressed="false"  onclick="setBrief('format','handout',this)">Handout</button>
@@ -1231,20 +1256,28 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
                 <button type="button" class="btn btn-quiet" role="menuitemradio" aria-checked="false" tabindex="-1" data-v="scored">Score</button>
                 <button type="button" class="btn btn-quiet" role="menuitemradio" aria-checked="false" tabindex="-1" data-v="partial">Partial score</button>
                 <button type="button" class="btn btn-quiet" role="menuitemradio" aria-checked="false" tabindex="-1" data-v="qual">Qualitative</button>
+                <div class="menu-sep" role="separator"></div>
+                <button type="button" class="btn btn-quiet" role="menuitem" tabindex="-1" data-act="clear-filter">Clear filter</button>
+                <button type="button" class="btn btn-quiet" role="menuitem" tabindex="-1" data-act="clear-sel" title="Untick every framework">Clear selection</button>
               </div>
               <button type="button" class="btn btn-secondary fw-filter-chip" id="fw-filter-chip" hidden></button>
             </div>
-            <label class="fw-sort row row-inline gap-tight" title="Sort the list">
-              <svg class="icon fw-filter-ico" aria-hidden="true" focusable="false"><use href="/icons.svg#sort"/></svg>
-              <span class="sr-only">Sort</span>
-              <select id="fw-sort" onchange="setFwSort(this.value)">
-                <option value="usecase">By use case</option>
-                <option value="area">By area</option>
-                <option value="recommended">Recommended</option>
-                <option value="name">Name A–Z</option>
-              </select>
-            </label>
-            <button type="button" class="btn btn-quiet" onclick="clearFrameworks()" title="Untick every framework and reset the filter" aria-label="Clear selected frameworks">Clear</button>
+            <div class="fw-filter fw-sortwrap" id="fw-sortwrap">
+              <button type="button" class="btn btn-quiet" id="fw-sort-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="seg-sort" title="Sort the list">
+                <svg class="icon fw-filter-ico" aria-hidden="true" focusable="false"><use href="/icons.svg#sort"/></svg>
+                <span id="fw-sort-lbl">By use case</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#chev-down"/></svg>
+              </button>
+              <div class="pop pop-fit menu menu-check fw-filter-menu" id="seg-sort" role="menu" aria-label="Sort frameworks" hidden>
+                <button type="button" class="btn btn-quiet" role="menuitemradio" aria-checked="true" tabindex="-1" data-v="usecase">By use case</button>
+                <button type="button" class="btn btn-quiet" role="menuitemradio" aria-checked="false" tabindex="-1" data-v="area">By area</button>
+                <button type="button" class="btn btn-quiet" role="menuitemradio" aria-checked="false" tabindex="-1" data-v="recommended">Recommended</button>
+                <button type="button" class="btn btn-quiet" role="menuitemradio" aria-checked="false" tabindex="-1" data-v="name">Name A–Z</button>
+                <div class="menu-sep" role="separator"></div>
+                <button type="button" class="btn btn-quiet" role="menuitem" tabindex="-1" data-act="clear-sort">Clear sort</button>
+                <button type="button" class="btn btn-quiet" role="menuitem" tabindex="-1" data-act="clear-sel" title="Untick every framework">Clear selection</button>
+              </div>
+            </div>
           </div>
           <div class="fw-top-grid" id="fw-top-grid" role="group" aria-labelledby="fw-grid-lbl"></div>
         </div>
@@ -1255,11 +1288,11 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
 
   <!-- ── PLAN FROM AN IDEA: shown instead of the workspace in Plan mode (plan.js) ── -->
   <section class="plan" id="plan" aria-labelledby="plan-h" hidden>
-    <div class="plan-head">
-      <div class="plan-title-row"><h2 class="plan-title" id="plan-h">Plan an animation</h2>
-        <p class="plan-wip" role="note"><strong>Work in progress.</strong> Some stages may change.</p></div>
+    <h2 class="sr-only" id="plan-h">Plan storyboard</h2>
+    <div class="plan-bar">
+      <nav class="plan-nav" aria-label="Stages"><ol class="plan-steps" id="plan-steps"></ol></nav>
+      <button type="button" class="plan-guide push" id="plan-guide" role="switch" aria-checked="true" onclick="planToggleGuide()" title="Turn off to work straight on the storyboard sheet: a frame for each scene, with its script and a colour check."><span class="plan-sw" aria-hidden="true"></span>Step-by-step guide</button>
     </div>
-    <nav class="plan-nav" aria-label="Stages"><ol class="plan-steps" id="plan-steps"></ol></nav>
     <div class="plan-stage" id="plan-stage"></div>
   </section>
 
@@ -1435,6 +1468,8 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
   <div class="splitter" id="splitter" role="separator" aria-orientation="vertical" aria-controls="canvas" aria-label="Resize the document panel" tabindex="0" title="Drag to resize. Double-click to reset."></div>
 
   <div class="rail-scroll" id="rail-scroll">
+  <!-- Plan storyboard: counts and checks for the open stage (plan.js) -->
+  <section class="plan-side" id="plan-side" hidden></section>
   <!-- Getting started: fills the card area while no cards are showing -->
   <section class="guide" id="guide" aria-labelledby="guide-title" hidden>
     <h2 class="guide-title" id="guide-title">How to check your material</h2>
@@ -1476,7 +1511,7 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
         <li><b>Nothing is uploaded.</b> Your files and text are saved only in this browser. No one else can see them.</li>
         <li><b>Refresh or come back later:</b> your work is still here.</li>
         <li><b>It’s gone</b> if you clear this site’s data, or switch to another browser or computer.</li>
-        <li><b>Clear</b> in the Material panel removes it now.</li>
+        <li><b>Clear</b> in the top bar removes it now.</li>
       </ul>
     </div>
   </section>
@@ -1759,7 +1794,7 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
 <input type="file" id="file-doc" accept=".doc,.docx,.txt,.html,.htm,.md,.pdf,image/*" style="display:none">
 <input type="file" id="file-img" accept="image/*" style="display:none">
 
-<script src="frameworks.js?v=20261027d"></script>
+<script src="frameworks.js?v=20261202a"></script>
 <script src="fw-judge.js?v=20261027b"></script>
 <script>
 'use strict';
@@ -2585,7 +2620,9 @@ function renderBriefTargets(){
   const picks = [pick('seg-aud', brief.audience), pick('seg-fmt', brief.format)].filter(Boolean);
   const bclr = $('brief-top-clear'); if(bclr) bclr.style.display = (brief.audience || brief.format || (brief.notes || '').trim()) ? '' : 'none';
   if(summary) summary.innerHTML = picks.length
-    ? picks.map(t => '<span class="tag fw-tag">' + escapeHtml(t) + '</span>').join('')
+    ? picks.map(t => fwPlanning() && t === pick('seg-fmt', brief.format)
+        ? '<span class="tag fw-tag" title="The format is locked in Plan storyboard"><svg class="icon tag-lock" aria-hidden="true" focusable="false"><use href="/icons.svg#lock"/></svg>' + escapeHtml(t) + '<span class="sr-only">, locked</span></span>'
+        : '<span class="tag fw-tag">' + escapeHtml(t) + '</span>').join('')
     : '<span class="fw-top-empty">Pick an audience and format</span>';
   if(el) el.innerHTML =
     '<div><span class="bt-k">Reading</span>' + (a
@@ -2929,9 +2966,13 @@ function syncGuide(){
   const done = {
     'gs-brief': !!(brief.audience || brief.format),
     'gs-text':  hasContent(),
-    'gs-fw':    Object.keys(fwManual).some(k => fwManual[k] === true) || briefFrameworks().length > 0,
+    'gs-fw':    Object.keys(fwManual).some(k => fwManual[k] === true) || false,
   };
   renderSteps(done, anyCard && hasContent());
+  // In Plan storyboard the steps say what is already set and where to write
+  const pl = fwPlanning();
+  const gtxt = pl ? { 'gs-brief':'Pick the audience. The format is locked to Video / animation.', 'gs-text':'Write the script or add frames in the plan on the left. Scores appear here as soon as there are words.', 'gs-fw':'PEMAT-A/V, Readability and UPL are on. Open Frameworks to change them.' } : null;
+  ['gs-brief','gs-text','gs-fw'].forEach(id => { const p = $(id).querySelector('p'); if(p.dataset.o === undefined) p.dataset.o = p.textContent; p.textContent = gtxt ? gtxt[id] : p.dataset.o; });
   // until there's material, the steps show in place of the cards, even with a Brief and frameworks set:
   // cards with nothing to score (checklists waiting for text, the 508 card) would only say so
   const steps = !anyCard || !hasContent();
@@ -2988,7 +3029,7 @@ function clearAll(){
   [fwManual, fwRatings, fwOpen].forEach(o => Object.keys(o).forEach(k => delete o[k]));
   fwOutFilter = 'all'; syncOutFilterUi();
   if(typeof planClearStash === 'function') planClearStash();   // the file set aside from Evaluate goes too
-  if(typeof PLAN_EMPTY === 'function'){ planBoardStop(); plan = PLAN_EMPTY(); planSave(); if(fwPlanning()) renderPlan(); }
+  if(typeof PLAN_EMPTY === 'function'){ planBoardStop(); plan = PLAN_EMPTY(); planSave(); if(fwPlanning()) planAfterClear(); }
   renderFwTopBar(); analyze(); pushNav();
   flashHint('Cleared. Your saved versions are still in History.');
 }
@@ -6178,8 +6219,10 @@ FW_LEVEL.readability = 'AUTO';
 const FW_MODES = Object.fromEntries(PEA_FW.map(f => [f.key, f.modes || 'both']));
 const FW_CANVAS = window.PEA_FRAMEWORKS.MODE_CANVAS || { both:['plan','evaluate'] };
 function fwAvailable(){
-  const canvas = fwPlanning() ? 'plan' : 'evaluate';
-  return Object.keys(FW_LABEL).filter(k => FW_LEVEL[k] !== 'OFFDOC' && (FW_CANVAS[FW_MODES[k]] || FW_CANVAS.both).includes(canvas));
+  const planning = fwPlanning(), canvas = planning ? 'plan' : 'evaluate';
+  const list = Object.keys(FW_LABEL).filter(k => FW_LEVEL[k] !== 'OFFDOC' && (FW_CANVAS[FW_MODES[k]] || FW_CANVAS.both).includes(canvas));
+  // Plan storyboard plans an animation: only the frameworks that apply to video (plan.js)
+  return planning && window.PLAN_FWS ? list.filter(k => window.PLAN_FWS.includes(k)) : list;
 }
 const FW_BADGE = {
   AUTO:    { label:'Auto-scored',     tip:'The tool computes the result directly from your text.' },
@@ -6726,14 +6769,24 @@ function resetLiveOverrides(){ Object.keys(FW_LIVE).forEach(k => { if(fwManual[k
 // Picked on purpose: ticked in Frameworks, or switched on by the Brief (an untick wins)
 // In Plan storyboard nothing switches itself on: only what the plan turns on (or you tick) counts
 function fwPlanning(){ const st = $('stage'); return !!st && st.classList.contains('is-plan'); }
-function fwChosen(f){ return fwManual[f] === true || (!fwPlanning() && fwManual[f] !== false && briefFrameworks().includes(f)); }
+function fwChosen(f){ return fwManual[f] === true; }
+// briefSuggested: what the Brief suggests that is not ticked now (you unticked it)
+function briefSuggested(){
+  if(fwPlanning()) return [];
+  const sel = selectedFrameworks();
+  return briefFrameworks().filter(f => fwAvailable().includes(f) && !sel.includes(f));
+}
+// What the Brief suggests that this canvas offers: shown first in the Frameworks list, and ticked
+// for you (an untick wins). Not in Plan storyboard.
+function briefPicks(){ return fwPlanning() ? [] : briefFrameworks().filter(f => fwAvailable().includes(f)); }
 function fwLiveInUse(f){
   const m = FW_LIVE[f] && $(FW_LIVE[f]);
   return !!m && !m.classList.contains('hidden') && !m.classList.contains('na-hidden') && hasContent();
 }
 function selectedFrameworks(){
   if(fwPlanning()) return fwAvailable().filter(f => fwManual[f] === true);
-  return fwAvailable().filter(f => fwManual[f] === true || (fwManual[f] !== false && (fwLiveInUse(f) || briefFrameworks().includes(f))));
+  const picks = briefPicks();
+  return fwAvailable().filter(f => fwManual[f] === true || (fwManual[f] !== false && (fwLiveInUse(f) || picks.includes(f))));
 }
 function toggleFwManual(f){
   const currentlySelected = selectedFrameworks().includes(f);
@@ -6764,10 +6817,10 @@ function syncOutFilterUi(){
   chip.title = 'Show all frameworks again';
 }
 // Filter menu: Arrow keys move, Enter or Space picks, Escape closes and returns to the button, a click outside closes
-(function(){
-  const btn = $('fw-filter-btn'), menu = $('seg-outtype'), chip = $('fw-filter-chip');
+// The Filter and Sort menus share this: radios pick a value, "Clear …" items run an action
+function fwMenu(btn, menu, onPick, onAct){
   if(!btn || !menu) return;
-  const items = () => [...menu.querySelectorAll('[role="menuitemradio"]')];
+  const items = () => [...menu.querySelectorAll('[role^="menuitem"]')];
   function open(idx){
     menu.hidden = false;
     btn.setAttribute('aria-expanded', 'true');
@@ -6803,9 +6856,9 @@ function syncOutFilterUi(){
     if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); open(e.key === 'ArrowUp' ? items().length - 1 : null); }
   });
   menu.addEventListener('click', e => {
-    const it = e.target.closest('[role="menuitemradio"]');
+    const it = e.target.closest('[role^="menuitem"]');
     if(!it) return;
-    setOutFilter(it.dataset.v);
+    if(it.dataset.act) onAct(it.dataset.act); else onPick(it.dataset.v);
     close(true);
   });
   menu.addEventListener('keydown', e => {
@@ -6819,9 +6872,19 @@ function syncOutFilterUi(){
     else if(e.key === 'Tab'){ close(false); return; }
     if(next !== null){ e.preventDefault(); its[next].focus(); }
   });
-  document.addEventListener('click', e => { if(!menu.hidden && !e.target.closest('#fw-filter')) close(false); }, true);
-  if(chip) chip.addEventListener('click', () => { setOutFilter('all'); btn.focus(); });
-})();
+  document.addEventListener('click', e => { if(!menu.hidden && !e.target.closest('.fw-filter')) close(false); }, true);
+  // opening one closes the other
+  btn.addEventListener('click', () => { document.querySelectorAll('.fw-filter-menu').forEach(m => { if(m !== menu && !m.hidden){ m.hidden = true; const b = m.parentElement.querySelector('[aria-expanded]'); if(b) b.setAttribute('aria-expanded', 'false'); } }); });
+}
+// Clear selection: untick every framework. Clear filter / Clear sort: back to the defaults.
+function fwMenuAct(a){
+  if(a === 'clear-sel') clearFrameworks();
+  else if(a === 'clear-filter') setOutFilter('all');
+  else if(a === 'clear-sort') setFwSort('usecase');
+}
+fwMenu($('fw-filter-btn'), $('seg-outtype'), setOutFilter, fwMenuAct);
+fwMenu($('fw-sort-btn'), $('seg-sort'), setFwSort, fwMenuAct);
+{ const chip = $('fw-filter-chip'); if(chip) chip.addEventListener('click', () => { setOutFilter('all'); $('fw-filter-btn').focus(); }); }
 function renderFwTopGrid(){
   const selected = selectedFrameworks();
   const grid = $('fw-top-grid');
@@ -6832,14 +6895,17 @@ function renderFwTopGrid(){
   // a re-render replaces the rows: keep keyboard focus on the row that had it
   const had = document.activeElement && document.activeElement.closest && document.activeElement.closest('#fw-top-grid .fw-row');
   const hadKey = had ? had.dataset.f : null;
-  const sortSel = $('fw-sort'); if(sortSel && sortSel.value !== fwSort) sortSel.value = fwSort;
-  // "Default" heads the list in every sort: the checks that run on any text (Plain language and,
-  // where this canvas offers it, Readability). The rest are grouped by the chosen sort
-  const defaults = FW_DEFAULT.filter(f => shown.includes(f));
+  syncSortUi();
+  // What the Brief suggests heads the list (ticked for you; an untick wins), then "Default": the
+  // checks that run on any text (Plain language and, where this canvas offers it, Readability).
+  // The rest are grouped by the chosen sort
+  const picks = briefPicks().filter(f => shown.includes(f));
+  const defaults = FW_DEFAULT.filter(f => shown.includes(f) && !picks.includes(f));
   const nDef = defaults.length + (fwOutFilter === 'all' ? 1 : 0);
-  grid.innerHTML = (nDef ? '<div class="fw-zone-h row row-baseline" role="presentation">Default <span>' + nDef + '</span></div>' : '')
+  grid.innerHTML = (picks.length ? '<div class="fw-zone-h row row-baseline" role="presentation">Suggested by your Brief <span>' + picks.length + '</span></div>' + picks.map(fwPickRow).join('') : '')
+    + (nDef ? '<div class="fw-zone-h row row-baseline" role="presentation">Default <span>' + nDef + '</span></div>' : '')
     + (fwOutFilter === 'all' ? fwPlainRow() : '') + defaults.map(fwPickRow).join('')
-    + fwSortedGroups(shown.filter(f => !defaults.includes(f))).map(g =>
+    + fwSortedGroups(shown.filter(f => !defaults.includes(f) && !picks.includes(f))).map(g =>
     (g.name ? '<div class="fw-zone-h row row-baseline" role="presentation">' + escapeHtml(g.name) + ' <span>' + g.items.length + '</span></div>' : '')
     + g.items.map(fwPickRow).join('')).join('');
   if(hadKey){ const r = grid.querySelector('.fw-row[data-f="' + hadKey + '"]'); if(r) r.focus(); }
@@ -6847,7 +6913,12 @@ function renderFwTopGrid(){
 // ── Sort: by use case (default), area, recommended order, or name ──
 let fwSort = 'usecase';   // default: grouped by use case
 try { const v = localStorage.getItem('pea.fwSort'); if(['area','recommended','name','usecase'].includes(v)) fwSort = v; } catch(e){}
-function setFwSort(v){ fwSort = v; try { localStorage.setItem('pea.fwSort', v); } catch(e){} renderFwTopGrid(); }
+const FW_SORT_LABEL = { usecase:'By use case', area:'By area', recommended:'Recommended', name:'Name A–Z' };
+function syncSortUi(){
+  const l = $('fw-sort-lbl'); if(l) l.textContent = FW_SORT_LABEL[fwSort];
+  document.querySelectorAll('#seg-sort [role="menuitemradio"]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.v === fwSort)));
+}
+function setFwSort(v){ if(!FW_SORT_LABEL[v]) v = 'usecase'; fwSort = v; try { localStorage.setItem('pea.fwSort', v); } catch(e){} renderFwTopGrid(); }
 // Returns [{ name, items }]; a group with no name renders as a plain list
 function fwSortedGroups(shown){
   const P = window.PEA_FRAMEWORKS;
@@ -6901,7 +6972,8 @@ function fwPickRow(f){
   const bd = FW_BADGE[FW_LEVEL[f]];
   const out = fwOutType(f);
   // clicks and Space/Enter are handled once on the list (below), not per row
-  return '<div class="fw-row' + (isSel ? ' match' : '') + '" role="checkbox" tabindex="0" aria-checked="' + isSel + '" data-f="' + f + '" aria-describedby="fwd-' + f + '">'
+  const sug = !isSel && briefSuggested().includes(f);
+  return '<div class="fw-row' + (isSel ? ' match' : '') + (sug ? ' sug' : '') + '" role="checkbox" tabindex="0" aria-checked="' + isSel + '" data-f="' + f + '" aria-describedby="fwd-' + f + '">'
     + '<span class="fwc-box" aria-hidden="true"></span>'
     // row 1 abbreviation · row 2 full name · then what it checks
     + '<span class="fwc-main"><span class="name" data-tip="' + escapeHtml(FW_FULL[f]) + '">' + FW_LABEL[f] + '</span>' + fwSourceLink(f)
@@ -6910,7 +6982,7 @@ function fwPickRow(f){
     + fwUseCaseTags(f)
     + '</span>'
     // output type is a tag; how it's scored is plain text, so the two read differently
-    + '<span class="fwc-meta row row-baseline gap-group"><span class="fwc-out">' + OUT_LABEL[out] + '</span>'
+    + '<span class="fwc-meta row row-baseline gap-group">' + (sug ? '<span class="fwc-sug">suggested</span>' : '') + '<span class="fwc-out">' + OUT_LABEL[out] + '</span>'
     + '<span class="fwc-how" title="' + escapeHtml(bd.tip) + '">' + bd.label + '</span></span>'
     + '</div>';
 }
@@ -7118,6 +7190,10 @@ function setMode(m, btn){
   if(planning !== wasPlanning){
     renderFwTopBar(); analyze();
     setTopPanel('fw', $('fw-top-panel').classList.contains('open'));   // "Show all N": each canvas offers its own set
+    // Plan storyboard locks the format only: no Format section, a lock on its tag
+    renderBriefTargets();
+    $('brief-top-btn').title = planning ? 'Pick the audience. The format is locked to Video / animation in Plan storyboard.' : 'Your brief sets the targets every other card scores against.';
+    setTopPanel('brief', false);
   }
   if(typeof planBackSync === 'function') planBackSync();
 }
@@ -7676,14 +7752,17 @@ const workStore = DEMO ? { save(){}, wipe(){ return Promise.resolve(); }, restor
     t.onerror = () => rej(t.error);
   }));
   function snapshot(){
-    stashActive();
+    // While the Plan holds its own words in the editor, what is saved is Evaluate's set-aside work, so a
+    // refresh never turns the plan into Evaluate's draft (the Plan keeps its own copy, plan.js)
+    const away = typeof planOwns !== 'undefined' && planOwns && typeof planStash !== 'undefined' && planStash;
+    if(!away) stashActive();
     return {
       v: 1,
       fileHistory: fileHistory.map(f => Object.assign({}, f, { when: +f.when })),
-      activeFileId,
-      draftHtml: activeFileId ? '' : editor.innerHTML,     // typed or pasted text with no file
+      activeFileId: away ? planStash.fileId : activeFileId,
+      draftHtml: away ? (planStash.fileId ? '' : planStash.html) : (activeFileId ? '' : editor.innerHTML),     // typed or pasted text with no file
       versions: versions.map(x => Object.assign({}, x, { when: +x.when })),
-      brief: { audience: brief.audience, format: brief.format, notes: brief.notes || '' },
+      brief: { audience: brief.audience, format: away ? planStash.format : brief.format, notes: brief.notes || '' },
       manual: Object.assign({}, manual)
     };
   }

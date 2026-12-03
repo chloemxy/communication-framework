@@ -4,6 +4,78 @@ Every change to the site is recorded here, newest first. Each entry names the br
 what changed, why, and where it is deployed on Vercel (pushes to a branch make a
 Preview deployment; `master` is Production).
 
+## 2026-12-03 — Plan storyboard: audience can be changed, only the format is locked
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
+
+- The Brief opens in Plan storyboard again (the bar says "Edit brief", not "Locked"), so the audience can be
+  changed. There is no Format section there; the "Video / animation" tag in the bar carries a lock. Clear stays
+  hidden. The guide step says to pick the audience.
+
+## 2026-12-03 — Frameworks: suggestions on top and ticked; Clear moves into the menus
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
+
+- Frameworks the Brief suggests are listed first, under "Suggested by your Brief", and ticked already. Unticking
+  one wins and marks it "suggested". The "Apply suggestions" banner is gone. Plan storyboard is unchanged.
+- The loose Clear button in the Frameworks list header is gone (it wrapped to a second line). The Filter menu
+  ends with "Clear filter" and "Clear selection", the Sort menu with "Clear sort" and "Clear selection".
+- Sort is now a menu button like Filter (it was a native select, which can't hold those items). Both menus share
+  one script, and opening one closes the other.
+- What's new line updated.
+
+## 2026-12-03 — Plan storyboard: left panel is only for writing; counts and checks on the right
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
+
+- Script stage: the narration field fills the whole panel, like the Material canvas in Evaluate a draft.
+- Word count, run time and scenes (and the Story answers) moved to a "Script length" card on the right, above
+  the score cards. The Sketch stage has a "Storyboard" card there: frames, pictures, low contrast, length.
+- Removed the "PRISM checks" list and the PEMAT-A/V and UPL ticks: the Framework checklists card already has
+  them. Three ticks remain, which no framework card covers: contrast (WCAG 1.4.3), captions (1.2.2), audio
+  description (1.2.5).
+- Dropped the Check stage. Stages are now Story, Script, Sketch.
+
+## 2026-12-02 — Plan storyboard: same layout as a draft, planned from a blank page
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
+
+- Plan storyboard now uses the Evaluate-a-draft layout: Brief and Frameworks bars on top, the plan where the
+  Material canvas is, and on the right the "How to check your material" steps until there are words, then the
+  score cards. The old empty canvas is gone.
+- The Brief is locked to Video / animation (shows "Locked", no Clear). Only the frameworks for animation are
+  offered: PEMAT-A/V, Readability, UPL. Readability's mode in `frameworks.js` went from evaluate-only to both.
+- Script upload removed from the plan (do that in Evaluate a draft).
+- Four stages: **Story** (who, the one action, 2 to 4 key points), **Script** (narration; words and run time
+  at 130 words a minute), **Sketch** (a filmstrip of frames: picture, Shown, Said, Words on screen, text and
+  background colour with a contrast ratio, planning checks) and **Check** (what is ready, what is still to plan).
+  The script lives in the frames' "Said", so one source feeds every stage; the cards score said + on-screen words.
+- New **Step-by-step guide** switch in the plan header. Off = only the storyboard sheet (the Sketch view) for
+  experienced users. "Open script in Evaluate" hands the words over, with "Back to plan".
+- Fixed: entering or leaving the Plan used to wipe Evaluate's file list, History and saved copy (it called the
+  Clear routine); it now keeps them. A refresh while in the Plan no longer saves the plan's words as Evaluate's draft.
+- All text on one left edge (measured 36.7px for labels, hints, fields, checks, strip); fields hang in the margin.
+- Guide's privacy note says Clear is in the top bar.
+- Removed the "Plan an animation" title and the "Work in progress" line inside the plan (the toggle's WIP tag stays).
+  The step-by-step switch now sits at the right end of the stage tabs.
+
+## 2026-12-02 — Brief suggests frameworks; you confirm them
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
+
+- Picking an audience or format in the Brief no longer ticks frameworks by itself. In the Frameworks list the
+  matching ones show a dashed box and "suggested", with one **Apply N suggestions** button above the list.
+- Once applied (or ticked), a framework shows on the right panel even with nothing in the workspace: scoring ones
+  say they need text, checklists can be ticked straight away. Plan storyboard is unchanged (no suggestions there).
+- CCI and PEMAT cards now follow the tick only, not the Brief.
+
+## 2026-12-02 — Toggle's WIP tag: outline no longer touches the button's edges
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
+
+- The tag's outline now has a 1px line and a tighter height, so it clears the top and bottom of the
+  "Plan storyboard" button (measured: 2.6px above and below, where it was 0.6px).
+
 ## 2026-12-02 — "Plan from an idea" renamed "Plan storyboard"
 
 Branch: `refresh-and-fixes` · Merged to `master` (Production)
@@ -39,7 +111,7 @@ Branch: `refresh-and-fixes` · Merged to `master` (Production)
 
 ## 2026-12-03 — What's new: "Where things moved" list on top
 
-Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
 
 - **New "Where things moved" section** above "Updates" in the What's new panel. Each row names a feature as
   people knew it and where it lives now, with the place as a blue chip at the right: Studio, Framework

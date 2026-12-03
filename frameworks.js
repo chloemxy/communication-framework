@@ -31,7 +31,7 @@
       desc: 'Quality of written information about treatment choices.', modes: 'evaluate', decision: 'Keep (conditional)', output: 'score',
       source: { label: 'University of Oxford', url: 'https://www.ndph.ox.ac.uk/research/research-groups/applied-health-research-unit-ahru/discern' } },
     { key: 'readability', id: 'READABILITY',    zone: 'clarity',  label: 'Readability',         name: 'Flesch Reading Ease and Flesch-Kincaid Grade',
-      desc: 'Reading grade and ease from word and sentence length.', modes: 'evaluate', decision: 'Keep', output: 'score',
+      desc: 'Reading grade and ease from word and sentence length.', modes: 'both', decision: 'Keep', output: 'score',
       source: { label: 'Flesch (1948)', url: 'https://doi.org/10.1037/h0057532' } },
     { key: 'cdceq',       id: 'CDC_EQUITY',     zone: 'clarity',  label: 'CDC Inclusive Comms', name: 'Centers for Disease Control and Prevention Health Equity Guiding Principles for Inclusive Communication',
       desc: 'CDC’s principles and preferred terms for respectful, inclusive language.', modes: 'both', decision: 'Keep', output: 'checklist',
