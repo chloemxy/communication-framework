@@ -6,6 +6,7 @@
  * 2. Cards rise in. A Studio card that appears (new material, a Brief change) fades up.
  * 3. Folding. PRISMMotion.fold(card, apply) opens or closes a card's body smoothly;
  *    the Studio's toggleCollapse uses it.
+ * 4–7. Meters fill, counts tick, rating marks slide in, and Apply confirms before its card folds away.
  * Everything is skipped when the person asks for reduced motion.
  */
 (function(){
@@ -65,7 +66,10 @@
     var was = shown.get(m), is = visible(m);
     shown.set(m, is);
     if (was === false && is && !reduce() && m.animate)
+    {
       m.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: OUT });
+      fillMeters(m);
+    }
   }
 
   // ── 3. Folding a card ──
@@ -98,30 +102,90 @@
     }
   }
 
+  // ── 4. Meters fill from empty when their card appears ──
+  function fillMeters(card){
+    card.querySelectorAll('.meter-fill').forEach(function(f){
+      if (f.animate && f.style.width) f.animate([{ width: '0%' }, { width: f.style.width }], { duration: 520, easing: OUT });
+    });
+  }
+
+  // ── 5. Counts tick: a score or count that changes slides up into place ──
+  var TICKS = '.tag[id], .meter-num, #fw-top-count, #ver-top-n';
+  var counts = new WeakMap();          // element → { text, at }
+  function tick(el){
+    var was = counts.get(el), text = el.textContent, now = Date.now();
+    if (was && was.text === text) return;
+    counts.set(el, { text: text, at: now });
+    if (!was || !was.text.trim() || reduce() || !el.animate || !el.offsetParent) return;
+    if (now - was.at < 600) return;    // changing as someone types: leave it still
+    el.animate([{ opacity: .2, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: OUT });
+  }
+
+  // ── 6. A chosen rating's mark slides in (lists redraw on a pick, so find the new button) ──
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.rate-b');
+    if (!b || b.classList.contains('on')) return;
+    var k = b.getAttribute('data-k');
+    setTimeout(function(){
+      var n = k ? document.querySelector('.rate-b[data-k="' + k + '"]') : b;
+      if (!n || !n.classList.contains('on') || reduce()) return;
+      n.classList.add('just-on');
+      setTimeout(function(){ n.classList.remove('just-on'); }, 400);
+    }, 0);
+  }, true);
+
+  // ── 7. Apply: the button confirms, the card folds away, then the change is made ──
+  function applied(btn, card, done){
+    if (!card || !card.animate || reduce()) { done(); return; }
+    if (card._applying) return;
+    card._applying = true;
+    var html = btn && btn.innerHTML, fold;
+    if (btn) {
+      btn.style.minWidth = btn.offsetWidth + 'px';
+      btn.classList.add('is-done');
+      btn.innerHTML = '<svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#check"/></svg>Applied';
+    }
+    setTimeout(function(){
+      card.style.overflow = 'hidden';
+      fold = card.animate([{ height: card.offsetHeight + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 260, easing: EASE, fill: 'forwards' });
+      setTimeout(function(){
+        done();                        // redraws the list
+        setTimeout(function(){         // still here (nothing redrew it): put it back
+          if (!card.isConnected) return;
+          fold.cancel(); card.style.overflow = ''; card._applying = false;
+          if (btn) { btn.classList.remove('is-done'); btn.innerHTML = html; btn.style.minWidth = ''; }
+        }, 600);
+      }, 280);
+    }, 420);
+  }
+
   // Watch selections and cards
   function start(){
     document.querySelectorAll(GROUPS).forEach(remember);
+    document.querySelectorAll(TICKS).forEach(tick);
     document.querySelectorAll('.mod').forEach(function(m){ shown.set(m, visible(m)); });
     // changes are handled in a microtask: before the browser paints the jump, so the glide starts from the old place
-    var pending = new Set(), cards = new Set(), queued = false;
+    var pending = new Set(), cards = new Set(), ticks = new Set(), queued = false;
     var flush = function(){
       queued = false;
       pending.forEach(glide); pending.clear();
       cards.forEach(cardCheck); cards.clear();
+      ticks.forEach(tick); ticks.clear();
     };
     new MutationObserver(function(list){
       list.forEach(function(m){
         var t = m.target.nodeType === 1 ? m.target : m.target.parentElement;
         if (!t || !t.closest) return;
         var g = t.closest(GROUPS); if (g) pending.add(g);
+        var n = m.type === 'childList' && t.closest(TICKS); if (n) ticks.add(n);
         if (m.type === 'attributes' && m.attributeName === 'class' && t.classList.contains('mod')) cards.add(t);
       });
-      if ((pending.size || cards.size) && !queued) { queued = true; queueMicrotask(flush); }
+      if ((pending.size || cards.size || ticks.size) && !queued) { queued = true; queueMicrotask(flush); }
     }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'aria-pressed', 'aria-current'] });
     window.addEventListener('resize', function(){ document.querySelectorAll(GROUPS).forEach(remember); });
   }
 
-  window.PRISMMotion = { fold: fold };
+  window.PRISMMotion = { fold: fold, applied: applied };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();

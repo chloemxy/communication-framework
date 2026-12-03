@@ -6,6 +6,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>(function(){var m=location.search.match(/[?&]demo=([a-z]+)/);if(m){document.documentElement.classList.add('demo-'+m[1]);return}var t;try{t=localStorage.getItem('pea.theme')}catch(e){}if(t!=='light')document.documentElement.setAttribute('data-theme','dark')})()</script>
 <script>try{if((JSON.parse(localStorage.getItem('prism.guide'))||{}).off)document.documentElement.classList.add('guide-off')}catch(e){}</script>
+<!-- Front door about to open (same test as intro.js): keep the Studio unpainted until the intro covers it. "load" is the way out if intro.js never runs -->
+<script>(function(){var q=location.search,s=history.state,seen=false;try{seen=sessionStorage.getItem('pea.introSeen')==='1'}catch(e){}if(/[?&]intro\b/.test(q)||!(seen||location.hash||/[?&]studio\b/.test(q)||(s&&s.view&&s.view!=='studio'))){var c=document.documentElement.classList;c.add('intro-pending');addEventListener('load',function(){c.remove('intro-pending')})}})()</script>
 <title>PRISM Check — Plain Language &amp; Communication Framework Checker</title>
 <meta name="description" content="Check health writing against 14 communication frameworks, including plain language and reading level. Free, runs in your browser, your text stays private.">
 <link rel="canonical" href="https://prismcheck.org/">
@@ -31,12 +33,12 @@
 }
 </script>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="design-system.css?v=20261203a">
+<link rel="stylesheet" href="design-system.css?v=20261203c">
 <script src="site-menu.js?v=20261202j" defer></script>
 <script src="theme-switch.js?v=20261202k" defer></script>
-<script src="motion.js?v=20261019f" defer></script>
-<link rel="stylesheet" href="intro.css?v=20261118d">
-<script src="intro.js?v=20261202a" defer></script>
+<script src="motion.js?v=20261203b" defer></script>
+<link rel="stylesheet" href="intro.css?v=20261204a">
+<script src="intro.js?v=20261204a" defer></script>
 <script src="updates.js?v=20261203o" defer></script>
 <script src="drag-scroll.js?v=20261116b" defer></script>
 <script src="plan.js?v=20261203o" defer></script>
@@ -95,8 +97,12 @@ body.on-compass .site-page{visibility:hidden}
 #plan-stage > :nth-child(2){animation-delay:40ms} #plan-stage > :nth-child(3){animation-delay:80ms}
 #plan-stage > :nth-child(4){animation-delay:120ms} #plan-stage > :nth-child(n+5){animation-delay:160ms}
 /* Drawers and the files list slide in each time they open */
-#ver-panel{animation:m-slide-left var(--dur-slow) var(--ease-out)}
-#file-history{animation:m-drop var(--dur) var(--ease-out)}
+#ver-panel{animation:drawer-in var(--dur-slow) var(--ease-out);transition:transform var(--dur-slow) var(--ease-move),display var(--dur-slow) allow-discrete}
+#file-history{animation:m-drop var(--dur) var(--ease-out);transition:opacity var(--dur) var(--ease-move),display var(--dur) allow-discrete}
+/* …and back out when they close (they are shown and hidden through style.display) */
+#ver-panel[style*="display: none"]{transform:translateX(100%);pointer-events:none}
+#file-history[style*="display: none"]{opacity:0;pointer-events:none}
+@keyframes drawer-in{from{transform:translateX(100%)}}
 /* A suggestion box opening, and the empty Material prompts coming back */
 .canvas-empty{animation:m-fade var(--dur) var(--ease-out)}
 @media (prefers-reduced-motion:reduce){.view-enter{animation:none}}
@@ -256,7 +262,7 @@ body.resizing{cursor:col-resize;user-select:none}
 .fw-top-btn{flex:1 1 auto;min-width:0;align-self:stretch;display:flex;align-items:center;gap:var(--sp-3);padding:0 var(--sp-4) 0 0;
   border-radius:var(--radius-sheet);font-size:var(--fs-sm);font-weight:var(--fw-regular);line-height:var(--lh-heading)}
 .fw-top-count{font-size:var(--fs-xs);font-weight:var(--fw-regular);color:var(--ink-2);white-space:nowrap;flex-shrink:0;font-variant-numeric:tabular-nums}
-.fw-top-chips{display:flex;gap:var(--sp-1);flex:1;overflow:hidden;min-width:0}
+.fw-top-chips{display:flex;gap:var(--sp-2);flex:1;overflow:hidden;min-width:0}
 .fw-top-chips .tag{flex-shrink:0}
 .fw-top-chips .tag[hidden]{display:none}
 .fw-top-empty{font-size:var(--fs-xs);font-weight:var(--fw-regular);color:var(--ink-2);white-space:normal}
@@ -331,7 +337,7 @@ body.resizing{cursor:col-resize;user-select:none}
   border-radius:var(--radius-control);color:var(--ink-2)}
 .fw-src:hover{background:var(--hover);color:var(--form-blue)}
 .fw-src:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:0}
-.fwc-tags{display:flex;flex-wrap:wrap;gap:var(--sp-1);margin-top:var(--sp-1);margin-left:calc(-1 * var(--sp-3))}   /* pill text lines up with the name */
+.fwc-tags{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-1);margin-left:calc(-1 * var(--sp-3))}   /* pill text lines up with the name */
 .fw-row .name-full{display:block;font-size:var(--fs-sm);font-weight:var(--fw-regular);color:var(--ink)}
 .fw-row .full{display:block;margin-top:var(--sp-1);font-size:var(--fs-xs);font-weight:var(--fw-regular);line-height:var(--lh-snug);color:var(--ink-2)}
 /* output type and how it is scored: on row 1, right-aligned, on the abbreviation's line */
@@ -484,18 +490,16 @@ h2.canvas-title{flex-shrink:0}
 /* Highlighter marks (::highlight(pea-flag) and pea-flag-focus) live in design-system.css: a yellow mark
    plus a 2px ink-2 underline; the issue just clicked gets a thicker ink underline. */
 
-/* Empty panel: one big Open button, then one line each for drop/paste, file types and privacy;
+/* Empty panel: one big Open button, then one line each for drop and file types;
    a hairline; the two samples as small pictures. Everything starts on the panel's text edge
    (DESIGN.md alignment rule). No heading: the panel is titled Material and the Guide says
    "Add your material". Clicking blank space starts typing. */
 .canvas-empty{position:absolute;inset:0;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:var(--sp-6);
   padding:var(--sp-8) var(--inset);text-align:center;cursor:text}
 .ce-start{display:flex;flex-direction:column;align-items:center;gap:var(--sp-1);margin-top:auto;cursor:default}
-.ce-open{min-height:48px;width:260px;max-width:100%;padding:0 var(--sp-6);font-size:var(--fs-lg);gap:var(--sp-3)}
+.ce-open{min-height:48px;width:260px;max-width:100%;padding:0 var(--sp-6);font-size:var(--fs-sm);gap:var(--sp-3)}
 .ce-type{min-height:var(--h-control-xl);width:260px;max-width:100%;margin:var(--sp-2) 0 var(--sp-3);font-size:var(--fs-sm);gap:var(--sp-2)}
-.ce-line{margin:0;font-size:var(--fs-sm);font-weight:var(--fw-regular);line-height:var(--lh-ui);color:var(--ink);text-wrap:balance}
-.ce-line .nw{white-space:nowrap}   /* a format and its extensions stay on one line */
-.ce-quiet{color:var(--ink-2)}
+.ce-line{margin:0;font-size:var(--fs-sm);font-weight:var(--fw-regular);line-height:var(--lh-ui);color:var(--ink-2);text-wrap:balance}
 .ce-samples{width:100%;max-width:360px;margin-bottom:auto;padding-top:var(--sp-5);border-top:var(--w-hair) solid var(--rule);cursor:default}
 .ce-h{margin:0 0 var(--sp-3);font-size:var(--fs-sm);font-weight:var(--fw-strong);color:var(--ink)}
 .ce-thumbs{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--sp-6)}
@@ -505,7 +509,6 @@ h2.canvas-title{flex-shrink:0}
 .ce-thumb:hover svg{border-color:var(--control-border);box-shadow:var(--shadow-float)}
 .ce-thumb:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:4px;border-radius:var(--radius-xs)}
 .ce-thumb b{font-size:var(--fs-sm);font-weight:var(--fw-strong);line-height:var(--lh-snug)}
-.ce-thumb span{font-size:var(--fs-xs);font-weight:var(--fw-regular);line-height:var(--lh-snug);color:var(--ink-2)}
 :root[data-theme="dark"] .ce-thumb svg{filter:brightness(.85)}
 /* While empty, the whole panel takes a drop */
 .ce-overlay{display:none;position:absolute;inset:8px;z-index:var(--z-sticky);align-items:center;justify-content:center;padding:0 calc(var(--inset) - var(--sp-2));
@@ -576,7 +579,7 @@ h2.canvas-title{flex-shrink:0}
 /* card titles are h2s for screen-reader navigation but keep Body strong, so no new treatment appears */
 .mod-title{display:flex;align-items:center;flex-shrink:0;margin:0 auto 0 0;font:inherit;line-height:inherit;color:inherit}
 .mod-name{font-size:var(--fs-sm);font-weight:var(--fw-strong);color:var(--ink);white-space:nowrap}
-.mod-fold{display:inline-flex;align-items:center;justify-content:center;color:var(--ink-2);transition:transform var(--dur-quick)}
+.mod-fold{display:inline-flex;align-items:center;justify-content:center;color:var(--ink-2);transition:transform var(--dur) var(--ease-move)}
 .mod.collapsed .mod-fold{transform:rotate(-90deg)}
 /* the scrollbar sits inside the right padding (--msbw, measured on load), so every card's text ends
    the same distance from its edge whether or not it scrolls */
@@ -919,22 +922,18 @@ h2.canvas-title{flex-shrink:0}
 .guide-title{margin-bottom:var(--sp-3);font-size:var(--fs-lg);font-weight:var(--fw-strong);color:var(--ink)}
 .guide-steps{list-style:none;margin-left:calc(-1 * var(--sp-5));border-top:var(--w-hair) solid var(--rule)}
 .guide-step{position:relative;padding:var(--sp-3) 0 var(--sp-3) var(--sp-5);border-bottom:var(--w-hair) solid var(--rule)}
-.guide-n{position:absolute;left:0;top:var(--sp-3);width:var(--sp-3);text-align:right;font-size:var(--fs-xs);font-weight:var(--fw-strong);line-height:calc(var(--fs-sm) * 1.5);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.guide-n{position:absolute;left:0;top:var(--sp-3);width:var(--sp-3);text-align:right;font-size:var(--fs-sm);font-weight:var(--fw-strong);line-height:calc(var(--fs-sm) * 1.5);color:var(--ink);font-variant-numeric:tabular-nums}
 .guide-step.done .guide-n{color:var(--pass)}
 .guide-body{min-width:0}
 .guide-h{font-size:var(--fs-sm);font-weight:var(--fw-strong);color:var(--ink)}
-.guide-step.done .guide-h{color:var(--ink-2)}
-.guide-body p{margin:var(--sp-1) 0 var(--sp-2);font-size:var(--fs-sm);font-weight:var(--fw-regular);color:var(--ink-2)}
-.guide-body p:last-child{margin-bottom:0}
+.guide-body p,.guide-private p{margin:var(--sp-1) 0 var(--sp-2);font-size:var(--fs-sm);font-weight:var(--fw-regular);color:var(--ink-2)}
+.guide-body p:last-child,.guide-private p{margin-bottom:0}
 .guide-body .btn{margin-left:calc(-1 * (var(--sp-3) + var(--w-hair)))}   /* the label, not the box, sits on the edge */
 /* Privacy note under the steps: heading and lines on the text edge, the lock hanging left of it */
 .guide-private{padding-top:var(--sp-4)}   /* the last step's hairline is the divider */
 .guide-private .guide-h{position:relative}
 .guide-private .guide-h .icon{position:absolute;right:100%;top:var(--sp-1);width:var(--sp-3);height:var(--sp-3);margin-right:var(--sp-2)}   /* clear of the divider's grip */
-.guide-private ul{margin:var(--sp-1) 0 0;padding:0;list-style:none;font-size:var(--fs-xs);color:var(--ink-2)}
-.guide-private li{margin-top:var(--sp-1)}
-.guide-private b{color:var(--ink);font-weight:var(--fw-strong)}
-/* Site bar privacy button: always visible; its panel repeats the guide's note */
+/* Site bar privacy button: always visible; its panel gives the guide's note in full */
 /* Clear: one button for everything, in the same place in both modes */
 .clear-top{color:var(--fail);border:var(--w-hair) solid var(--fail);background:none;font-weight:var(--fw-strong)}
 .clear-top:hover{background:var(--fail-bg)}
@@ -1320,7 +1319,7 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
               <button type="button" class="btn btn-quiet" id="fw-sort-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="seg-sort" title="Sort the list">
                 <svg class="icon fw-filter-ico" aria-hidden="true" focusable="false"><use href="/icons.svg#sort"/></svg>
                 <span id="fw-sort-lbl">By use case</span>
-                <svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#chev-down"/></svg>
+                <svg class="icon turns" aria-hidden="true" focusable="false"><use href="/icons.svg#chev-down"/></svg>
               </button>
               <div class="pop pop-fit menu menu-check fw-filter-menu" id="seg-sort" role="menu" aria-label="Sort frameworks" hidden>
                 <button type="button" class="btn btn-quiet" role="menuitemradio" aria-checked="true" tabindex="-1" data-v="usecase">By use case</button>
@@ -1448,8 +1447,8 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
             <svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#text-edit"/></svg>
             Type or paste text
           </button>
-          <p class="ce-line">Or drop a file here. Ctrl/⌘+V pastes from anywhere.</p>
-          <p class="ce-line ce-quiet"><span class="nw">Word (.docx),</span> <span class="nw">PDF,</span> <span class="nw">text (.txt, .md, .html)</span> <span class="nw">or an image (.png, .jpg, .webp).</span></p>
+          <p class="ce-line">Or drop a file here.</p>
+          <p class="ce-line">Word, PDF, text or image.</p>
         </div>
         <section class="ce-samples" aria-labelledby="ce-try">
           <h3 class="ce-h" id="ce-try">No file? Try a sample</h3>
@@ -1467,7 +1466,7 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
                 <rect x="14" y="124" width="62" height="5" rx="1" fill="#16181D"/>
                 <rect x="14" y="136" width="100" height="3" rx="1" fill="#B8BEC6"/><rect x="14" y="143" width="84" height="3" rx="1" fill="#B8BEC6"/>
               </svg>
-              <b>Handout</b><span>Word file</span>
+              <b>Handout</b>
             </button>
             <button type="button" class="ce-thumb" onclick="loadSamplePoster()">
               <svg viewBox="0 0 128 164" aria-hidden="true" focusable="false">
@@ -1482,7 +1481,7 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
                 <rect x="10" y="126" width="108" height="18" fill="#1d6fa8"/>
                 <rect x="10" y="152" width="60" height="3" rx="1" fill="#c9c2b8"/>
               </svg>
-              <b>Poster</b><span>Image</span>
+              <b>Poster</b>
             </button>
           </div>
         </section>
@@ -1531,7 +1530,7 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
         <span class="guide-n" aria-hidden="true" data-n="1">1</span>
         <div class="guide-body">
           <div class="guide-h">Set your Brief<span class="sr-only guide-sr"></span></div>
-          <p>Pick who it's for and what it is: a handout, poster, video and so on.</p>
+          <p>Pick who it's for and what it is.</p>
           <button type="button" class="btn btn-secondary" onclick="toggleBriefTop()">Open Brief</button>
         </div>
       </li>
@@ -1539,14 +1538,14 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
         <span class="guide-n" aria-hidden="true" data-n="2">2</span>
         <div class="guide-body">
           <div class="guide-h">Add your material<span class="sr-only guide-sr"></span></div>
-          <p>Upload a file, or paste or type your text in the Material panel.</p>
+          <p>Upload, paste or type.</p>
         </div>
       </li>
       <li class="guide-step" id="gs-fw">
         <span class="guide-n" aria-hidden="true" data-n="3">3</span>
         <div class="guide-body">
           <div class="guide-h">Pick your frameworks<span class="sr-only guide-sr"></span></div>
-          <p>Choose the published tools to check against, such as CCI or PEMAT.</p>
+          <p>Such as CCI or PEMAT.</p>
           <button type="button" class="btn btn-secondary" onclick="toggleFwTop()">Open Frameworks</button>
         </div>
       </li>
@@ -1554,18 +1553,13 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
         <span class="guide-n" aria-hidden="true" data-n="4">4</span>
         <div class="guide-body">
           <div class="guide-h">Review the results<span class="sr-only guide-sr"></span></div>
-          <p>Scores appear here. Rate the items the tool can't check from the text.</p>
+          <p>Scores appear here.</p>
         </div>
       </li>
     </ol>
     <div class="guide-private" role="note" aria-labelledby="guide-private-h">
       <div class="guide-h" id="guide-private-h"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#lock"/></svg>Your work stays on this computer</div>
-      <ul>
-        <li><b>Nothing is uploaded.</b> Your files and text are saved only in this browser. No one else can see them.</li>
-        <li><b>Refresh or come back later:</b> your work is still here.</li>
-        <li><b>It’s gone</b> if you clear this site’s data, or switch to another browser or computer.</li>
-        <li><b>Clear</b> in the top bar removes it now.</li>
-      </ul>
+      <p>Nothing is uploaded. Clear removes it.</p>
     </div>
   </section>
   <div class="mod-rail mod-rail-right" id="rail-right">
@@ -2265,8 +2259,16 @@ function wordDiffEdits(src, val){
   flush();
   return edits;
 }
-// Into the document; on a poster, into the text the tool read from the artwork
+// Into the document; on a poster, into the text the tool read from the artwork.
+// The Apply button confirms and its card folds away first (not in the talk's demo frames).
 function commitEdits(issue, edits, label, preview){
+  const idx = (window._issues || []).indexOf(issue), btn = $('sug-apply-' + idx), card = btn && btn.closest('.issue');
+  const there = visualOn ? $('vm-transcript').value.includes(issue.src) : hlIndex().text.includes(issue.src);
+  if(card && there && window.PRISMMotion && !/(^| )demo-/.test(document.documentElement.className))
+    PRISMMotion.applied(btn, card, () => writeEdits(issue, edits, label, preview));
+  else writeEdits(issue, edits, label, preview);
+}
+function writeEdits(issue, edits, label, preview){
   if(visualOn){
     const ta = $('vm-transcript'), v = ta.value, at = v.indexOf(issue.src);
     if(at === -1){ flashHint('Couldn’t find that line in the text the tool read.'); return; }

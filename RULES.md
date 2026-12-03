@@ -26,6 +26,9 @@ All rules for the site and the talk, gathered from CLAUDE.md, the global CLAUDE.
    - Serif headline, sans for everything else at one size; hierarchy from white versus grey only.
    - No uppercase tags, italic serif lines, mid-size serif subheads or bold.
    - Count the treatments before showing any slide.
+   - **Site screens too: three text styles in a content area** (title 20/600, heading 16/600, body 16 grey).
+     Buttons, tags, toolbars and status colours keep their component styles. No bold lead-ins, no smaller
+     second caption, and cut a line before inventing a style for it.
 
 ## Talk and presentation pages
 
