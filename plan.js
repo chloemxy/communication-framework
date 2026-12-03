@@ -177,7 +177,7 @@ function renderPlanStage(){
   else h += planSheetHtml();
   // Pinned to the bottom so the way forward is always in the same place
   const open = '<button type="button" class="btn btn-primary plan-next-btn" onclick="planOpenInEvaluate()">Open script in Evaluate</button>';
-  h += '<div class="plan-next"><span class="plan-next-pos">' + (guided ? 'Stage ' + (i + 1) + ' of ' + PLAN_STAGES.length : 'Storyboard sheet') + '</span>' +
+  h += '<div class="plan-next">' +
     (guided && next ? '<button type="button" class="btn btn-primary plan-next-btn" onclick="planGo(\'' + next.key + '\')">Next: ' + next.name + ' <span aria-hidden="true">→</span></button>' : open) + '</div>';
   $('plan-stage').classList.toggle('is-script', key === 'script');
   $('plan-stage').innerHTML = h;

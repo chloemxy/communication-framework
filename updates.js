@@ -5,6 +5,7 @@
    text: one plain sentence for visitors; say what changed or what was fixed.
    Bump the ?v= on this file's script tag in index.html.   date: 'YYYY-MM-DD' (newest first) */
 window.PRISM_UPDATES = [
+  { date:'2026-12-03', area:'Guided help',       text:'When you pause, a small tip points to the next step. Turn it and the What to do list on or off in the menu.' },
   { date:'2026-12-03', area:'Frameworks',        text:'The frameworks your Brief suggests are now listed first and already ticked. Clear selection is in the Filter and Sort menus.' },
   { date:'2026-12-02', area:'Plan storyboard',  text:'Plan an animation from a blank page: story, a full-page script, then sketch frames with a contrast check. Turn the step-by-step guide off to work straight on the storyboard sheet.' },
   { date:'2026-12-02', area:'Contrast scan',     text:'Every line of text in an image is checked, with a ready fix you can apply and download.' },
