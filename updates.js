@@ -5,6 +5,7 @@
    text: one plain sentence for visitors; say what changed or what was fixed.
    Bump the ?v= on this file's script tag in index.html.   date: 'YYYY-MM-DD' (newest first) */
 window.PRISM_UPDATES = [
+  { date:'2026-12-03', area:'Plan storyboard',  text:'Upload a script you already have (Word or text) and get one frame for each paragraph.' },
   { date:'2026-12-03', area:'Plan storyboard',  text:'Download a draft caption file from your script, and add what a frame shows into the narration in one click.' },
   { date:'2026-12-03', area:'Plan storyboard',  text:'Parts that PRISM doesn’t check now say so, so you know not to wait for feedback there.' },
   { date:'2026-12-03', area:'Plan storyboard',  text:'Story, Script and Sketch are now plain tabs you can open in any order.' },

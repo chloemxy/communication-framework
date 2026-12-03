@@ -4,6 +4,25 @@ Every change to the site is recorded here, newest first. Each entry names the br
 what changed, why, and where it is deployed on Vercel (pushes to a branch make a
 Preview deployment; `master` is Production).
 
+## 2026-12-03 — Plan storyboard: upload a script, full-width picture box, clearer on-screen text field
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
+
+- **Upload script** sits beside "Open script in Evaluate". It takes .docx, .txt or .md, makes one frame for each
+  paragraph, and asks before replacing narration. Frames keep their pictures and notes.
+- The picture box is the full width of the frame (180px tall while empty; a picture fills the width at its own
+  shape). New pictures are kept at up to 960px wide (was 640).
+- "Words on screen" is now **Title or label on screen**, with a note to leave it blank if there is no extra text;
+  "Said" says captions are made from it. The old "Caption or title" wording made the two look the same.
+- On a narrow plan column the two footer buttons stack, their edges level with the fields.
+
+## 2026-12-03 — Frameworks bar: Clear removed
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
+
+- The Frameworks bar no longer shows **Clear**, which leaves more room for the chips. Clear is still inside the
+  opened list. The Brief bar keeps its own Clear.
+
 ## 2026-12-03 — Plan storyboard: Captions title and download on one line
 
 Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)

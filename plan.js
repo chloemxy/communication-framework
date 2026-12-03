@@ -158,7 +158,9 @@ function renderPlanStage(){
   else if(key === 'script') h += planScriptHtml();
   else h += planSheetHtml();
   // Pinned to the bottom of every tab
-  h += '<div class="plan-next"><button type="button" class="btn btn-primary plan-next-btn" onclick="planOpenInEvaluate()">Open script in Evaluate</button></div>';
+  h += '<div class="plan-next"><button type="button" class="btn btn-secondary plan-next-btn" onclick="$(\'plan-up-in\').click()" title="Word (.docx) or text (.txt, .md): one frame for each paragraph">Upload script</button>' +
+    '<input type="file" id="plan-up-in" accept=".docx,.txt,.md" hidden onchange="planUpload(this)">' +
+    '<button type="button" class="btn btn-primary plan-next-btn" onclick="planOpenInEvaluate()">Open script in Evaluate</button></div>';
   $('plan-stage').classList.toggle('is-script', key === 'script');
   $('plan-stage').innerHTML = h;
   planArtSync();
@@ -228,6 +230,27 @@ function planScript(v){
   renderPlanSteps();
 }
 
+// Upload a script written elsewhere: one frame a paragraph. Frames keep their pictures and notes
+function planParas(text){
+  const t = text.replace(/\r\n?/g, '\n').trim();
+  return (/\n[ \t]*\n/.test(t) ? t.split(/\n[ \t]*\n+/) : t.split('\n'))
+    .map(p => p.split('\n').map(l => l.replace(/^\s*(#{1,6}\s+|[-*+]\s+|>\s+)/, '').replace(/\*\*|__/g, '').trim()).filter(Boolean).join(' '))
+    .filter(Boolean);
+}
+async function planUpload(inp){
+  const f = inp.files && inp.files[0]; inp.value = ''; if(!f) return;
+  if(!/\.(docx|txt|md)$/i.test(f.name)){ flashHint('Choose a .docx, .txt or .md file.'); return; }
+  let paras;
+  try { paras = planParas(/\.docx$/i.test(f.name) ? (await mammoth.extractRawText({ arrayBuffer:await f.arrayBuffer() })).value : await f.text()); }
+  catch(e){ flashHint('Couldn’t read that file.'); return; }
+  if(!paras.length){ flashHint('No text found in that file.'); return; }
+  if(plan.scenes.some(sc => sc.said.trim()) && !confirm('Replace the narration you have with “' + f.name + '”? Frames keep their pictures and notes.')) return;
+  plan.sel = 0;
+  planScript(paras.join('\n\n'));
+  if(plan.stage === 'story') planGo('script'); else renderPlanStage();
+  flashHint(paras.length === 1 ? 'Added 1 paragraph.' : 'Added ' + paras.length + ' paragraphs, one per frame.');
+}
+
 // 3 Sketch / the Quick sheet: a filmstrip, and the open frame below it
 function planSheetHtml(){
   const sc = plan.scenes[plan.sel], n = plan.scenes.length;
@@ -249,8 +272,9 @@ function planSheetHtml(){
     '<div class="plan-shown">' + planHint('Your note. PRISM doesn’t check it. If viewers need it to follow along, say it in the narration.', C('', 'WCAG 1.2.5', 'WCAG 2.2, 1.2.5 Audio Description (Prerecorded)', PLAN_SRC.ad)) +
       '<button type="button" class="btn btn-secondary plan-act" id="plan-addsaid" onclick="planAddToSaid()"' + (sc.shown.trim() ? '' : ' hidden') + '>Add to Said</button></div>' +
     '<label class="plan-f stack gap-tight"><span>Said</span><textarea class="plan-fld" rows="3" oninput="planScene(\'said\',this.value)" placeholder="The narration for this frame">' + pEsc(sc.said) + '</textarea>' +
-      planHint('The same text as your script.') + '</label>' +
-    '<label class="plan-f stack gap-tight"><span>Words on screen</span><input class="plan-fld" type="text" value="' + pEsc(sc.onscreen) + '" oninput="planScene(\'onscreen\',this.value)" placeholder="Caption or title, if any"></label>' + '</div>';
+      planHint('What viewers hear. Captions are made from this.') + '</label>' +
+    '<label class="plan-f stack gap-tight"><span>Title or label on screen</span><input class="plan-fld" type="text" value="' + pEsc(sc.onscreen) + '" oninput="planScene(\'onscreen\',this.value)" placeholder="A heading or key number, e.g. 1 pill every morning">' +
+      planHint('Only extra text drawn in the frame. Leave blank if there is none.') + '</label>' + '</div>';
   return h;
 }
 function planSel(k){ plan.sel = k; planSave(); renderPlanStage(); }
@@ -279,7 +303,7 @@ function planPic(inp){
   rd.onload = () => {
     const im = new Image();
     im.onload = () => {
-      const s = Math.min(1, 640 / im.width), c = document.createElement('canvas');
+      const s = Math.min(1, 960 / im.width), c = document.createElement('canvas');
       c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
       c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
       Object.assign(plan.scenes[plan.sel], { img:c.toDataURL('image/jpeg', 0.72), alt:'', altMark:null, check:true }); planSave(); renderPlanStage(); renderPlanSide();
