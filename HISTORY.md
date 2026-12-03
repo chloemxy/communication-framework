@@ -4,6 +4,19 @@ Every change to the site is recorded here, newest first. Each entry names the br
 what changed, why, and where it is deployed on Vercel (pushes to a branch make a
 Preview deployment; `master` is Production).
 
+## 2026-12-02 — What's new: feature-name tags, aligned text, dates on the right
+
+Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+
+- **Tags name the feature or section** that got better ("Contrast scan", "Plan from an idea", "Fixes",
+  "Colour and contrast") instead of New / Improved / Fixed. `updates.js` entries now use `area` in place of
+  `type`; the sentence says what changed or was fixed.
+- **Alignment:** the tag hangs in the margin by its padding, so the tag's word, the body text, the title and
+  "Show all updates" share one left edge (measured: all at the same x); the date is right-aligned to the
+  list's right edge.
+- **`CLAUDE.md` Alignment rule** now starts with "re-read this rule before designing anything, then measure
+  the left edges in the browser", and says dates and counts align to the right edge of the block.
+
 ## 2026-12-02 — What's new: top 3 shown, practical features and fixes only
 
 Branch: `refresh-and-fixes` · Not pushed yet (localhost only)

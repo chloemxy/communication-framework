@@ -36,7 +36,7 @@
 <script src="motion.js?v=20261019f" defer></script>
 <link rel="stylesheet" href="intro.css?v=20261118d">
 <script src="intro.js?v=20261127a" defer></script>
-<script src="updates.js?v=20261202c" defer></script>
+<script src="updates.js?v=20261202e" defer></script>
 <script src="drag-scroll.js?v=20261116b" defer></script>
 <script src="plan.js?v=20261202a" defer></script>
 <script src="vendor/mammoth-1.6.0/mammoth.browser.min.js"></script>
@@ -898,6 +898,7 @@ h2.canvas-title{flex-shrink:0}
 .whatsnew-pop{width:min(340px, calc(100vw - 32px));max-height:min(420px, 60vh);overflow:auto;padding:var(--sp-3) var(--pad-card);animation:m-drop var(--dur) var(--ease-out)}
 .whatsnew-pop[hidden]{display:none}
 .whatsnew-list{margin:var(--sp-2) 0 0}
+.whatsnew-list .tag{margin-left:calc(-1 * var(--sp-3))}   /* the tag hangs in the margin so its word shares the text edge */
 .whatsnew-more{margin-top:var(--sp-1);padding:0;border:0;background:none;font:inherit;font-size:var(--fs-xs);color:var(--form-blue);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .whatsnew-more[hidden]{display:none}
 @media print{ .site-menu{display:none} }
@@ -7232,7 +7233,7 @@ document.addEventListener('click', e => { if(!$('privacy-pop').hidden && !e.targ
 document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('privacy-pop').hidden){ togglePrivacy(false); $('privacy-btn').focus(); } });
 // What's new (bottom-right): the three newest from updates.js, the rest on "Show all updates".
 // The dot stays until the list has been opened once since the newest entry changed.
-const UPD_SEEN_KEY = 'prism-updates-seen', UPD_SHOWN = 3, UPD_LABEL = { new:'New', fixed:'Fixed', improved:'Improved' };
+const UPD_SEEN_KEY = 'prism-updates-seen', UPD_SHOWN = 3;
 function updList(){ return Array.isArray(window.PRISM_UPDATES) ? window.PRISM_UPDATES : []; }
 function updKey(){ const u = updList()[0]; return u ? u.date + '|' + u.text : ''; }
 function updSeen(){ try{ return localStorage.getItem(UPD_SEEN_KEY) === updKey(); }catch(e){ return false; } }
@@ -7240,7 +7241,7 @@ function renderUpdates(all){
   const list = updList(), shown = all ? list : list.slice(0, UPD_SHOWN);
   $('whatsnew-list').innerHTML = shown.map(u => {
     const d = new Date(u.date + 'T12:00:00'), when = isNaN(d) ? u.date : d.toLocaleDateString('en-CA', { month:'short', day:'numeric', year:'numeric' });
-    return '<li class="log-item"><div class="row row-wrap gap-tight"><span class="tag ' + ({new:'tag-info',fixed:'tag-pass'}[u.type] || '') + '">' + escapeHtml(UPD_LABEL[u.type] || u.type) + '</span><span class="log-date">' + escapeHtml(when) + '</span></div><p class="log-text">' + escapeHtml(u.text) + '</p></li>';
+    return '<li class="log-item"><div class="row row-wrap gap-tight"><span class="tag">' + escapeHtml(u.area) + '</span><span class="log-date push">' + escapeHtml(when) + '</span></div><p class="log-text">' + escapeHtml(u.text) + '</p></li>';
   }).join('');
   $('whatsnew-more').hidden = all || list.length <= UPD_SHOWN;
 }
