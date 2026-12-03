@@ -4,6 +4,37 @@ Every change to the site is recorded here, newest first. Each entry names the br
 what changed, why, and where it is deployed on Vercel (pushes to a branch make a
 Preview deployment; `master` is Production).
 
+## 2026-12-02 — Plan from an idea: rebuilt around animation (script and storyboard)
+
+Branch: `refresh-and-fixes` · Merged to `master` (Production)
+
+- **Two stages, animation only:** Script and Storyboard. The Outline, Animation and Final check stages, the
+  printed-piece flow, the "What are you making?" toggles, the stage descriptions and the "PRISM checks" tags
+  are gone. The page is titled "Plan an animation"; the mode toggle still reads "Plan from an idea".
+- **Upload first:** each stage opens with an upload area (script: Word, PDF or text; storyboard: PDF or
+  images). The file opens in the editor, with "Back to plan" to return. Writing the script in the editor, or
+  filling in scenes, is the second choice. The captions and audio description reminders moved to the
+  storyboard checklist.
+- **Own workspace:** the Plan no longer scores the file from Evaluate a draft. Entering the Plan sets that
+  file aside and starts empty; going back to Evaluate puts it back. The Brief, Frameworks and score cards stay
+  hidden in the Plan until it holds a script or file of its own.
+- **Layout:** steps run across the top, and all text shares one left edge (title, notice, steps, upload text,
+  checks); the notice and upload boxes hang in the margin. The toggle's tag is now a short outlined "WIP".
+- `updates.js` entry reworded; `plan.js` and `updates.js` script versions bumped.
+
+## 2026-12-03 — What's new: "Where things moved" list on top
+
+Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+
+- **New "Where things moved" section** above "Updates" in the What's new panel. Each row names a feature as
+  people knew it and where it lives now, with the place as a blue chip at the right: Studio, Framework
+  Compass, About → Menu; Clear all → Menu; Dark / Light mode → Menu. The section only shows when the list is
+  not empty.
+- **The list is `PRISM_MOVED` in `updates.js`** (`what`, `where`); delete a row once people have had time to
+  find the feature. Script `?v=` bumped.
+- **Alignment (measured on localhost):** the section labels, feature names, tag words and body text all start
+  at one left edge; the location chip hangs past the right edge so its word lines up with the dates.
+
 ## 2026-12-02 — What's new: feature-name tags, aligned text, dates on the right
 
 Branch: `refresh-and-fixes` · Merged to `master` in PR #77 (Production)

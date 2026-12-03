@@ -6,7 +6,15 @@
    Bump the ?v= on this file's script tag in index.html.   date: 'YYYY-MM-DD' (newest first) */
 window.PRISM_UPDATES = [
   { date:'2026-12-02', area:'Contrast scan',     text:'Every line of text in an image is checked, with a ready fix you can apply and download.' },
-  { date:'2026-12-02', area:'Plan from an idea', text:'Marked as a work in progress, and its outline asks only for the main message and what people should do.' },
+  { date:'2026-12-02', area:'Plan from an idea', text:'Now planned around animation: upload your script or storyboard, or write it here. Marked as a work in progress.' },
   { date:'2026-11-17', area:'Fixes',             text:'Applying a fix made of several words no longer joins it to the next word.' },
   { date:'2026-11-17', area:'Colour and contrast', text:'A contrast fix is painted onto your poster, and you can download the fixed copy.' }
+];
+
+/* Features that moved, shown above the updates as "Where things moved".
+   what: the feature as people knew it · where: its new place (short). Remove a line once people have had time to find it. */
+window.PRISM_MOVED = [
+  { what:'Studio, Framework Compass, About', where:'Menu' },
+  { what:'Clear all',                        where:'Menu' },
+  { what:'Dark / Light mode',                where:'Menu' }
 ];

@@ -36,9 +36,9 @@
 <script src="motion.js?v=20261019f" defer></script>
 <link rel="stylesheet" href="intro.css?v=20261118d">
 <script src="intro.js?v=20261127a" defer></script>
-<script src="updates.js?v=20261202e" defer></script>
+<script src="updates.js?v=20261202f" defer></script>
 <script src="drag-scroll.js?v=20261116b" defer></script>
-<script src="plan.js?v=20261202a" defer></script>
+<script src="plan.js?v=20261202b" defer></script>
 <script src="vendor/mammoth-1.6.0/mammoth.browser.min.js"></script>
 <script src="vendor/pdfjs-3.11.174/pdf.min.js"></script>
 <style>
@@ -108,30 +108,23 @@ body.on-compass .site-page{visibility:hidden}
 .stage.is-plan.plan-early > .plan{grid-column:1 / -1}
 .plan{grid-column:1;grid-row:2;min-height:0;overflow-y:auto;background:var(--sheet);border:var(--w-hair) solid var(--rule);border-radius:var(--radius-sheet)}
 .plan[hidden]{display:none}
-.plan-head{padding:var(--sp-6) var(--inset) var(--sp-5);border-bottom:var(--w-hair) solid var(--rule)}
-.plan-wip{margin:var(--sp-2) 0 var(--sp-3);padding:var(--sp-2) var(--sp-3);border:var(--w-hair) solid var(--warn);background:var(--warn-bg);color:var(--warn);border-radius:var(--radius-control);font-size:var(--fs-sm)}
-.mode-wip{margin-left:var(--sp-2)}
-.plan-title{margin:0 0 var(--sp-1);font-size:var(--fs-2xl);font-weight:var(--fw-strong);line-height:var(--lh-tight);color:var(--ink)}
-.plan-lead{margin:0 0 var(--sp-4);max-width:68ch;font-size:var(--fs-sm);line-height:var(--lh-ui);color:var(--ink-2)}
-.plan-fmt-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3)}
-.plan-fmt-lbl{font-size:var(--fs-sm);font-weight:var(--fw-strong);color:var(--ink)}
-.plan-fmt{flex-wrap:wrap;max-width:100%}
-.plan-body{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:0}
-.plan-nav{border-right:var(--w-hair) solid var(--rule);padding:var(--sp-3) 0}
-.plan-steps{list-style:none;margin:0;padding:0}
-.plan-step{display:grid;grid-template-columns:2ch minmax(0,1fr) auto;grid-template-areas:"n name stat" ". tag tag";column-gap:var(--sp-2);row-gap:var(--sp-1);
-  width:100%;padding:var(--sp-2) var(--inset);border:0;background:none;font:inherit;text-align:left;color:var(--ink);cursor:pointer}
-.plan-step:hover{background:var(--hover)}
-.plan-step.on{background:var(--selected);box-shadow:inset 3px 0 0 var(--form-blue)}
-.plan-step:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:-2px}
-.plan-n{grid-area:n;font-size:var(--fs-sm);font-weight:var(--fw-strong);color:var(--ink-2);font-variant-numeric:tabular-nums}
-.plan-sname{grid-area:name;font-size:var(--fs-sm);font-weight:var(--fw-strong)}
-.plan-stat{grid-area:stat;font-size:var(--fs-xs);font-weight:var(--fw-regular);color:var(--ink-2);font-variant-numeric:tabular-nums}
-.plan-prism{grid-area:tag;justify-self:start;font-size:var(--fs-xs);font-weight:var(--fw-strong);color:var(--form-blue)}
-.plan-stage{--ps-x:var(--inset);padding:var(--sp-5) var(--ps-x) var(--sp-8);max-width:760px}
-.plan-stage-h{margin:0 0 var(--sp-1);font-size:var(--fs-lg);font-weight:var(--fw-strong);color:var(--ink);outline:none}
-.plan-line,.plan-p{margin:0 0 var(--sp-4);font-size:var(--fs-sm);line-height:var(--lh-ui);color:var(--ink)}
-.plan-line{color:var(--ink-2)}
+.plan-head{padding:var(--sp-6) var(--inset) var(--sp-2)}
+.plan-title-row{margin-bottom:var(--sp-3)}
+/* The notice's box hangs in the margin so its text lines up with the title */
+.plan-wip{margin:0 calc(-1 * var(--sp-3));padding:var(--sp-2) var(--sp-3);border:var(--w-hair) solid var(--warn);background:var(--warn-bg);color:var(--warn);border-radius:var(--radius-control);font-size:var(--fs-sm)}
+.mode-wip{margin-left:var(--sp-2);padding:0 var(--sp-1);border:var(--w-mark) solid currentColor;border-radius:var(--radius-control);font-size:var(--fs-xs);font-weight:var(--fw-strong);line-height:1.4}
+.plan-title{margin:0;font-size:var(--fs-2xl);font-weight:var(--fw-strong);line-height:var(--lh-tight);color:var(--ink)}
+.plan-nav{padding:0 var(--inset);border-bottom:var(--w-hair) solid var(--rule)}
+.plan-steps{list-style:none;margin:0;padding:0;display:flex;gap:var(--sp-6)}
+.plan-step{display:flex;align-items:baseline;gap:var(--sp-2);padding:var(--sp-3) 0;border:0;border-bottom:var(--w-mark) solid transparent;margin-bottom:-1px;background:none;font:inherit;color:var(--ink-2);cursor:pointer}
+.plan-step:hover{color:var(--ink)}
+.plan-step.on{color:var(--ink);border-bottom-color:var(--ink)}
+.plan-step:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:2px}
+.plan-n,.plan-sname{font-size:var(--fs-sm);font-weight:var(--fw-strong)}
+.plan-stat{font-size:var(--fs-xs);font-weight:var(--fw-regular);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.plan-stage{--ps-x:var(--inset);padding:var(--sp-5) var(--ps-x) var(--sp-8)}
+.plan-stage-h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* the stage name is already in the steps; kept for screen readers and focus */
+.plan-p{margin:0 0 var(--sp-4);font-size:var(--fs-sm);line-height:var(--lh-ui);color:var(--ink)}
 .plan-p b{font-weight:var(--fw-strong)}
 .plan-form{margin-bottom:var(--sp-5)}
 
@@ -150,9 +143,16 @@ body.on-compass .site-page{visibility:hidden}
 .plan-actions{margin-bottom:var(--sp-5)}
 .plan-cta{min-height:var(--h-control-lg);padding:0 var(--sp-5);font-size:var(--fs-sm)}
 .plan-scenes{margin-bottom:var(--sp-3)}
+/* Upload area: the dashed box hangs in the margin, its text lines up with everything else */
+.plan-drop{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-1);width:calc(100% + 2 * var(--sp-3));margin:0 calc(-1 * var(--sp-3)) var(--sp-3);padding:var(--sp-4) calc(var(--sp-3) - var(--w-mark));border:var(--w-mark) dashed var(--rule);border-radius:var(--radius-control);background:none;font:inherit;text-align:left;color:var(--ink);cursor:pointer}
+.plan-drop:hover{background:var(--hover)}
+.plan-drop:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:2px}
+.plan-drop-t{font-size:var(--fs-sm);font-weight:var(--fw-strong)}
+.plan-drop-s{font-size:var(--fs-xs);color:var(--ink-2)}
+.plan-alt{margin-left:calc(-1 * var(--sp-3))}
 /* A storyboard frame: the picture panel on the left, what's heard and read beside it */
 .plan-scene{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"hd hd" "a b" "a c";
-  gap:var(--sp-2) var(--sp-3);padding:var(--sp-3);border:var(--w-hair) solid var(--rule);border-radius:var(--radius-control);background:var(--sheet)}
+  gap:var(--sp-2) var(--sp-3);padding:var(--sp-3);margin:0 calc(-1 * var(--sp-3));border:var(--w-hair) solid var(--rule);border-radius:var(--radius-control);background:var(--sheet)}
 .plan-scene-hd{grid-area:hd}
 .plan-scene-n{font-size:var(--fs-sm);font-weight:var(--fw-strong);color:var(--ink);font-variant-numeric:tabular-nums}
 .plan-scene-x{min-height:var(--h-control-sm)}
@@ -168,14 +168,11 @@ body.on-compass .site-page{visibility:hidden}
 .plan-next-pos{font-size:var(--fs-sm);color:var(--ink-2);font-variant-numeric:tabular-nums}
 .plan-next-btn{min-height:var(--h-control-xl);padding:0 var(--sp-5);font-size:var(--fs-sm);font-weight:var(--fw-strong)}
 .plan-live{margin-top:calc(-1 * var(--sp-3));color:var(--ink-2)}
-/* Beside the score cards the plan is half width: the stages become a row across the top */
+/* Beside the score cards the plan is half width */
 .plan{container-type:inline-size}
 @container (max-width:720px){
-  .plan-body{grid-template-columns:1fr}
-  .plan-nav{border-right:0;border-bottom:var(--w-hair) solid var(--rule);padding:var(--sp-2) 0}
-  .plan-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
-  .plan-step.on{box-shadow:inset 0 -3px 0 var(--form-blue)}
   .plan-stage{--ps-x:var(--sp-4)}
+  .plan-head,.plan-nav{padding-left:var(--sp-4);padding-right:var(--sp-4)}
 }
 @container (max-width:520px){
   .plan-scene{grid-template-columns:1fr;grid-template-areas:"hd" "a" "b" "c"}
@@ -183,8 +180,6 @@ body.on-compass .site-page{visibility:hidden}
 }
 @media (max-width:760px){
   .plan{overflow:visible;min-height:max-content}
-  .plan-body{grid-template-columns:1fr}
-  .plan-nav{border-right:0;border-bottom:var(--w-hair) solid var(--rule)}
   .plan-scene{grid-template-columns:1fr;grid-template-areas:"hd" "a" "b" "c"}
   .plan-scene-shown textarea{min-height:88px}
 }
@@ -899,6 +894,10 @@ h2.canvas-title{flex-shrink:0}
 .whatsnew-pop[hidden]{display:none}
 .whatsnew-list{margin:var(--sp-2) 0 0}
 .whatsnew-list .tag{margin-left:calc(-1 * var(--sp-3))}   /* the tag hangs in the margin so its word shares the text edge */
+.whatsnew-sec{margin:var(--sp-3) 0 var(--sp-1);font-size:var(--fs-xs);font-weight:var(--fw-strong);color:var(--ink-2)}
+.whatsnew-sec[hidden]{display:none}
+.whatsnew-moved .log-item{padding:var(--sp-2) 0}
+.whatsnew-moved .tag{margin-right:calc(-1 * var(--sp-3))}   /* the location chip hangs past the right edge so its word lines up with the dates */
 .whatsnew-more{margin-top:var(--sp-1);padding:0;border:0;background:none;font:inherit;font-size:var(--fs-xs);color:var(--form-blue);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .whatsnew-more[hidden]{display:none}
 @media print{ .site-menu{display:none} }
@@ -1088,7 +1087,7 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
   <div class="site-page">
     <div class="seg mode-toggle" id="mode-toggle" role="group" aria-label="Mode">
       <button type="button" class="on" aria-pressed="true" data-m="evaluate" onclick="setMode('evaluate',this)" title="Upload a draft and score it against frameworks">Evaluate a draft</button>
-      <button type="button" aria-pressed="false" data-m="plan" onclick="setMode('plan',this)" title="No draft yet: go from an outline to a draft, storyboard or layout, and a final check. Work in progress.">Plan from an idea <span class="tag tag-warn mode-wip">Work in progress</span></button>
+      <button type="button" aria-pressed="false" data-m="plan" onclick="setMode('plan',this)" title="No draft yet: plan an animation from a script and storyboard. Work in progress.">Plan from an idea <span class="mode-wip" aria-hidden="true">WIP</span><span class="sr-only">, work in progress</span></button>
     </div>
     <!-- Workspace tools: the four steps (always one click away, done ones ticked) and Clear all -->
     <div class="ws-tools row gap-tight">
@@ -1131,6 +1130,9 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
     </div>
     <div class="pop whatsnew-pop" id="whatsnew-pop" role="region" aria-labelledby="whatsnew-h" hidden>
       <div class="pop-title whatsnew-h" id="whatsnew-h">What’s new</div>
+      <div class="whatsnew-sec" id="whatsnew-moved-h" hidden>Where things moved</div>
+      <ul class="log-list whatsnew-moved" id="whatsnew-moved" aria-labelledby="whatsnew-moved-h"></ul>
+      <div class="whatsnew-sec" id="whatsnew-updates-h" hidden>Updates</div>
       <ul class="log-list whatsnew-list" id="whatsnew-list"></ul>
       <button type="button" class="whatsnew-more" id="whatsnew-more" onclick="showAllUpdates()" hidden>Show all updates</button>
     </div>
@@ -1253,17 +1255,12 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
   <!-- ── PLAN FROM AN IDEA: shown instead of the workspace in Plan mode (plan.js) ── -->
   <section class="plan" id="plan" aria-labelledby="plan-h" hidden>
     <div class="plan-head">
-      <div class="plan-title-row row row-between gap-group"><h2 class="plan-title" id="plan-h">Plan from an idea</h2>
+      <div class="plan-title-row row row-between gap-group"><h2 class="plan-title" id="plan-h">Plan an animation</h2>
         <button type="button" class="btn btn-quiet" onclick="planReset()">Start over</button></div>
-      <p class="plan-wip" role="note"><strong>Work in progress.</strong> This mode is still being built, so some stages may change.</p>
-      <p class="plan-lead">Go from an idea to a finished piece, one stage at a time. PRISM checks your words at the stages marked “PRISM checks”.</p>
-      <div class="plan-fmt-row"><span class="plan-fmt-lbl" id="plan-fmt-lbl">What are you making?</span>
-        <div class="seg plan-fmt" id="plan-fmt" role="group" aria-labelledby="plan-fmt-lbl"></div></div>
+      <p class="plan-wip" role="note"><strong>Work in progress.</strong> Some stages may change.</p>
     </div>
-    <div class="plan-body">
-      <nav class="plan-nav" aria-label="Stages"><ol class="plan-steps" id="plan-steps"></ol></nav>
-      <div class="plan-stage" id="plan-stage"></div>
-    </div>
+    <nav class="plan-nav" aria-label="Stages"><ol class="plan-steps" id="plan-steps"></ol></nav>
+    <div class="plan-stage" id="plan-stage"></div>
   </section>
 
   <!-- ── CANVAS ── -->
@@ -7108,9 +7105,13 @@ function setMode(m, btn){
   $('stage').classList.toggle('is-plan', planning);
   // Switching into Plan starts with no frameworks: picks, ratings and filters from Evaluate are cleared
   if(planning && !wasPlanning){
-    [fwManual, fwRatings, fwOpen].forEach(o => Object.keys(o).forEach(k => delete o[k]));
-    fwOutFilter = 'all'; syncOutFilterUi();
+    if(!(typeof planOwns !== 'undefined' && planOwns)){   // coming back from the editor keeps the Plan's own picks
+      [fwManual, fwRatings, fwOpen].forEach(o => Object.keys(o).forEach(k => delete o[k]));
+      fwOutFilter = 'all'; syncOutFilterUi();
+    }
+    if(typeof planEnter === 'function') planEnter();   // the Plan gets its own workspace; Evaluate's file is set aside
   }
+  if(!planning && wasPlanning && typeof planExit === 'function') planExit();   // and put back
   $('plan').hidden = !planning;
   if(planning){ if(typeof renderPlan === 'function') renderPlan(); }
   else { if(typeof planBoardStop === 'function') planBoardStop(); applyLayout('everything', true); }
@@ -7244,6 +7245,10 @@ function renderUpdates(all){
     return '<li class="log-item"><div class="row row-wrap gap-tight"><span class="tag">' + escapeHtml(u.area) + '</span><span class="log-date push">' + escapeHtml(when) + '</span></div><p class="log-text">' + escapeHtml(u.text) + '</p></li>';
   }).join('');
   $('whatsnew-more').hidden = all || list.length <= UPD_SHOWN;
+  const moved = Array.isArray(window.PRISM_MOVED) ? window.PRISM_MOVED : [];
+  $('whatsnew-moved').innerHTML = moved.map(m => '<li class="log-item"><div class="row row-between"><span>' + escapeHtml(m.what) + '</span><span class="tag tag-info">' + escapeHtml(m.where) + '</span></div></li>').join('');
+  $('whatsnew-moved-h').hidden = !moved.length;
+  $('whatsnew-updates-h').hidden = !moved.length;
 }
 function showAllUpdates(){ renderUpdates(true); }
 function toggleWhatsNew(force){
