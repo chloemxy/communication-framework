@@ -4,6 +4,16 @@ Every change to the site is recorded here, newest first. Each entry names the br
 what changed, why, and where it is deployed on Vercel (pushes to a branch make a
 Preview deployment; `master` is Production).
 
+## 2026-12-03 — Tags are static pills that don't look like buttons
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
+
+- **No more lighting up:** use-case tags on frameworks look the same whatever the Brief says (the blue outlined,
+  bold "matches your Brief" state is gone; it read as a selected button).
+- **New base `.tag` look:** a flat filled pill with no outline and regular weight; status tags stay tinted and
+  strong. Framework name chips in the top bar and the Compass use-case tags use the same component, and the local
+  `.fw-utag` styles are removed.
+
 ## 2026-12-03 — Plan storyboard: upload a script, full-width picture box, clearer on-screen text field
 
 Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)

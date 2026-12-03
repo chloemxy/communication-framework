@@ -8,7 +8,7 @@
 <script>(function(){var t;try{t=localStorage.getItem('pea.theme')}catch(e){}if(t!=='light')document.documentElement.setAttribute('data-theme','dark')})()</script>
 <title>Framework Compass — PRISM</title>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="design-system.css?v=20261202k">
+<link rel="stylesheet" href="design-system.css?v=20261203a">
 <script src="site-menu.js?v=20261202j" defer></script>
 <script src="theme-switch.js?v=20261202k" defer></script>
 <script src="motion.js?v=20261019c" defer></script>
@@ -54,8 +54,7 @@
   .cut li { padding: var(--sp-2) 0; border-bottom: var(--w-hair) solid var(--rule); }
   .cut li:last-child { border-bottom: none; }
   .cut p { font-size: var(--fs-xs); color: var(--ink-2); max-width:var(--measure); }
-  .fw-tags { display: flex; flex-wrap: wrap; gap: var(--sp-1); margin-top: var(--sp-2); }
-  .fw-utag { font-size: var(--fs-xs); font-weight:var(--fw-regular); line-height:var(--lh-snug); padding: 0 var(--sp-2); border: var(--w-hair) solid var(--rule); border-radius: var(--radius-control); color: var(--ink-2); background: var(--sheet); }
+  .fw-tags { display: flex; flex-wrap: wrap; gap: var(--sp-1); margin-top: var(--sp-2); margin-left: calc(-1 * var(--sp-3)); }
   .fw-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-5); margin-top: var(--sp-1); }
   .fw-source { display: inline-flex; align-items: center; gap: var(--sp-1); min-height:var(--h-control); font-size: var(--fs-xs); font-weight:var(--fw-strong); }
   .fw-source:focus-visible, details.disclose > summary:focus-visible { outline: var(--w-mark) solid var(--focus-ring); outline-offset: 2px; }
@@ -201,7 +200,7 @@
             '<span class="fw-out">' + (MODE_LABEL[f.modes] ? '<span class="fw-mode">' + esc(MODE_LABEL[f.modes]) + '</span> ' : '') + OUTPUT_LABEL[f.output] + '</span></div>' +
           '<p class="fw-desc">' + esc(f.desc) + '</p>' +
           // the same use-case tags the studio shows
-          (function(){ const u = SITUATIONS.filter(x => x.fws.includes(f.key)); return u.length ? '<p class="fw-tags">' + u.map(x => '<span class="fw-utag">' + esc(x.tag || x.name) + '</span>').join('') + '</p>' : ''; })() +
+          (function(){ const u = SITUATIONS.filter(x => x.fws.includes(f.key)); return u.length ? '<p class="fw-tags">' + u.map(x => '<span class="tag">' + esc(x.tag || x.name) + '</span>').join('') + '</p>' : ''; })() +
           '<div class="fw-foot">' +
             '<a class="fw-source" href="' + esc(f.source.url) + '" target="_blank" rel="noopener">' + esc(f.source.label) + ' <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>' +
             (reg.criteria ? scoring(reg) : '') +

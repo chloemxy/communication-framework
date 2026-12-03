@@ -31,7 +31,7 @@
 }
 </script>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="design-system.css?v=20261202k">
+<link rel="stylesheet" href="design-system.css?v=20261203a">
 <script src="site-menu.js?v=20261202j" defer></script>
 <script src="theme-switch.js?v=20261202k" defer></script>
 <script src="motion.js?v=20261019f" defer></script>
@@ -258,8 +258,6 @@ body.resizing{cursor:col-resize;user-select:none}
 .fw-top-count{font-size:var(--fs-xs);font-weight:var(--fw-regular);color:var(--ink-2);white-space:nowrap;flex-shrink:0;font-variant-numeric:tabular-nums}
 .fw-top-chips{display:flex;gap:var(--sp-1);flex:1;overflow:hidden;min-width:0}
 .fw-top-chips .tag{flex-shrink:0}
-/* framework and brief chips are names, not statuses: square-cornered like controls (pills are for status tags only) */
-.tag.fw-tag{border-radius:var(--radius-control)}
 .fw-top-chips .tag[hidden]{display:none}
 .fw-top-empty{font-size:var(--fs-xs);font-weight:var(--fw-regular);color:var(--ink-2);white-space:normal}
 .fw-top-toggle{margin-left:auto;font-size:var(--fs-xs);font-weight:var(--fw-strong);color:var(--ink-2);white-space:nowrap;flex-shrink:0}
@@ -333,9 +331,7 @@ body.resizing{cursor:col-resize;user-select:none}
   border-radius:var(--radius-control);color:var(--ink-2)}
 .fw-src:hover{background:var(--hover);color:var(--form-blue)}
 .fw-src:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:0}
-.fwc-tags{display:flex;flex-wrap:wrap;gap:var(--sp-1);margin-top:var(--sp-1);margin-left:calc(-1 * (var(--sp-2) + var(--w-hair)))}   /* chip text (padding + border in) lines up with the name */
-.fw-utag{font-size:var(--fs-xs);font-weight:var(--fw-regular);line-height:var(--lh-snug);padding:0 var(--sp-2);border:var(--w-hair) solid var(--rule);border-radius:var(--radius-control);color:var(--ink-2);background:var(--sheet)}
-.fw-utag.hit{border-color:var(--form-blue);color:var(--ink);font-weight:var(--fw-strong);background:var(--selected)}
+.fwc-tags{display:flex;flex-wrap:wrap;gap:var(--sp-1);margin-top:var(--sp-1);margin-left:calc(-1 * var(--sp-3))}   /* pill text lines up with the name */
 .fw-row .name-full{display:block;font-size:var(--fs-sm);font-weight:var(--fw-regular);color:var(--ink)}
 .fw-row .full{display:block;margin-top:var(--sp-1);font-size:var(--fs-xs);font-weight:var(--fw-regular);line-height:var(--lh-snug);color:var(--ink-2)}
 /* output type and how it is scored: on row 1, right-aligned, on the abbreviation's line */
@@ -7059,7 +7055,7 @@ function fwPickRow(f){
     + '</div>';
 }
 
-// ── Use-case tags on each framework; a tag that matches the Brief is highlighted ──
+// ── Use-case tags on each framework: static pills, the same whatever the Brief says ──
 const FW_SITUATIONS = window.PEA_FRAMEWORKS.SITUATIONS || [];   // an older cached frameworks.js has none: no tags rather than an error
 function situationMatchesBrief(s){
   if(!s.brief) return false;
@@ -7068,10 +7064,7 @@ function situationMatchesBrief(s){
 function fwUseCaseTags(f){
   const uses = FW_SITUATIONS.filter(s => s.fws.includes(f));
   if(!uses.length) return '';
-  return '<span class="fwc-tags" aria-label="Use cases">' + uses.map(s => {
-    const hit = situationMatchesBrief(s);
-    return '<span class="fw-utag' + (hit ? ' hit' : '') + '"' + (hit ? ' title="Matches your Brief"' : '') + '>' + escapeHtml(s.tag || s.name) + '</span>';
-  }).join('') + '</span>';
+  return '<span class="fwc-tags" aria-label="Use cases">' + uses.map(s => '<span class="tag">' + escapeHtml(s.tag || s.name) + '</span>').join('') + '</span>';
 }
 (function(){
   const grid = $('fw-top-grid');
