@@ -35,10 +35,10 @@
 <script src="theme-switch.js?v=20261202k" defer></script>
 <script src="motion.js?v=20261019f" defer></script>
 <link rel="stylesheet" href="intro.css?v=20261118d">
-<script src="intro.js?v=20261127a" defer></script>
-<script src="updates.js?v=20261202f" defer></script>
+<script src="intro.js?v=20261202a" defer></script>
+<script src="updates.js?v=20261202g" defer></script>
 <script src="drag-scroll.js?v=20261116b" defer></script>
-<script src="plan.js?v=20261202b" defer></script>
+<script src="plan.js?v=20261202c" defer></script>
 <script src="vendor/mammoth-1.6.0/mammoth.browser.min.js"></script>
 <script src="vendor/pdfjs-3.11.174/pdf.min.js"></script>
 <style>
@@ -99,7 +99,7 @@ body.on-compass .site-page{visibility:hidden}
 .dock[hidden]{display:none}
 .mod-hide{display:none !important}   /* removing a card needs the hidden Workspace bar to undo */
 
-/* ── Plan from an idea: replaces the workspace (canvas, divider, score rails) in Plan mode ── */
+/* ── Plan storyboard: replaces the workspace (canvas, divider, score rails) in Plan mode ── */
 /* From the stages PRISM checks, the plan takes the document column and the score cards stay on the right,
    the same layout as Evaluate a draft. The Outline stage has nothing to score, so it uses the full width. */
 .stage.is-plan > .canvas{display:none !important}
@@ -108,10 +108,9 @@ body.on-compass .site-page{visibility:hidden}
 .stage.is-plan.plan-early > .plan{grid-column:1 / -1}
 .plan{grid-column:1;grid-row:2;min-height:0;overflow-y:auto;background:var(--sheet);border:var(--w-hair) solid var(--rule);border-radius:var(--radius-sheet)}
 .plan[hidden]{display:none}
-.plan-head{padding:var(--sp-6) var(--inset) var(--sp-2)}
-.plan-title-row{margin-bottom:var(--sp-3)}
-/* The notice's box hangs in the margin so its text lines up with the title */
-.plan-wip{margin:0 calc(-1 * var(--sp-3));padding:var(--sp-2) var(--sp-3);border:var(--w-hair) solid var(--warn);background:var(--warn-bg);color:var(--warn);border-radius:var(--radius-control);font-size:var(--fs-sm)}
+.plan-head{padding:var(--sp-6) var(--inset) var(--sp-3)}
+.plan-title-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-4)}
+.plan-wip{margin:0;color:var(--warn);font-size:var(--fs-sm)}
 .mode-wip{margin-left:var(--sp-2);padding:0 var(--sp-1);border:var(--w-mark) solid currentColor;border-radius:var(--radius-control);font-size:var(--fs-xs);font-weight:var(--fw-strong);line-height:1.4}
 .plan-title{margin:0;font-size:var(--fs-2xl);font-weight:var(--fw-strong);line-height:var(--lh-tight);color:var(--ink)}
 .plan-nav{padding:0 var(--inset);border-bottom:var(--w-hair) solid var(--rule)}
@@ -879,6 +878,9 @@ h2.canvas-title{flex-shrink:0}
 .guide-private li{margin-top:var(--sp-1)}
 .guide-private b{color:var(--ink);font-weight:var(--fw-strong)}
 /* Site bar privacy button: always visible; its panel repeats the guide's note */
+/* Clear: one button for everything, in the same place in both modes */
+.clear-top{color:var(--fail);border:var(--w-hair) solid var(--fail);background:none;font-weight:var(--fw-strong)}
+.clear-top:hover{background:var(--fail-bg)}
 .privacy{position:relative;display:flex}
 .privacy-btn{gap:var(--sp-1)}
 .privacy-btn[aria-expanded="true"]{background:var(--hover);color:var(--ink)}
@@ -1087,7 +1089,7 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
   <div class="site-page">
     <div class="seg mode-toggle" id="mode-toggle" role="group" aria-label="Mode">
       <button type="button" class="on" aria-pressed="true" data-m="evaluate" onclick="setMode('evaluate',this)" title="Upload a draft and score it against frameworks">Evaluate a draft</button>
-      <button type="button" aria-pressed="false" data-m="plan" onclick="setMode('plan',this)" title="No draft yet: plan an animation from a script and storyboard. Work in progress.">Plan from an idea <span class="mode-wip" aria-hidden="true">WIP</span><span class="sr-only">, work in progress</span></button>
+      <button type="button" aria-pressed="false" data-m="plan" onclick="setMode('plan',this)" title="No draft yet: plan an animation from a script and storyboard. Work in progress.">Plan storyboard <span class="mode-wip" aria-hidden="true">WIP</span><span class="sr-only">, work in progress</span></button>
     </div>
     <!-- Workspace tools: the four steps (always one click away, done ones ticked) and Clear all -->
     <div class="ws-tools row gap-tight">
@@ -1101,7 +1103,8 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
     </div>
   </div>
   <!-- Privacy: always on screen; opens the same note as the workspace guide -->
-  <div class="privacy push" id="privacy">
+  <button type="button" class="btn clear-top push" id="clear-top" onclick="clearAll()" title="Remove the material, Brief, frameworks, ratings and plan. Saved versions stay in History.">Clear</button>
+  <div class="privacy" id="privacy">
     <button type="button" class="btn btn-quiet privacy-btn" id="privacy-btn" aria-expanded="false" aria-controls="privacy-pop" onclick="togglePrivacy()" title="Your work stays on this computer"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#lock"/></svg><span class="pv-lbl">Private</span><span class="sr-only">: your work stays on this computer</span></button>
     <div class="pop privacy-pop" id="privacy-pop" role="region" aria-labelledby="privacy-pop-h" hidden>
       <div class="pop-title privacy-pop-h row" id="privacy-pop-h"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#lock"/></svg>Your work stays on this computer</div>
@@ -1109,12 +1112,12 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
         <li><b>Nothing is uploaded.</b> Your files and text are saved only in this browser. No one else can see them.</li>
         <li><b>Refresh or come back later:</b> your work is still here.</li>
         <li><b>It’s gone</b> if you clear this site’s data, or switch to another browser or computer.</li>
-        <li><b>Clear</b> in the Material panel removes it now.</li>
+        <li><b>Clear</b> in the top bar removes it now.</li>
       </ul>
     </div>
   </div>
 
-  <!-- Site menu: pages, What’s new (list lives in updates.js), theme, Clear all -->
+  <!-- Site menu: pages, What’s new (list lives in updates.js), theme -->
   <div class="site-menu" id="site-menu">
     <button type="button" class="btn btn-quiet btn-icon site-menu-btn" id="site-menu-btn" aria-expanded="false" aria-controls="site-menu-pop" aria-haspopup="true" aria-label="Menu" title="Menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#menu"/></svg><span class="site-menu-dot" id="site-menu-dot" hidden></span></button>
     <div class="pop menu site-menu-pop" id="site-menu-pop" hidden>
@@ -1125,8 +1128,6 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
       <div class="menu-sep" role="separator"></div>
       <button type="button" class="btn btn-quiet" id="whatsnew-btn" aria-expanded="false" aria-controls="whatsnew-pop" onclick="toggleWhatsNew()" title="New features and fixes">What’s new<span class="menu-dot" id="whatsnew-dot" hidden></span><span class="sr-only" id="whatsnew-sr"></span></button>
       <button type="button" class="btn btn-quiet" data-theme-toggle title="Switch theme"><span class="ts-lbl">Dark mode</span></button>
-      <div class="menu-sep" role="separator"></div>
-      <button type="button" class="btn btn-quiet" id="clear-all-btn" onclick="clearAll()" title="Remove the material, Brief, frameworks, ratings and plan. Saved versions stay in History.">Clear all</button>
     </div>
     <div class="pop whatsnew-pop" id="whatsnew-pop" role="region" aria-labelledby="whatsnew-h" hidden>
       <div class="pop-title whatsnew-h" id="whatsnew-h">What’s new</div>
@@ -1255,9 +1256,8 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
   <!-- ── PLAN FROM AN IDEA: shown instead of the workspace in Plan mode (plan.js) ── -->
   <section class="plan" id="plan" aria-labelledby="plan-h" hidden>
     <div class="plan-head">
-      <div class="plan-title-row row row-between gap-group"><h2 class="plan-title" id="plan-h">Plan an animation</h2>
-        <button type="button" class="btn btn-quiet" onclick="planReset()">Start over</button></div>
-      <p class="plan-wip" role="note"><strong>Work in progress.</strong> Some stages may change.</p>
+      <div class="plan-title-row"><h2 class="plan-title" id="plan-h">Plan an animation</h2>
+        <p class="plan-wip" role="note"><strong>Work in progress.</strong> Some stages may change.</p></div>
     </div>
     <nav class="plan-nav" aria-label="Stages"><ol class="plan-steps" id="plan-steps"></ol></nav>
     <div class="plan-stage" id="plan-stage"></div>
@@ -1289,7 +1289,6 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
           </div>
         </div>
         <button type="button" class="btn btn-secondary hide-when-empty" onclick="document.getElementById('file-doc').click()" title="Upload a document, image or PDF">Upload</button>
-        <button type="button" class="btn btn-quiet hide-when-empty" onclick="clearEditor()" title="Remove the material and reset all scores">Clear</button>
       </div>
     </div>
 
@@ -2988,6 +2987,7 @@ function clearAll(){
   renderReqs(); renderBriefTargets();
   [fwManual, fwRatings, fwOpen].forEach(o => Object.keys(o).forEach(k => delete o[k]));
   fwOutFilter = 'all'; syncOutFilterUi();
+  if(typeof planClearStash === 'function') planClearStash();   // the file set aside from Evaluate goes too
   if(typeof PLAN_EMPTY === 'function'){ planBoardStop(); plan = PLAN_EMPTY(); planSave(); if(fwPlanning()) renderPlan(); }
   renderFwTopBar(); analyze(); pushNav();
   flashHint('Cleared. Your saved versions are still in History.');
@@ -6174,7 +6174,7 @@ FW_LEVEL.readability = 'AUTO';
 // Main page lists only frameworks with a scoring card or a checklist here;
 // reference-only ones (real-world data needed) stay catalogued in the Full compass.
 // Each canvas offers only the frameworks the library review assigns to it (frameworks.js modes):
-// Evaluate a draft = both + evaluate only; Plan from an idea = both + plan only (+ if scope fits)
+// Evaluate a draft = both + evaluate only; Plan storyboard = both + plan only (+ if scope fits)
 const FW_MODES = Object.fromEntries(PEA_FW.map(f => [f.key, f.modes || 'both']));
 const FW_CANVAS = window.PEA_FRAMEWORKS.MODE_CANVAS || { both:['plan','evaluate'] };
 function fwAvailable(){
@@ -6724,7 +6724,7 @@ const fwManual = {};   // f -> true (forced on) | false (forced off) | undefined
 // New material starts fresh: forget "unticked" choices for the scoring modules
 function resetLiveOverrides(){ Object.keys(FW_LIVE).forEach(k => { if(fwManual[k] === false) delete fwManual[k]; }); }
 // Picked on purpose: ticked in Frameworks, or switched on by the Brief (an untick wins)
-// In Plan from an idea nothing switches itself on: only what the plan turns on (or you tick) counts
+// In Plan storyboard nothing switches itself on: only what the plan turns on (or you tick) counts
 function fwPlanning(){ const st = $('stage'); return !!st && st.classList.contains('is-plan'); }
 function fwChosen(f){ return fwManual[f] === true || (!fwPlanning() && fwManual[f] !== false && briefFrameworks().includes(f)); }
 function fwLiveInUse(f){

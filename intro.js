@@ -72,7 +72,7 @@
             '<p class="intro-lede">PRISM finds the hard parts and shows a simpler way to say them, based on trusted health guides.</p>' +
             '<div class="intro-ctas">' +
               '<button type="button" class="btn intro-cta-main" data-go="evaluate">Check a draft</button>' +
-              '<button type="button" class="btn intro-cta-alt" data-go="plan">Plan from an idea</button>' +
+              '<button type="button" class="btn intro-cta-alt" data-go="plan">Plan storyboard</button>' +
             '</div>' +
             '<p class="intro-fine">Your file never leaves your computer.</p>') +
       '</div>' +
@@ -138,7 +138,7 @@
   }
 
   // The hand-off into the Studio, as one movement (about 0.8 s):
-  //  · the handout paper flies into the Material panel (or the Plan, after "Plan from an idea"),
+  //  · the handout paper flies into the Material panel (or the Plan, after "Plan storyboard"),
   //    its words fading as it lands, so the page you were shown becomes the page you work on;
   //  · the yellow countdown line gathers into the yellow chosen mode in the site bar;
   //  · the headline lifts away and the dark cover dissolves, uncovering the Studio underneath.

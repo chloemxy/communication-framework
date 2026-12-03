@@ -225,10 +225,8 @@ function planBack(){
   planSave();
   setMode('plan', document.querySelector('#mode-toggle [data-m="plan"]'));
 }
-function planReset(){
-  if(!confirm('Start over? This clears the scenes and ticks. The script or file stays.')) return;
-  planBoardStop(); plan = PLAN_EMPTY(); planSave(); renderPlan();
-}
+// Clear (top bar) wipes everything, so the file set aside from Evaluate is dropped as well
+function planClearStash(){ planStash = null; }
 // Write the script in the editor: it opens empty, with the script checks on
 function planToEditor(){
   if(planHasWords() && !confirm('Replace what is in the editor? It is saved in History.')) return;

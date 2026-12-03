@@ -6,8 +6,8 @@
 // original paper when there is no official site). Links checked 2026-10-16.
 // output: 'score' = the instrument produces a score · 'partial' = partly scored · 'checklist' = no score
 // modes and decision: from the Framework Compass library review (v2). Which canvas offers it:
-//   'both' = Plan from an idea and Evaluate a draft · 'evaluate' = Evaluate a draft only ·
-//   'plan' = Plan from an idea only · 'plan-scope' = Plan only, when the work covers care
+//   'both' = Plan storyboard and Evaluate a draft · 'evaluate' = Evaluate a draft only ·
+//   'plan' = Plan storyboard only · 'plan-scope' = Plan only, when the work covers care
 //   pathways, programs or services (an open scope question; shown in Plan for now)
 (function (root) {
   const FRAMEWORKS = [
@@ -82,7 +82,7 @@
     { key: 'comb',        id: 'COM_B',          zone: 'behavior', label: 'COM-B',               name: 'Capability, Opportunity, Motivation – Behaviour model',
       desc: 'Capability, opportunity and motivation behind a behaviour.', output: 'checklist',
       source: { label: 'Michie, van Stralen & West (2011)', url: 'https://doi.org/10.1186/1748-5908-6-42' },
-      cut: { why: 'Hidden for now: a behaviour model, not a check on a document.', revisit: 'Plan from an idea guides behaviour design beyond the material.' } },
+      cut: { why: 'Hidden for now: a behaviour model, not a check on a document.', revisit: 'Plan storyboard guides behaviour design beyond the material.' } },
     { key: 'ottawa',      id: 'OTTAWA_DMSF',    zone: 'process',  label: 'Ottawa DSF',          name: 'Ottawa Decision Support Framework',
       desc: 'A framework for helping people with hard health decisions.', output: 'partial',
       source: { label: 'Ottawa Hospital Research Institute', url: 'https://decisionaid.ohri.ca/odsf.html' },
@@ -113,7 +113,7 @@
   ];
   const OUTPUT_LABEL = { score: 'Score', partial: 'Partial score', checklist: 'Checklist' };
   const MODE_LABEL = { both: 'Plan and evaluate', evaluate: 'Evaluate only', plan: 'Plan only', 'plan-scope': 'Plan only, if scope fits' };
-  // Which canvas each mode appears in ('plan' = Plan from an idea, 'evaluate' = Evaluate a draft)
+  // Which canvas each mode appears in ('plan' = Plan storyboard, 'evaluate' = Evaluate a draft)
   const MODE_CANVAS = { both: ['plan', 'evaluate'], evaluate: ['evaluate'], plan: ['plan'], 'plan-scope': ['plan'] };
 
   // Use cases. `tag` is the short label shown on each framework; `brief` says which Brief

@@ -4,6 +4,21 @@ Every change to the site is recorded here, newest first. Each entry names the br
 what changed, why, and where it is deployed on Vercel (pushes to a branch make a
 Preview deployment; `master` is Production).
 
+## 2026-12-02 — "Plan from an idea" renamed "Plan storyboard"
+
+Branch: `refresh-and-fixes` · Merged to `master` (Production)
+
+- The mode toggle, the front door's second button, the Framework Compass canvas filter and the What's new
+  tag now say **Plan storyboard**. Code comments follow. The page inside still reads "Plan an animation".
+- The plan page's title, "Work in progress" notice and "Start over" now share one row (the notice is plain
+  amber text, no box).
+- Not renamed: the talk's walkthrough files under `presentation/`, which keep the name used in the talk.
+- **One "Clear" button in the top bar**, far right before Private, in the same place in both modes (measured:
+  same x and y), red outline. It does what "Clear all" did (material, Brief, frameworks, ratings, plan; saved
+  versions stay in History) and also drops the Evaluate file set aside while in Plan. Removed: "Start over" on
+  the plan page, the Clear in the Material header, and "Clear all" in the menu. The Privacy note now points to
+  the top bar.
+
 ## 2026-12-02 — Plan from an idea: rebuilt around animation (script and storyboard)
 
 Branch: `refresh-and-fixes` · Merged to `master` (Production)
