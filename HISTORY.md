@@ -4,6 +4,25 @@ Every change to the site is recorded here, newest first. Each entry names the br
 what changed, why, and where it is deployed on Vercel (pushes to a branch make a
 Preview deployment; `master` is Production).
 
+## 2026-12-03 — Plan storyboard: no Getting started guide on the right
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
+
+- "How to check your material" and the privacy note under it no longer show in Plan storyboard; people meet
+  them in Evaluate a draft. "What to do" and "Private" stay in the top bar.
+- The Storyboard card is on the right by default, on the Story stage too.
+
+## 2026-12-03 — Plan storyboard: five empty boards to start, delete on each thumbnail
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
+
+- The storyboard opens with 5 empty boards, ready to fill in; "Add a frame" and the sentence about adding
+  frames are gone (the last tile just says "Add").
+- Each thumbnail has its own × to delete that board. A board with something on it asks first; the last
+  empty board stays.
+- A short script keeps the empty boards, and they don't add blank lines to the script.
+- On a narrow panel the Step-by-step guide switch no longer spills onto the content below it.
+
 ## 2026-12-03 — Guided help in Plan storyboard too; download tip fixed
 
 Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)

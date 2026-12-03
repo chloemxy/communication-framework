@@ -64,7 +64,8 @@
   // Plan storyboard has its own moments (plan: true)
   function sheet(){ return !plan.guided || plan.stage === 'sketch'; }
   function frame(){ return plan.scenes[plan.sel]; }
-  function started(){ return !!(plan.story.who.trim() || plan.story.action.trim() || plan.scenes.length); }
+  function written(){ return plan.scenes.filter(function(f){ return f.said.trim(); }).length; }
+  function started(){ return !!(plan.story.who.trim() || plan.story.action.trim() || plan.scenes.some(function(f){ return !planBlank(f); })); }
   MOMENTS.push(
     { id:'plan-audience', plan:true, target:'#brief-top-btn',
       when:function(){ return started() && !brief.audience; },
@@ -75,9 +76,9 @@
       done:function(){ return planWordCount() > 0; },
       text:function(){ return 'Your story is set. Next, write what the narrator says.'; } },
     { id:'plan-sketch', plan:true, target:'#plan-stage .plan-next-btn',
-      when:function(){ return plan.guided && plan.stage === 'script' && plan.scenes.length >= 2; },
+      when:function(){ return plan.guided && plan.stage === 'script' && written() >= 2; },
       done:function(){ return plan.guided && plan.stage === 'sketch'; },
-      text:function(){ return plan.scenes.length + ' scenes so far. When the script reads well, go on to Sketch.'; } },
+      text:function(){ return written() + ' scenes so far. When the script reads well, go on to Sketch.'; } },
     { id:'plan-contrast', plan:true, target:'#plan-stage .plan-cols', also:'#plan-stage .plan-frame-hd',
       when:function(){ var f = frame(); return sheet() && !!f && !f.fg && !f.bg && !!(f.said.trim() || f.onscreen.trim()); },
       done:function(){ return plan.scenes.some(function(f){ return f.fg || f.bg; }); },

@@ -39,8 +39,8 @@
 <script src="intro.js?v=20261202a" defer></script>
 <script src="updates.js?v=20261203d" defer></script>
 <script src="drag-scroll.js?v=20261116b" defer></script>
-<script src="plan.js?v=20261203e" defer></script>
-<script src="guide.js?v=20261203f" defer></script>
+<script src="plan.js?v=20261203g" defer></script>
+<script src="guide.js?v=20261203g" defer></script>
 <script src="vendor/mammoth-1.6.0/mammoth.browser.min.js"></script>
 <script src="vendor/pdfjs-3.11.174/pdf.min.js"></script>
 <style>
@@ -142,7 +142,7 @@ body.on-compass .site-page{visibility:hidden}
 .plan-guide[aria-checked="true"] .plan-sw{background:var(--ink);border-color:var(--ink)}
 .plan-guide[aria-checked="true"] .plan-sw::after{background:var(--sheet);transform:translateX(12px)}
 .plan-guide:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:2px}
-.plan-bar{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--sp-6);min-height:52px;padding:var(--sp-2) var(--inset) 0;border-bottom:var(--w-hair) solid var(--rule)}
+.plan-bar{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--sp-6);min-height:52px;padding:var(--sp-2) var(--inset) 0;border-bottom:var(--w-hair) solid var(--rule)}
 .plan-bar .plan-guide{margin-bottom:var(--sp-1);min-height:32px}
 .plan-quick .plan-nav{display:none}
 .plan-steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 var(--sp-6)}
@@ -186,6 +186,11 @@ body.on-compass .site-page{visibility:hidden}
 .plan-fr:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:2px}
 .plan-fr-n{position:absolute;left:var(--sp-1);top:var(--sp-1);min-width:20px;padding:0 var(--sp-1);border-radius:var(--radius-xs);background:var(--sheet);font-size:var(--fs-xs);font-weight:var(--fw-strong);color:var(--ink);text-align:center;font-variant-numeric:tabular-nums}
 .plan-fr-add{border-style:dashed;background:none}
+.plan-strip li{position:relative}
+/* Delete, on the thumbnail's top corner */
+.plan-fr-x{position:absolute;right:var(--w-mark);top:var(--w-mark);width:24px;height:24px;display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:var(--radius-xs);background:var(--sheet);font:inherit;font-size:var(--fs-sm);line-height:1;color:var(--ink-2);cursor:pointer}
+.plan-fr-x:hover{color:var(--fail)}
+.plan-fr-x:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:1px}
 .plan-frame-hd{margin-bottom:var(--sp-3)}
 .plan-frame-n{font-size:var(--fs-sm);font-weight:var(--fw-strong);color:var(--ink);font-variant-numeric:tabular-nums}
 .plan-picwrap{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-1);margin-bottom:var(--sp-4)}
@@ -3017,16 +3022,13 @@ function syncGuide(){
     'gs-fw':    Object.keys(fwManual).some(k => fwManual[k] === true) || briefPicks().some(k => selectedFrameworks().includes(k)),
   };
   renderSteps(done, anyCard && hasContent());
-  // In Plan storyboard the steps say what is already set and where to write
-  const pl = fwPlanning();
-  const gtxt = pl ? { 'gs-brief':'Pick the audience. The format is locked to Video / animation.', 'gs-text':'Write the script or add frames in the plan on the left. Scores appear here as soon as there are words.', 'gs-fw':'PEMAT-A/V, Readability and UPL are on. Open Frameworks to change them.' } : null;
-  ['gs-brief','gs-text','gs-fw'].forEach(id => { const p = $(id).querySelector('p'); if(p.dataset.o === undefined) p.dataset.o = p.textContent; p.textContent = gtxt ? gtxt[id] : p.dataset.o; });
   // until there's material, the steps show in place of the cards, even with a Brief and frameworks set:
   // cards with nothing to score (checklists waiting for text, the 508 card) would only say so
   const steps = !anyCard || !hasContent();
-  g.hidden = !steps;
+  // Plan storyboard doesn't repeat them (visitors met them in Evaluate): its Storyboard card is there instead
+  g.hidden = !steps || fwPlanning();
   const rail = $('rail-scroll'); if(rail) rail.classList.toggle('steps-only', steps);
-  if(!steps) return;
+  if(g.hidden) return;
   Object.keys(done).forEach(id => {
     const el = $(id); el.classList.toggle('done', done[id]);
     const n = el.querySelector('.guide-n'); n.textContent = done[id] ? '✓' : n.dataset.n;
@@ -3045,9 +3047,9 @@ const STEPS = [
 function planStepList(){
   const s = plan.story, words = planWordCount() > 0, checked = planTicked() === PLAN_SKETCH().length;
   const aud = { h:'Pick your audience', p:'Say who it’s for in the Brief. The format is already Video / animation.', btn:['Open Brief', 'toggleBriefTop()'], done:!!brief.audience };
-  const checks = { h:'Check the frames', p:'Check each frame’s colour contrast, then tick the checks on the right.', done:plan.scenes.length > 0 && checked };
+  const checks = { h:'Check the frames', p:'Check each frame’s colour contrast, then tick the checks on the right.', done:plan.scenes.some(f => !planBlank(f)) && checked };
   if(!plan.guided) return [aud,
-    { h:'Add your frames', p:'Add a frame for each scene.', done:plan.scenes.length > 0 },
+    { h:'Sketch your frames', p:'Add a picture and say what the viewer sees.', done:plan.scenes.some(f => !!(f.img || f.shown.trim())) },
     { h:'Write what is said and shown', p:'Fill in the narration and the words on screen. Scores appear on the right.', done:words },
     checks];
   return [aud,
