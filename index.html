@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>(function(){var m=location.search.match(/[?&]demo=([a-z]+)/);if(m){document.documentElement.classList.add('demo-'+m[1]);return}var t;try{t=localStorage.getItem('pea.theme')}catch(e){}if(t!=='light')document.documentElement.setAttribute('data-theme','dark')})()</script>
+<script>try{if((JSON.parse(localStorage.getItem('prism.guide'))||{}).off)document.documentElement.classList.add('guide-off')}catch(e){}</script>
 <title>PRISM Check — Plain Language &amp; Communication Framework Checker</title>
 <meta name="description" content="Check health writing against 14 communication frameworks, including plain language and reading level. Free, runs in your browser, your text stays private.">
 <link rel="canonical" href="https://prismcheck.org/">
@@ -36,9 +37,10 @@
 <script src="motion.js?v=20261019f" defer></script>
 <link rel="stylesheet" href="intro.css?v=20261118d">
 <script src="intro.js?v=20261202a" defer></script>
-<script src="updates.js?v=20261203b" defer></script>
+<script src="updates.js?v=20261203c" defer></script>
 <script src="drag-scroll.js?v=20261116b" defer></script>
-<script src="plan.js?v=20261203b" defer></script>
+<script src="plan.js?v=20261203d" defer></script>
+<script src="guide.js?v=20261203b" defer></script>
 <script src="vendor/mammoth-1.6.0/mammoth.browser.min.js"></script>
 <script src="vendor/pdfjs-3.11.174/pdf.min.js"></script>
 <style>
@@ -73,6 +75,11 @@ h4,h5,h6{font-size:var(--fs-sm);font-weight:var(--fw-strong)}
 
 /* ── Site bar: the shared .site-bar component (design-system.css); the mode toggle is this page's control ── */
 body > .site-bar{flex-shrink:0;position:relative;z-index:var(--z-site-bar)}
+/* One edge with the bars below: the wordmark starts where "Brief" and "Material" do, and the menu icon
+   ends where the "Show all" arrow does (the icon sits --sp-2 inside its button) */
+body > .site-bar{padding-right:calc(var(--sp-5) + var(--inset) + var(--w-hair) - var(--sp-2))}
+body > .site-bar .site-name{padding-left:calc(var(--inset) + var(--w-hair))}
+@media (max-width:1000px){ body > .site-bar{padding-left:var(--sp-4);padding-right:calc(var(--sp-4) + var(--inset) + var(--w-hair) - var(--sp-2))} }
 /* Studio ⇄ Compass: the bar stays put; the view below fades up (no motion if reduced) */
 .compass-view{flex:1;min-height:0;display:flex}
 .compass-view[hidden]{display:none}
@@ -108,8 +115,9 @@ body.on-compass .site-page{visibility:hidden}
 .plan{display:flex;flex-direction:column}
 .plan[hidden]{display:none}
 /* Script: the writing field is the whole panel, like the Material canvas */
-.plan-stage{flex:1 0 auto}
-.plan-stage.is-script{display:flex;flex-direction:column}
+.plan-stage{flex:1 0 auto;display:flex;flex-direction:column}
+.plan-stage>.plan-next{margin-top:auto}   /* the way forward sits at the bottom of the panel, however short the stage is */
+.plan-stage.is-script{padding-top:var(--sp-4)}
 .plan-stage textarea.plan-script{flex:1;width:100%;min-height:240px;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;resize:none;font:inherit;font-size:var(--fs-sm);line-height:var(--lh-prose);color:var(--ink)}
 .plan-stage textarea.plan-script::placeholder{color:var(--ink-2)}
 .plan-stage textarea.plan-script:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:var(--sp-2)}
@@ -126,7 +134,7 @@ body.on-compass .site-page{visibility:hidden}
 .plan-side .plan-checks li:last-child{border-bottom:0;padding-bottom:0}
 .plan-side .plan-checks label{position:relative}
 .plan-side .plan-checks input{position:absolute;right:100%;top:3px;width:12px;height:12px;margin:0 2px 0 0;transform:none}
-.mode-wip{display:inline-block;margin-left:var(--sp-2);padding:1px var(--sp-1);border:var(--w-hair) solid currentColor;border-radius:var(--radius-control);font-size:var(--fs-xs);font-weight:var(--fw-strong);line-height:1.1;vertical-align:middle}   /* the outline stays clear of the button's own edges */
+.mode-wip{margin-left:var(--sp-2);font-size:var(--fs-xs);font-weight:var(--fw-strong)}
 /* Step-by-step guide switch: on = Story, Script, Sketch, Check; off = just the storyboard sheet */
 .plan-guide{display:inline-flex;align-items:center;gap:var(--sp-2);padding:0;border:0;background:none;font:inherit;font-size:var(--fs-sm);color:var(--ink);cursor:pointer}
 .plan-sw{position:relative;flex:none;width:30px;height:18px;border:var(--w-hair) solid var(--ink-2);border-radius:9px;transition:background-color var(--dur-quick),border-color var(--dur-quick)}
@@ -168,6 +176,8 @@ body.on-compass .site-page{visibility:hidden}
 .plan-src{display:inline-flex;align-items:center;min-height:24px;font-size:var(--fs-xs);color:var(--ink-2);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 .plan-src:hover{color:var(--form-blue)}
 .plan-actions{margin:var(--sp-2) 0 var(--sp-5)}
+/* a button under fields hangs like them: its border on the fields' border, its label on the text edge */
+.plan-f .plan-actions .btn{margin-left:calc(-1 * var(--hang));padding-left:var(--pad-field-x);padding-right:var(--pad-field-x)}
 /* Filmstrip: one thumbnail a frame; the open frame is below it */
 .plan-strip{list-style:none;margin:0 0 var(--sp-5);padding:0;display:flex;flex-wrap:wrap;gap:var(--sp-2)}
 .plan-fr{position:relative;display:flex;align-items:center;justify-content:center;min-width:88px;height:56px;padding:0 var(--sp-3);border:var(--w-hair) solid var(--rule);border-radius:var(--radius-control);background:var(--sheet-2) center/cover no-repeat;font:inherit;font-size:var(--fs-sm);color:var(--ink-2);cursor:pointer}
@@ -194,10 +204,9 @@ body.on-compass .site-page{visibility:hidden}
 .plan-ratio.warn{color:var(--warn)}
 .plan-ratio.bad{color:var(--fail)}
 /* Next: pinned to the bottom of the plan's scroll area, full width of the stage column */
-.plan-next{position:sticky;bottom:0;z-index:var(--z-sticky);display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);
+.plan-next{position:sticky;bottom:0;z-index:var(--z-sticky);display:flex;align-items:center;justify-content:center;gap:var(--sp-3);
   margin:var(--sp-6) calc(-1 * var(--ps-x)) calc(-1 * var(--sp-8));padding:var(--sp-3) var(--ps-x);
   background:var(--sheet);border-top:var(--w-hair) solid var(--rule);box-shadow:var(--shadow-edge)}
-.plan-next-pos{font-size:var(--fs-sm);color:var(--ink-2);font-variant-numeric:tabular-nums}
 .plan-next-btn{min-height:var(--h-control-xl);padding:0 var(--sp-5);font-size:var(--fs-sm);font-weight:var(--fw-strong)}
 /* Beside the score cards the plan is half width */
 .plan{container-type:inline-size}
@@ -882,24 +891,39 @@ h2.canvas-title{flex-shrink:0}
 .cr-verdict{padding-top:var(--sp-2);font-size:var(--fs-xs);font-weight:var(--fw-strong);line-height:var(--lh-snug)}
 .is-pass{color:var(--pass)} .is-warn{color:var(--warn)} .is-fail{color:var(--fail)}
 
-/* ── Getting started: on the desk, steps numbered in the margin column like a score sheet ── */
-.guide{max-width:560px;margin:0;padding:var(--sp-2) var(--sp-2) var(--sp-6)}
+/* ── Getting started: on the desk, steps numbered in the margin column like a score sheet.
+   All text starts on the "Frameworks" title's edge; numbers, the lock, hairlines and button boxes
+   hang left of it (--sp-5 of hang) ── */
+.guide{max-width:560px;margin:0;padding:var(--sp-2) var(--sp-2) var(--sp-6) calc(var(--inset) + var(--w-hair) - var(--sp-1))}
+@media (min-width:1001px){
+  /* room for the hanging numbers: the rail reaches --sp-2 into the divider column, cards stay put */
+  .rail-scroll{margin-left:calc(-1 * var(--sp-2));padding-left:calc(var(--sp-1) + var(--sp-2))}
+  .splitter{z-index:var(--z-raised)}
+}
+@media (max-width:1000px){
+  .guide{padding-left:calc(var(--inset) + var(--w-hair))}
+  .stage > .rail-scroll{margin-right:0}   /* stacked: no rail scrollbar to hang, so nothing runs past the screen */
+}
+/* stacked on a desktop browser the page's own scrollbar sits right of the bars: the menu icon moves in with them */
+@media (min-width:601px) and (max-width:1000px){ body > .site-bar{padding-right:calc(var(--sp-4) + var(--inset) + var(--w-hair) - var(--sp-2) + var(--sbw, 0px))} }
 .guide[hidden]{display:none}
 .rail-scroll.steps-only .mod{display:none}
 .guide-title{margin-bottom:var(--sp-3);font-size:var(--fs-lg);font-weight:var(--fw-strong);color:var(--ink)}
-.guide-steps{list-style:none;border-top:var(--w-hair) solid var(--rule)}
-.guide-step{display:grid;grid-template-columns:4ch minmax(0,1fr);column-gap:var(--sp-3);padding:var(--sp-3) 0;border-bottom:var(--w-hair) solid var(--rule)}
-.guide-n{text-align:right;font-size:var(--fs-xs);font-weight:var(--fw-strong);line-height:calc(var(--fs-sm) * 1.5);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.guide-steps{list-style:none;margin-left:calc(-1 * var(--sp-5));border-top:var(--w-hair) solid var(--rule)}
+.guide-step{position:relative;padding:var(--sp-3) 0 var(--sp-3) var(--sp-5);border-bottom:var(--w-hair) solid var(--rule)}
+.guide-n{position:absolute;left:0;top:var(--sp-3);width:var(--sp-3);text-align:right;font-size:var(--fs-xs);font-weight:var(--fw-strong);line-height:calc(var(--fs-sm) * 1.5);color:var(--ink-2);font-variant-numeric:tabular-nums}
 .guide-step.done .guide-n{color:var(--pass)}
 .guide-body{min-width:0}
 .guide-h{font-size:var(--fs-sm);font-weight:var(--fw-strong);color:var(--ink)}
 .guide-step.done .guide-h{color:var(--ink-2)}
 .guide-body p{margin:var(--sp-1) 0 var(--sp-2);font-size:var(--fs-sm);font-weight:var(--fw-regular);color:var(--ink-2)}
 .guide-body p:last-child{margin-bottom:0}
-/* Privacy note under the steps: the lock sits on the guide title's left edge; the lines start with the heading's words */
+.guide-body .btn{margin-left:calc(-1 * (var(--sp-3) + var(--w-hair)))}   /* the label, not the box, sits on the edge */
+/* Privacy note under the steps: heading and lines on the text edge, the lock hanging left of it */
 .guide-private{padding-top:var(--sp-4)}   /* the last step's hairline is the divider */
-.guide-private .guide-h{display:flex;align-items:center;gap:var(--sp-2)}
-.guide-private ul{margin:var(--sp-1) 0 0;padding:0 0 0 calc(var(--icon-sm) + var(--sp-2));list-style:none;font-size:var(--fs-xs);color:var(--ink-2)}
+.guide-private .guide-h{position:relative}
+.guide-private .guide-h .icon{position:absolute;right:100%;top:var(--sp-1);width:var(--sp-3);height:var(--sp-3);margin-right:var(--sp-2)}   /* clear of the divider's grip */
+.guide-private ul{margin:var(--sp-1) 0 0;padding:0;list-style:none;font-size:var(--fs-xs);color:var(--ink-2)}
 .guide-private li{margin-top:var(--sp-1)}
 .guide-private b{color:var(--ink);font-weight:var(--fw-strong)}
 /* Site bar privacy button: always visible; its panel repeats the guide's note */
@@ -947,6 +971,23 @@ body:has(.stage.is-plan) .steps{display:none}   /* Plan has its own stages */
 .steps-list .done .sh{color:var(--ink-2);font-weight:var(--fw-regular)}
 .steps-list p{margin:var(--sp-1) 0 0;color:var(--ink-2)}
 .steps-list .btn{margin-top:var(--sp-2)}
+/* Guided help (guide.js): its switch in the steps and the menu, and the next-step bubble */
+html.guide-off .steps{display:none}
+.steps-switch{width:100%;min-height:32px;margin-top:var(--sp-2);padding-top:var(--sp-2);border-top:var(--w-hair) solid var(--rule);font-size:var(--fs-xs)}
+.steps-list + .steps-switch{justify-content:space-between}
+.menu > .guide-item .plan-sw{margin-left:auto}
+[data-guide-switch][aria-checked="true"] .plan-sw{background:var(--ink);border-color:var(--ink)}
+[data-guide-switch][aria-checked="true"] .plan-sw::after{background:var(--sheet);transform:translateX(12px)}
+.nudge{position:fixed;z-index:var(--z-popover);width:min(300px,calc(100vw - 16px));padding:var(--sp-3) var(--sp-4);background:var(--sheet);color:var(--ink);border:var(--w-mark) solid var(--form-blue);border-radius:var(--radius-sheet);box-shadow:var(--shadow-float);font-size:var(--fs-xs);line-height:var(--lh-ui)}
+.nudge::before{content:"";position:absolute;left:var(--arrow,24px);bottom:100%;border:6px solid transparent;border-bottom-color:var(--form-blue);transform:translateX(-50%)}
+.nudge.above::before{bottom:auto;top:100%;border-bottom-color:transparent;border-top-color:var(--form-blue)}
+.nudge p{margin:0}
+.nudge-actions{display:flex;flex-wrap:wrap;gap:var(--sp-4);margin-top:var(--sp-2)}
+.nudge-actions .link-btn{font-size:var(--fs-xs)}
+.nudge-target{outline:var(--w-mark) solid var(--form-blue);outline-offset:2px;animation:nudge-pulse 1.6s ease-in-out 3}
+@keyframes nudge-pulse{50%{outline-offset:6px}}
+@media (prefers-reduced-motion: reduce){ .nudge-target{animation:none} }
+@media print{ .nudge{display:none} }
 
 /* ── About dialog (floating sheet) ── */
 /* About dialog — centred in the viewport (the global margin:0 reset had cancelled <dialog>'s auto-centring) */
@@ -1012,6 +1053,11 @@ body:has(.stage.is-plan) .steps{display:none}   /* Plan has its own stages */
   .fw-top-btn .fw-top-chips, #brief-top-btn #brief-top-summary{grid-column:1 / -1;grid-row:2;flex-wrap:wrap;overflow:visible}
   .fw-topbar > #fw-top-clear, .fw-topbar > #brief-top-clear{grid-column:3;grid-row:1;position:relative;z-index:var(--z-raised);min-height:24px;margin:var(--sp-2) 0 0}
   .canvas-hdr{flex-wrap:wrap}
+  /* same edges as wide screens: chip words under the bar title, the arrow --inset from the right,
+     "What to do" with its words on the edge and its icon hanging */
+  .fw-top-btn{padding-left:var(--sp-1);padding-right:var(--inset)}
+  .fw-top-chips .fw-top-empty{padding-left:var(--sp-3)}
+  #steps-btn{margin-left:calc(-1 * var(--sp-4))}
   #editor{padding:var(--sp-5) var(--sp-4) var(--sp-8)}
   .canvas-foot .foot-avg{display:none}
 }
@@ -1123,6 +1169,7 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
         <div class="pop pop-left steps-pop" id="steps-pop" role="region" aria-labelledby="steps-pop-h" hidden>
           <div class="pop-title steps-pop-h" id="steps-pop-h">How to check your material</div>
           <ol class="steps-list" id="steps-list"></ol>
+          <button type="button" class="plan-guide steps-switch row row-between" role="switch" aria-checked="true" data-guide-switch>Guided help<span class="plan-sw" aria-hidden="true"></span></button>
         </div>
       </div>
     </div>
@@ -1153,6 +1200,7 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
       <div class="menu-sep" role="separator"></div>
       <button type="button" class="btn btn-quiet" id="whatsnew-btn" aria-expanded="false" aria-controls="whatsnew-pop" onclick="toggleWhatsNew()" title="New features and fixes">What’s new<span class="menu-dot" id="whatsnew-dot" hidden></span><span class="sr-only" id="whatsnew-sr"></span></button>
       <button type="button" class="btn btn-quiet" data-theme-toggle title="Switch theme"><span class="ts-lbl">Dark mode</span></button>
+      <button type="button" class="btn btn-quiet guide-item" role="switch" aria-checked="true" data-guide-switch title="The What to do checklist and next-step tips">Guided help<span class="plan-sw" aria-hidden="true"></span></button>
     </div>
     <div class="pop whatsnew-pop" id="whatsnew-pop" role="region" aria-labelledby="whatsnew-h" hidden>
       <div class="pop-title whatsnew-h" id="whatsnew-h">What’s new</div>
@@ -2966,7 +3014,8 @@ function syncGuide(){
   const done = {
     'gs-brief': !!(brief.audience || brief.format),
     'gs-text':  hasContent(),
-    'gs-fw':    Object.keys(fwManual).some(k => fwManual[k] === true) || false,
+    // frameworks the Brief ticked for you count too
+    'gs-fw':    Object.keys(fwManual).some(k => fwManual[k] === true) || briefPicks().some(k => selectedFrameworks().includes(k)),
   };
   renderSteps(done, anyCard && hasContent());
   // In Plan storyboard the steps say what is already set and where to write

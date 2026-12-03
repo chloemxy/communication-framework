@@ -4,6 +4,44 @@ Every change to the site is recorded here, newest first. Each entry names the br
 what changed, why, and where it is deployed on Vercel (pushes to a branch make a
 Preview deployment; `master` is Production).
 
+## 2026-12-03 — Alignment: header, Getting started guide, Plan buttons
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
+
+- Getting started guide: all text starts on the "Frameworks" title's edge; step numbers, the lock,
+  hairlines and button boxes hang to the left (option A).
+- Header: the PRISM wordmark starts where "Brief" and "Material" do; the menu icon ends on the
+  "Show all" arrow's edge.
+- Narrow screens: framework chips and "What to do" sit on the same text edge; removed a 3px sideways
+  overflow in the stacked layout.
+- Plan storyboard: "Add a point" shares the fields' border edge, its label on the text edge.
+- CLAUDE.md and RULES.md: added border alignment, no collisions, width checks, and "learn from repeat requests".
+
+## 2026-12-03 — Guided help: next-step tips, with an on/off switch
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
+
+- New `guide.js`. After an 8 second pause a bubble points at the next control: set the Brief, check the
+  frameworks it ticked, trim 5 or more frameworks, apply contrast fixes, download the fixed copy. Each fires
+  once, at most 3 per visit, and none in Plan storyboard.
+- "Guided help" switch in the What to do panel and in the menu. Off hides What to do and the tips; back on
+  shows the tips again. After a first 4 of 4, a one-time offer to turn it off. Saved in `prism.guide`.
+- What to do: "Pick your frameworks" is now ticked when the Brief has ticked suggestions for you.
+
+## 2026-12-03 — Plan storyboard: stage footer stays at the bottom
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
+
+- The footer with the Next button now sits at the bottom of the panel on every stage, also when the stage
+  is shorter than the panel (it used to float under the content). Then: the "Stage N of 3" / "Storyboard sheet"
+  text is gone and the button is centred.
+
+## 2026-12-03 — WIP tag on the toggle: no border
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
+
+- "WIP" on the "Plan storyboard" button is now plain bold text, without the outline.
+
 ## 2026-12-03 — Plan storyboard: audience can be changed, only the format is locked
 
 Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
