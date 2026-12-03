@@ -52,6 +52,15 @@ try { const saved = JSON.parse(localStorage.getItem(PLAN_LS) || 'null'); if(save
   plan.done = plan.done || {};
 })();
 function planSave(){ try { localStorage.setItem(PLAN_LS, JSON.stringify(plan)); } catch(e){} }
+const planBlank = sc => !(sc.shown.trim() || sc.said.trim() || sc.onscreen.trim() || sc.img || sc.fg || sc.bg);
+// The storyboard opens with PLAN_BOARDS boards ready to fill; after that, boards can be deleted down to one
+const PLAN_BOARDS = 5;
+function planDefaultFrame(){
+  if(plan.boards && plan.scenes.length) return;
+  const n = plan.boards ? 1 : PLAN_BOARDS;
+  while(plan.scenes.length < n) plan.scenes.push(newScene());
+  plan.boards = true; planSave();
+}
 const planCheckId = c => 'pc-sketch-' + c.id;
 const pEsc = s => escapeHtml(s || '');
 const planLines = t => (t || '').split('\n').map(x => x.trim()).filter(Boolean);
@@ -153,6 +162,7 @@ function renderPlan(){
   planSyncNow();
 }
 function renderPlanSteps(){
+  planDefaultFrame();
   if(typeof syncGuide === 'function') syncGuide();   // What to do follows the plan
   $('plan').classList.toggle('plan-quick', !plan.guided);
   const sw = $('plan-guide');
@@ -170,6 +180,7 @@ function planToggleGuide(){ plan.guided = !plan.guided; planSave(); renderPlanSt
 const planHint = (t, c) => '<p class="plan-hint">' + t + (c ? planSrcLink(c) : '') + '</p>';
 
 function renderPlanStage(){
+  planDefaultFrame();
   const guided = plan.guided, key = guided ? plan.stage : 'sketch';
   const i = Math.max(0, PLAN_STAGES.findIndex(s => s.key === key)), st = PLAN_STAGES[i], next = PLAN_STAGES[i + 1];
   let h = '<h3 class="plan-stage-h" id="plan-stage-h" tabindex="-1">' + (guided ? st.name : 'Storyboard sheet') + '</h3>';
@@ -187,13 +198,12 @@ function renderPlanStage(){
 // The right panel, above the score cards: what is counted and what is left to tick for this stage
 function planSideHtml(){
   const key = plan.guided ? plan.stage : 'sketch';
-  if(key === 'story') return '';
   const n = plan.scenes.length, w = planWordCount(), sec = Math.round(w / PLAN_PACE * 60);
   const row = (l, v) => '<div class="plan-row"><dt>' + l + '</dt><dd>' + v + '</dd></div>';
   const length = row('Words', w) + row('Run time at a calm pace', w ? 'about ' + sec + ' s' : '0 s');
   if(key === 'script'){
     const s = plan.story;
-    return '<h2 class="plan-side-h">Script length</h2><dl class="plan-rows">' + length + row('Scenes', n) + '</dl>' +
+    return '<h2 class="plan-side-h">Script length</h2><dl class="plan-rows">' + length + row('Scenes', plan.scenes.filter(x => !planBlank(x)).length) + '</dl>' +
       (s.who.trim() ? '<p class="plan-recap">For <b>' + pEsc(s.who.trim()) + '</b></p>' : '') +
       (s.action.trim() ? '<p class="plan-recap">After watching: <b>' + pEsc(s.action.trim()) + '</b></p>' : '');
   }
@@ -230,7 +240,7 @@ function planPointAdd(){ if(plan.story.points.length < 4){ plan.story.points.pus
 function planPointDel(k){ plan.story.points.splice(k, 1); planSave(); renderPlanSteps(); renderPlanStage(); }
 
 // 2 Script: one paragraph a scene, in a field that fills the panel. Counts and scores are on the right
-function planScriptText(){ return plan.scenes.map(sc => (sc.said || '').replace(/\n[ \t]*\n/g, '\n')).join('\n\n'); }
+function planScriptText(){ return plan.scenes.map(sc => (sc.said || '').replace(/\n[ \t]*\n/g, '\n')).join('\n\n').replace(/\n+$/, ''); }
 function planScriptHtml(){
   return '<textarea class="plan-script" aria-label="Narration script" oninput="planScript(this.value)" placeholder="Write what the narrator says. A blank line starts a new scene.">' + pEsc(planScriptText()) + '</textarea>';
 }
@@ -238,10 +248,11 @@ function planScript(v){
   const paras = v.split(/\n[ \t]*\n/).map(x => x.trim());
   while(paras.length && !paras[paras.length - 1]) paras.pop();
   paras.forEach((p, i) => { if(!plan.scenes[i]) plan.scenes[i] = newScene(); plan.scenes[i].said = p; });
-  for(let i = plan.scenes.length - 1; i >= paras.length; i--){
+  for(let i = plan.scenes.length - 1; i >= Math.max(paras.length, plan.boards ? PLAN_BOARDS : 0); i--){
     const sc = plan.scenes[i];
     if(!sc.shown.trim() && !sc.onscreen.trim() && !sc.img && !sc.fg && !sc.bg) plan.scenes.pop(); else sc.said = '';
   }
+  for(let i = paras.length; i < plan.scenes.length; i++) plan.scenes[i].said = '';
   plan.sel = Math.max(0, Math.min(plan.sel, plan.scenes.length - 1));
   planSave(); planSyncSoon();
   renderPlanSteps();
@@ -259,16 +270,15 @@ function planRatioHtml(sc){
 }
 function planSheetHtml(){
   const sc = plan.scenes[plan.sel], n = plan.scenes.length;
+  const only = n === 1 && planBlank(plan.scenes[0]);   // the last empty board stays
   let h = '<ul class="plan-strip" aria-label="Frames">' + plan.scenes.map((s, k) =>
     '<li><button type="button" class="plan-fr' + (k === plan.sel ? ' on' : '') + '"' + (k === plan.sel ? ' aria-current="true"' : '') + ' onclick="planSel(' + k + ')" aria-label="Frame ' + (k + 1) + '"' +
-      (s.img ? ' style="background-image:url(' + s.img + ')"' : '') + '><span class="plan-fr-n">' + (k + 1) + '</span></button></li>').join('') +
-    '<li><button type="button" class="plan-fr plan-fr-add" onclick="planSceneAdd()">' + (n ? 'Add' : 'Add a frame') + '</button></li></ul>';
-  if(!sc){
-    return h + '<p class="plan-p">' + (plan.guided ? 'Frames come from your script: write it in the Script stage, or add a frame here.' : 'Add a frame for each scene: its picture, what is said, and the words on screen.') + '</p>';
-  }
+      (s.img ? ' style="background-image:url(' + s.img + ')"' : '') + '><span class="plan-fr-n">' + (k + 1) + '</span></button>' +
+      (only ? '' : '<button type="button" class="plan-fr-x" onclick="planSceneDel(' + k + ')" aria-label="Delete frame ' + (k + 1) + '" title="Delete frame ' + (k + 1) + '"><span aria-hidden="true">×</span></button>') + '</li>').join('') +
+    '<li><button type="button" class="plan-fr plan-fr-add" onclick="planSceneAdd()" aria-label="Add a frame">Add</button></li></ul>';
   const k = plan.sel;
   h += '<div class="plan-frame"><div class="plan-frame-hd row row-between"><span class="plan-frame-n">Frame ' + (k + 1) + ' of ' + n + '</span>' +
-      '<button type="button" class="btn btn-quiet" onclick="planSceneDel()" aria-label="Remove frame ' + (k + 1) + '">Remove</button></div>' +
+      (only ? '' : '<button type="button" class="btn btn-quiet" onclick="planSceneDel(' + k + ')" aria-label="Remove frame ' + (k + 1) + '">Remove</button>') + '</div>' +
     '<div class="plan-picwrap"><button type="button" class="plan-pic' + (sc.img ? ' has' : '') + '" onclick="$(\'plan-pic-in\').click()">' +
       (sc.img ? '<img src="' + sc.img + '" alt="Sketch for frame ' + (k + 1) + '">' : '<span>Add a picture or sketch</span>') + '</button>' +
       '<input type="file" id="plan-pic-in" accept="image/*" hidden onchange="planPic(this)">' +
@@ -285,13 +295,16 @@ function planSheetHtml(){
 }
 function planSel(k){ plan.sel = k; planSave(); renderPlanStage(); }
 function planSceneAdd(){ plan.scenes.push(newScene()); plan.sel = plan.scenes.length - 1; planSave(); renderPlanStage(); renderPlanSteps(); }
-function planSceneDel(){
-  const sc = plan.scenes[plan.sel];
+function planSceneDel(k){
+  const sc = plan.scenes[k];
   if(!sc) return;
-  if((sc.shown || sc.said || sc.onscreen || sc.img) && !confirm('Remove frame ' + (plan.sel + 1) + '?')) return;
-  plan.scenes.splice(plan.sel, 1);
+  if(!planBlank(sc) && !confirm('Delete frame ' + (k + 1) + '?')) return;
+  plan.scenes.splice(k, 1);
+  if(k < plan.sel) plan.sel--;
   plan.sel = Math.max(0, Math.min(plan.sel, plan.scenes.length - 1));
   planSave(); renderPlanStage(); renderPlanSteps(); planSyncSoon();
+  const next = document.querySelectorAll('#plan-stage .plan-fr')[Math.min(k, plan.scenes.length - 1)];
+  if(next) next.focus();
 }
 function planScene(field, v){
   const sc = plan.scenes[plan.sel]; if(!sc) return;
@@ -319,7 +332,7 @@ function planPicDel(){ plan.scenes[plan.sel].img = ''; planSave(); renderPlanSta
 
 // ── To the editor and back ──
 function planOpenInEvaluate(){
-  if(!planWords().length){ flashHint('Write the script or add a frame first.'); return; }
+  if(!planWords().length){ flashHint('Write the script first.'); return; }
   planSyncNow();
   saveVersion('Plan script');
   plan.handoff = plan.guided ? plan.stage : 'sketch'; planSave();
