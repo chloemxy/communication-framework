@@ -37,9 +37,9 @@
 <script src="motion.js?v=20261019f" defer></script>
 <link rel="stylesheet" href="intro.css?v=20261118d">
 <script src="intro.js?v=20261202a" defer></script>
-<script src="updates.js?v=20261203m" defer></script>
+<script src="updates.js?v=20261203o" defer></script>
 <script src="drag-scroll.js?v=20261116b" defer></script>
-<script src="plan.js?v=20261203n" defer></script>
+<script src="plan.js?v=20261203o" defer></script>
 <script src="guide.js?v=20261203i" defer></script>
 <script src="vendor/mammoth-1.6.0/mammoth.browser.min.js"></script>
 <script src="vendor/pdfjs-3.11.174/pdf.min.js"></script>
@@ -199,26 +199,29 @@ body.on-compass .site-page{visibility:hidden}
 }
 .plan-frame-hd{margin-bottom:var(--sp-3)}
 .plan-frame-n{font-size:var(--fs-sm);font-weight:var(--fw-strong);color:var(--ink);font-variant-numeric:tabular-nums}
-.plan-picwrap{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-1);margin-bottom:var(--sp-4)}
-.plan-pic{display:flex;align-items:center;justify-content:center;width:100%;max-width:360px;aspect-ratio:16/9;padding:0;overflow:hidden;border:var(--w-mark) dashed var(--rule);border-radius:var(--radius-control);background:var(--sheet-2);font:inherit;font-size:var(--fs-sm);color:var(--ink-2);cursor:pointer}
+.plan-picwrap{--hang:calc(var(--pad-field-x) + var(--w-hair));display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-1);margin-bottom:var(--sp-4)}
+.plan-pic{display:flex;align-items:center;justify-content:center;width:100%;height:180px;padding:0;overflow:hidden;border:var(--w-mark) dashed var(--rule);border-radius:var(--radius-control);background:var(--sheet-2);font:inherit;font-size:var(--fs-sm);color:var(--ink-2);cursor:pointer}
 .plan-pic.has{border-style:solid;border-width:var(--w-hair)}
 .plan-pic:hover{border-color:var(--ink-2)}
 .plan-pic:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:2px}
 .plan-pic img{width:100%;height:100%;object-fit:cover}
 .plan-pic-x{margin-left:calc(-1 * var(--sp-3))}
-.plan-picbox{position:relative;width:100%;max-width:360px}
-.plan-pic.has{aspect-ratio:auto}
+.plan-picbox{position:relative;width:calc(100% + var(--hang));margin-left:calc(-1 * var(--hang))}   /* full width, its border on the fields' border */
+.plan-pic.has{height:auto}
 .plan-pic.has img{height:auto}
 .plan-scan-layer{position:absolute;inset:var(--w-hair);pointer-events:none}
 .plan-artchk{position:relative;display:block;margin-top:var(--sp-1);font-size:var(--fs-sm);color:var(--ink);cursor:pointer}
 .plan-artchk input{position:absolute;right:100%;top:3px;width:12px;height:12px;margin:0 2px 0 0;transform:none}   /* hangs: the label keeps the left edge */
 /* The footer button: pinned to the bottom of the plan's scroll area, full width of the stage column */
-.plan-next{position:sticky;bottom:0;z-index:var(--z-sticky);display:flex;align-items:center;justify-content:center;gap:var(--sp-3);
+.plan-next{position:sticky;bottom:0;z-index:var(--z-sticky);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--sp-3);
   margin:var(--sp-6) calc(-1 * var(--ps-x)) calc(-1 * var(--sp-8));padding:var(--sp-3) var(--ps-x);
   background:var(--sheet)}
 .plan-next-btn{min-height:var(--h-control-xl);padding:0 var(--sp-5);font-size:var(--fs-sm);font-weight:var(--fw-strong)}
 /* Beside the score cards the plan is half width */
 .plan{container-type:inline-size}
+@container (max-width:420px){   /* too narrow for both footer buttons: stacked, their borders on the fields' borders */
+  .plan-next{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:var(--sp-2);padding-inline:calc(var(--ps-x) - var(--pad-field-x) - var(--w-hair)) var(--ps-x)}
+}
 @container (max-width:720px){
   .plan-stage{--ps-x:var(--sp-4)}
   .plan-bar{padding-left:var(--sp-4);padding-right:var(--sp-4)}
@@ -265,7 +268,7 @@ body.resizing{cursor:col-resize;user-select:none}
 .fw-topbar.open .fw-top-chev{transform:rotate(180deg)}
 .fw-topbar > .btn{margin-right:var(--sp-2)}
 /* while the panel is open it has its own "Clear selection", and Tab goes from the toggle straight into the panel */
-.fw-topbar.open > #fw-top-clear, .fw-topbar.open > #brief-top-clear{display:none !important}
+.fw-topbar.open > #brief-top-clear{display:none !important}
 #brief-top-summary{flex:1;min-width:0}
 /* one row on a grid: title, count, chips, Clear, then the Show all / Close toggle last, so the toggle
    keeps one place whether the panel is open or closed. The toggle button spans the row as a subgrid,
@@ -278,7 +281,7 @@ body.resizing{cursor:col-resize;user-select:none}
 #brief-top-btn #brief-top-summary{grid-column:2 / 5}
 .fw-top-toggle{grid-column:5;grid-row:1;margin-left:0;padding-right:calc(var(--sp-4) + var(--sp-2))}
 .fw-top-chev{grid-column:5;grid-row:1;justify-self:end}
-.fw-topbar > #fw-top-clear, .fw-topbar > #brief-top-clear{grid-column:4;grid-row:1;position:relative;z-index:var(--z-raised);margin:0}
+.fw-topbar > #brief-top-clear{grid-column:4;grid-row:1;position:relative;z-index:var(--z-raised);margin:0}
 
 /* A closed panel is inert (out of the Tab order and the accessibility tree); visibility follows the fade */
 .fw-top-panel{position:absolute;top:calc(100% + var(--sp-2));left:0;right:0;z-index:var(--z-panel);max-height:0;overflow:hidden;opacity:0;visibility:hidden;
@@ -1059,7 +1062,7 @@ html.guide-off .steps{display:none}
   .fw-top-toggle{grid-column:4;grid-row:1;margin-left:0;padding-right:var(--sp-6)}
   .fw-top-chev{grid-column:4;grid-row:1;justify-self:end}
   .fw-top-btn .fw-top-chips, #brief-top-btn #brief-top-summary{grid-column:1 / -1;grid-row:2;flex-wrap:wrap;overflow:visible}
-  .fw-topbar > #fw-top-clear, .fw-topbar > #brief-top-clear{grid-column:3;grid-row:1;position:relative;z-index:var(--z-raised);min-height:24px;margin:var(--sp-2) 0 0}
+  .fw-topbar > #brief-top-clear{grid-column:3;grid-row:1;position:relative;z-index:var(--z-raised);min-height:24px;margin:var(--sp-2) 0 0}
   .canvas-hdr{flex-wrap:wrap}
   /* same edges as wide screens: chip words under the bar title, the arrow --inset from the right,
      "What to do" with its words on the edge and its icon hanging */
@@ -1296,7 +1299,6 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
           <span class="fw-top-toggle" id="fw-top-toggle">Show all 11</span>
           <svg class="icon fw-top-chev" aria-hidden="true" focusable="false"><use href="/icons.svg#chev-down"/></svg>
         </button>
-        <button type="button" class="btn btn-quiet" id="fw-top-clear" style="display:none" onclick="clearFrameworks()" title="Untick every framework">Clear</button>
       </div>
       <div class="fw-top-panel" id="fw-top-panel" inert>
         <div class="fw-top-panel-inner" onclick="event.stopPropagation()">
@@ -7118,8 +7120,6 @@ if(window.ResizeObserver){ let chipW = 0; new ResizeObserver(es => { const w = M
 function renderFwTopBar(){
   const selected = selectedFrameworks();
   const chips = $('fw-top-chips'), count = $('fw-top-count');
-  // Clear first: it takes room from the chips, which are fitted below
-  const clr = $('fw-top-clear'); if(clr) clr.style.display = selected.length || plainOn() ? '' : 'none';
   if(selected.length || plainOn()){
     // one neutral tag style: a colour code here only meant something in a tooltip
     chips.innerHTML = selected.map(f => {
