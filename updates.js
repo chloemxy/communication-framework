@@ -5,9 +5,13 @@
    text: one plain sentence for visitors; say what changed or what was fixed.
    Bump the ?v= on this file's script tag in index.html.   date: 'YYYY-MM-DD' (newest first) */
 window.PRISM_UPDATES = [
+  { date:'2026-12-03', area:'Plan storyboard',  text:'Download a draft caption file from your script, and add what a frame shows into the narration in one click.' },
+  { date:'2026-12-03', area:'Plan storyboard',  text:'Parts that PRISM doesn’t check now say so, so you know not to wait for feedback there.' },
+  { date:'2026-12-03', area:'Plan storyboard',  text:'Story, Script and Sketch are now plain tabs you can open in any order.' },
+  { date:'2026-12-03', area:'Plan storyboard',  text:'Add a picture to a frame to check its colour contrast and write its alt text. Untick the checks for a rough sketch.' },
   { date:'2026-12-03', area:'Guided help',       text:'When you pause, a small tip points to the next step, in both Evaluate a draft and Plan storyboard. Turn it and the What to do list on or off in the menu.' },
   { date:'2026-12-03', area:'Frameworks',        text:'The frameworks your Brief suggests are now listed first and already ticked. Clear selection is in the Filter and Sort menus.' },
-  { date:'2026-12-02', area:'Plan storyboard',  text:'Plan an animation from a blank page: story, a full-page script, then sketch frames with a contrast check. Turn the step-by-step guide off to work straight on the storyboard sheet.' },
+  { date:'2026-12-02', area:'Plan storyboard',  text:'Plan an animation from a blank page: story, a full-page script, then sketch frames with a contrast check.' },
   { date:'2026-12-02', area:'Contrast scan',     text:'Every line of text in an image is checked, with a ready fix you can apply and download.' },
   { date:'2026-11-17', area:'Fixes',             text:'Applying a fix made of several words no longer joins it to the next word.' },
   { date:'2026-11-17', area:'Colour and contrast', text:'A contrast fix is painted onto your poster, and you can download the fixed copy.' }

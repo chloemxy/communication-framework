@@ -37,10 +37,10 @@
 <script src="motion.js?v=20261019f" defer></script>
 <link rel="stylesheet" href="intro.css?v=20261118d">
 <script src="intro.js?v=20261202a" defer></script>
-<script src="updates.js?v=20261203d" defer></script>
+<script src="updates.js?v=20261203m" defer></script>
 <script src="drag-scroll.js?v=20261116b" defer></script>
-<script src="plan.js?v=20261203g" defer></script>
-<script src="guide.js?v=20261203g" defer></script>
+<script src="plan.js?v=20261203n" defer></script>
+<script src="guide.js?v=20261203i" defer></script>
 <script src="vendor/mammoth-1.6.0/mammoth.browser.min.js"></script>
 <script src="vendor/pdfjs-3.11.174/pdf.min.js"></script>
 <style>
@@ -116,7 +116,7 @@ body.on-compass .site-page{visibility:hidden}
 .plan[hidden]{display:none}
 /* Script: the writing field is the whole panel, like the Material canvas */
 .plan-stage{flex:1 0 auto;display:flex;flex-direction:column}
-.plan-stage>.plan-next{margin-top:auto}   /* the way forward sits at the bottom of the panel, however short the stage is */
+.plan-stage>.plan-next{margin-top:auto}   /* the footer button sits at the bottom of the panel, however short the tab is */
 .plan-stage.is-script{padding-top:var(--sp-4)}
 .plan-stage textarea.plan-script{flex:1;width:100%;min-height:240px;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;resize:none;font:inherit;font-size:var(--fs-sm);line-height:var(--lh-prose);color:var(--ink)}
 .plan-stage textarea.plan-script::placeholder{color:var(--ink-2)}
@@ -130,10 +130,7 @@ body.on-compass .site-page{visibility:hidden}
 .plan-row dt{color:var(--ink)}
 .plan-row dd{margin:0;font-weight:var(--fw-strong);color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
 .plan-side .plan-recap{margin:var(--sp-3) 0 0}
-.plan-side .plan-checks{margin:0;border-top:0}
-.plan-side .plan-checks li:last-child{border-bottom:0;padding-bottom:0}
-.plan-side .plan-checks label{position:relative}
-.plan-side .plan-checks input{position:absolute;right:100%;top:3px;width:12px;height:12px;margin:0 2px 0 0;transform:none}
+
 .mode-wip{margin-left:var(--sp-2);font-size:var(--fs-xs);font-weight:var(--fw-strong)}
 /* Step-by-step guide switch: on = Story, Script, Sketch, Check; off = just the storyboard sheet */
 .plan-guide{display:inline-flex;align-items:center;gap:var(--sp-2);padding:0;border:0;background:none;font:inherit;font-size:var(--fs-sm);color:var(--ink);cursor:pointer}
@@ -143,15 +140,20 @@ body.on-compass .site-page{visibility:hidden}
 .plan-guide[aria-checked="true"] .plan-sw::after{background:var(--sheet);transform:translateX(12px)}
 .plan-guide:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:2px}
 .plan-bar{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--sp-6);min-height:52px;padding:var(--sp-2) var(--inset) 0;border-bottom:var(--w-hair) solid var(--rule)}
-.plan-bar .plan-guide{margin-bottom:var(--sp-1);min-height:32px}
-.plan-quick .plan-nav{display:none}
 .plan-steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 var(--sp-6)}
 .plan-step{display:flex;align-items:baseline;gap:var(--sp-2);padding:var(--sp-3) 0;border:0;border-bottom:var(--w-mark) solid transparent;margin-bottom:-1px;background:none;font:inherit;color:var(--ink-2);cursor:pointer}
 .plan-step:hover{color:var(--ink)}
 .plan-step.on{color:var(--ink);border-bottom-color:var(--ink)}
 .plan-step:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:2px}
-.plan-n,.plan-sname{font-size:var(--fs-sm);font-weight:var(--fw-strong)}
-.plan-stat{font-size:var(--fs-xs);font-weight:var(--fw-regular);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.plan-sname{font-size:var(--fs-sm);font-weight:var(--fw-strong)}
+.plan-note{margin:0 0 var(--sp-4);font-size:var(--fs-sm);color:var(--ink-2)}
+/* Captions: title and download on one line, centred on each other */
+.plan-cap-row{--gap:var(--sp-2);flex-wrap:wrap;margin:var(--sp-5) 0 var(--sp-2)}
+.plan-side .plan-cap-row .plan-side-h{margin:0}
+.plan-side .plan-hint{margin:0}
+.plan-shown{margin:calc(-1 * var(--sp-3)) 0 var(--sp-4)}
+.plan-shown .plan-hint{margin:0 0 var(--sp-2)}
+.plan-side .plan-act,.plan-shown .plan-act{padding-inline:var(--pad-field-x);margin-left:calc(-1 * (var(--pad-field-x) + var(--w-hair)))}   /* the box hangs level with the fields, so its label keeps the left edge */
 .plan-stage{--ps-x:var(--inset);padding:var(--sp-5) var(--ps-x) var(--sp-8)}
 .plan-stage-h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* the stage name is already in the steps; kept for screen readers and focus */
 .plan-p{margin:0 0 var(--sp-4);font-size:var(--fs-sm);line-height:var(--lh-ui);color:var(--ink)}
@@ -160,7 +162,10 @@ body.on-compass .site-page{visibility:hidden}
 .plan-recap b{color:var(--ink)}
 .plan-hint{margin:var(--sp-1) 0 0;font-size:var(--fs-xs);line-height:var(--lh-ui);color:var(--ink-2)}
 /* Fields hang: the box sits in the margin by its own padding and border, so the typed text lines up with every other line */
-.plan-f{--hang:calc(var(--pad-field-x) + var(--w-hair));margin-bottom:var(--sp-4)}
+.plan-f{--hang:calc(var(--pad-field-x) + var(--w-hair));margin-bottom:var(--sp-5)}
+/* One rhythm inside a question: label, fields, hint and button --sp-2 apart; questions --sp-5 apart */
+.plan-f.stack{--gap:var(--sp-2)}
+.plan-f .plan-hint,.plan-f .plan-actions{margin:0}
 .plan-f>span{font-size:var(--fs-sm);font-weight:var(--fw-strong);color:var(--ink)}
 .plan-fld{min-height:36px;padding:var(--pad-field-x);margin-left:calc(-1 * var(--hang));resize:vertical}
 .plan-f>.plan-fld{width:calc(100% + var(--hang))}
@@ -169,10 +174,6 @@ body.on-compass .site-page{visibility:hidden}
 .plan-point{display:flex;align-items:center;gap:var(--sp-2)}
 .plan-point .plan-fld{flex:1 1 auto;min-width:0}
 .plan-sub{margin:0 0 var(--sp-2);font-size:var(--fs-sm);font-weight:var(--fw-strong);color:var(--ink)}
-.plan-checks{list-style:none;margin:0 0 var(--sp-5);padding:0;border-top:var(--w-hair) solid var(--rule)}
-.plan-checks li{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-3);padding:var(--sp-2) 0;border-bottom:var(--w-hair) solid var(--rule);font-size:var(--fs-sm);color:var(--ink)}
-.plan-checks label{display:flex;align-items:baseline;gap:var(--sp-2);flex:0 1 auto;cursor:pointer}
-.plan-checks input{margin:0;accent-color:var(--form-blue);transform:translateY(2px)}
 .plan-src{display:inline-flex;align-items:center;min-height:24px;font-size:var(--fs-xs);color:var(--ink-2);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 .plan-src:hover{color:var(--form-blue)}
 .plan-actions{margin:var(--sp-2) 0 var(--sp-5)}
@@ -191,6 +192,11 @@ body.on-compass .site-page{visibility:hidden}
 .plan-fr-x{position:absolute;right:var(--w-mark);top:var(--w-mark);width:24px;height:24px;display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:var(--radius-xs);background:var(--sheet);font:inherit;font-size:var(--fs-sm);line-height:1;color:var(--ink-2);cursor:pointer}
 .plan-fr-x:hover{color:var(--fail)}
 .plan-fr-x:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:1px}
+/* with a mouse, a thumbnail's delete shows only over it (or when tabbed to); touch screens keep it visible */
+@media (hover:hover){
+  .plan-fr-x{opacity:0}
+  .plan-strip li:hover .plan-fr-x, .plan-strip li:focus-within .plan-fr-x{opacity:1}
+}
 .plan-frame-hd{margin-bottom:var(--sp-3)}
 .plan-frame-n{font-size:var(--fs-sm);font-weight:var(--fw-strong);color:var(--ink);font-variant-numeric:tabular-nums}
 .plan-picwrap{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-1);margin-bottom:var(--sp-4)}
@@ -200,18 +206,16 @@ body.on-compass .site-page{visibility:hidden}
 .plan-pic:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:2px}
 .plan-pic img{width:100%;height:100%;object-fit:cover}
 .plan-pic-x{margin-left:calc(-1 * var(--sp-3))}
-.plan-cols{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-5)}
-.plan-col{display:inline-flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-sm);color:var(--ink)}
-.plan-col input{width:36px;height:28px;padding:0;border:var(--w-hair) solid var(--rule);border-radius:var(--radius-control);background:none;cursor:pointer}
-.plan-ratio{font-size:var(--fs-sm);color:var(--ink-2)}
-.plan-ratio b{font-weight:var(--fw-strong);font-variant-numeric:tabular-nums}
-.plan-ratio.ok{color:var(--ink)}
-.plan-ratio.warn{color:var(--warn)}
-.plan-ratio.bad{color:var(--fail)}
-/* Next: pinned to the bottom of the plan's scroll area, full width of the stage column */
+.plan-picbox{position:relative;width:100%;max-width:360px}
+.plan-pic.has{aspect-ratio:auto}
+.plan-pic.has img{height:auto}
+.plan-scan-layer{position:absolute;inset:var(--w-hair);pointer-events:none}
+.plan-artchk{position:relative;display:block;margin-top:var(--sp-1);font-size:var(--fs-sm);color:var(--ink);cursor:pointer}
+.plan-artchk input{position:absolute;right:100%;top:3px;width:12px;height:12px;margin:0 2px 0 0;transform:none}   /* hangs: the label keeps the left edge */
+/* The footer button: pinned to the bottom of the plan's scroll area, full width of the stage column */
 .plan-next{position:sticky;bottom:0;z-index:var(--z-sticky);display:flex;align-items:center;justify-content:center;gap:var(--sp-3);
   margin:var(--sp-6) calc(-1 * var(--ps-x)) calc(-1 * var(--sp-8));padding:var(--sp-3) var(--ps-x);
-  background:var(--sheet);border-top:var(--w-hair) solid var(--rule);box-shadow:var(--shadow-edge)}
+  background:var(--sheet)}
 .plan-next-btn{min-height:var(--h-control-xl);padding:0 var(--sp-5);font-size:var(--fs-sm);font-weight:var(--fw-strong)}
 /* Beside the score cards the plan is half width */
 .plan{container-type:inline-size}
@@ -1342,8 +1346,7 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
   <section class="plan" id="plan" aria-labelledby="plan-h" hidden>
     <h2 class="sr-only" id="plan-h">Plan storyboard</h2>
     <div class="plan-bar">
-      <nav class="plan-nav" aria-label="Stages"><ol class="plan-steps" id="plan-steps"></ol></nav>
-      <button type="button" class="plan-guide push" id="plan-guide" role="switch" aria-checked="true" onclick="planToggleGuide()" title="Turn off to work straight on the storyboard sheet: a frame for each scene, with its script and a colour check."><span class="plan-sw" aria-hidden="true"></span>Step-by-step guide</button>
+      <nav class="plan-nav" aria-label="Plan sections"><ul class="plan-steps" id="plan-steps"></ul></nav>
     </div>
     <div class="plan-stage" id="plan-stage"></div>
   </section>
@@ -2979,8 +2982,8 @@ const APPLIES = {
   'mod-goal':  () => true,                       // choosing a framework needs no content
   'mod-a11y':  () => true,                       // guidance is useful before you write
   'mod-vtext':   () => false,                  // hidden for now: the words are read and scored without it
-  'mod-valt':    () => visualOn,
-  'mod-vcolour': () => visualOn,
+  'mod-valt':    () => visualOn || !!window.planArt,       // or a picture on the open Plan frame (plan.js)
+  'mod-vcolour': () => visualOn || !!window.planArt,
   'mod-read':  () => hasContent(),
   // CCI and PEMAT show only when picked in Frameworks (or implied by the Brief)
   'mod-cci':   () => hasContent() && fwChosen('cci'),
@@ -3027,7 +3030,7 @@ function syncGuide(){
   const steps = !anyCard || !hasContent();
   // Plan storyboard doesn't repeat them (visitors met them in Evaluate): its Storyboard card is there instead
   g.hidden = !steps || fwPlanning();
-  const rail = $('rail-scroll'); if(rail) rail.classList.toggle('steps-only', steps);
+  const rail = $('rail-scroll'); if(rail) rail.classList.toggle('steps-only', steps && !window.planArt);
   if(g.hidden) return;
   Object.keys(done).forEach(id => {
     const el = $(id); el.classList.toggle('done', done[id]);
@@ -3043,23 +3046,19 @@ const STEPS = [
   { id:'gs-fw', h:'Pick your frameworks', p:'Choose the published tools to check against, such as CCI or PEMAT.', btn:['Open Frameworks', 'toggleFwTop'] },
   { id:'gs-review', h:'Review the results', p:'Scores appear in the cards. Rate the items the tool can’t check from the text.' },
 ];
-// In Plan storyboard the steps follow its stages (or, with the step-by-step guide off, the sheet)
+// In Plan storyboard the list follows its tabs
 function planStepList(){
-  const s = plan.story, words = planWordCount() > 0, checked = planTicked() === PLAN_SKETCH().length;
+  const s = plan.story, words = planWordCount() > 0;
   const aud = { h:'Pick your audience', p:'Say who it’s for in the Brief. The format is already Video / animation.', btn:['Open Brief', 'toggleBriefTop()'], done:!!brief.audience };
-  const checks = { h:'Check the frames', p:'Check each frame’s colour contrast, then tick the checks on the right.', done:plan.scenes.some(f => !planBlank(f)) && checked };
-  if(!plan.guided) return [aud,
-    { h:'Sketch your frames', p:'Add a picture and say what the viewer sees.', done:plan.scenes.some(f => !!(f.img || f.shown.trim())) },
-    { h:'Write what is said and shown', p:'Fill in the narration and the words on screen. Scores appear on the right.', done:words },
-    checks];
+  const checks = { h:'Sketch the frames', p:'Add a picture if you have one, to check its colours and alt text. Download the captions draft when the script is ready.', done:plan.scenes.some(f => !!(f.img || f.shown.trim())) };
   return [aud,
     { h:'Set the story', p:'Say who it’s for and the one thing they should do.', btn:['Go to Story', "planGo('story')"], done:!!(s.who.trim() && s.action.trim()) },
     { h:'Write the script', p:'Write what the narrator says. A blank line starts a new scene.', btn:['Go to Script', "planGo('script')"], done:words },
-    Object.assign(checks, { h:'Sketch and check the frames', btn:['Go to Sketch', "planGo('sketch')"] })];
+    Object.assign(checks, { btn:['Go to Sketch', "planGo('sketch')"] })];
 }
 function renderSteps(done, reviewing){
   const list = $('steps-list'); if(!list) return;
-  const pl = fwPlanning() && typeof planTicked === 'function';
+  const pl = fwPlanning() && typeof planWordCount === 'function';
   const steps = pl ? planStepList()
     : STEPS.map(s => ({ h:s.h, p:s.p, btn:s.btn && [s.btn[0], s.btn[1] + '()'], done:s.id === 'gs-review' ? reviewing : !!done[s.id] }));
   $('steps-pop-h').textContent = pl ? 'How to plan your storyboard' : 'How to check your material';
@@ -3717,6 +3716,7 @@ function drawArtwork(opts){
   if(fix) recolour(ctx, c.width, c.height, fix.from, fix.to);   // a contrast fix shows on the artwork itself
   if(cvdMode !== 'none') applyCvd(ctx, c);
   vmApplyZoom();
+  if(window.planArt) planArtMirror();
 }
 
 // ── A previewed contrast fix, painted onto the artwork ──
@@ -3764,7 +3764,7 @@ function downloadFixed(){
   const ctx = c.getContext('2d'); ctx.drawImage(vmImage, 0, 0);
   paintScanFixes(ctx, c.width, c.height);
   if(fix) recolour(ctx, c.width, c.height, fix.from, fix.to);
-  const base = (($('canvas-file-name') && $('canvas-file-name').textContent) || 'artwork').trim().replace(/\.[a-z0-9]+$/i, '') || 'artwork';
+  const base = ((window.planArt && window.planArt.entry.name) || ($('canvas-file-name') && $('canvas-file-name').textContent) || 'artwork').trim().replace(/\.[a-z0-9]+$/i, '') || 'artwork';
   c.toBlob(b => { if(!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b);
     a.download = base + (fix ? '-fixed-' + fix.to.slice(1) : '-fixed') + '.png'; document.body.appendChild(a); a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }, 'image/png');
@@ -4110,6 +4110,7 @@ function vmPlaceScan(){
   layer.style.left = c.offsetLeft + 'px'; layer.style.top = c.offsetTop + 'px';
   layer.style.width = c.offsetWidth + 'px'; layer.style.height = c.offsetHeight + 'px';
   layer.replaceChildren();
+  if(window.planArt) planArtBoxes();
   if(!visualOn || pdfDoc) return;
   vmScan.items.forEach((it, i) => {
     const d = document.createElement('div');
@@ -4813,6 +4814,7 @@ function onVisualInput(){
   syncVisualHint();
   const cur = fileHistory.find(f => f.id === activeFileId);
   if(cur){ cur.alt = alt; cur.transcript = txt; cur.vtype = visualType; cur.words = words; }
+  if(window.planArt){ window.planArt.sc.alt = window.planArt.entry.alt = alt; planSave(); }
   vmAltSync();
   scheduleAnalysis();
 }
@@ -5145,7 +5147,8 @@ const ALT_WHY = {
 // and a person can change any mark (N/A for a decorative image, say). A changed mark holds until the
 // next image opens.
 const altMark = {};
-function rateAlt(id, v){ altMark[id] = altMark[id] === v ? undefined : v; vmAltChecks(); refocus('alt:'+id+':'+v); }
+function rateAlt(id, v){ altMark[id] = altMark[id] === v ? undefined : v; if(window.planArt){ window.planArt.sc.altMark = Object.assign({}, altMark); planSave(); } vmAltChecks(); refocus('alt:'+id+':'+v); }
+const vmEntry = () => window.planArt ? window.planArt.entry : fileHistory.find(f => f.id === activeFileId);
 function vmAltChecks(alt){
   const box = $('vm-alt-checks'); if(!box) return;
   alt = String(alt == null ? $('vm-alt').value : alt).trim();
@@ -5187,7 +5190,7 @@ function vmAltChecks(alt){
 function vmAltSync(){
   const dl = $('vm-alt-dl'), cp = $('vm-alt-copy'), why = $('vm-alt-why');
   if(!dl) return;
-  const entry = fileHistory.find(f => f.id === activeFileId);
+  const entry = vmEntry();
   const sup = vmAltSupport(entry), empty = !$('vm-alt').value.trim();
   dl.hidden = sup !== 'save';
   dl.disabled = empty;
@@ -5205,7 +5208,7 @@ function vmAltStatus(msg){
   altStatusT = setTimeout(() => { s.textContent = ''; }, 6000);
 }
 function downloadAltImage(){
-  const entry = fileHistory.find(f => f.id === activeFileId);
+  const entry = vmEntry();
   const alt = $('vm-alt').value.trim();
   if(!entry || !alt || vmAltSupport(entry) !== 'save') return;
   let out;

@@ -4,6 +4,72 @@ Every change to the site is recorded here, newest first. Each entry names the br
 what changed, why, and where it is deployed on Vercel (pushes to a branch make a
 Preview deployment; `master` is Production).
 
+## 2026-12-03 — Plan storyboard: Captions title and download on one line
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
+
+- "Captions" and its download button share a row, centred on each other; the note sits below. The button
+  now reads "Download draft (.srt)", since the title beside it already says captions.
+
+## 2026-12-03 — Plan storyboard: footer without divider or shadow
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
+
+- The strip holding "Next" / "Open script in Evaluate" no longer has a line or shadow above it.
+
+## 2026-12-03 — Plan storyboard: captions draft and "Add to Said"
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
+
+- The two reminder tick-boxes are gone. The Storyboard card has **Download captions draft (.srt)**, made from
+  "Said": two lines of up to 42 characters, timed at 130 words a minute, to be adjusted to the final audio.
+- The "Remove" button beside "Frame 1 of 5" is gone; the × on each thumbnail deletes a frame.
+- On a frame with something under "Shown", **Add to Said** copies it into the narration to be reworded
+  (audio description).
+
+## 2026-12-03 — Plan storyboard: notes where PRISM doesn't check
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
+
+- Short notes only where PRISM gives no feedback: the top of the **Story** tab, under the **Shown** field, and
+  under a new "Your reminders" line above the captions and audio description tick-boxes.
+- The two PEMAT-A/V source links on Story are gone (the writing tips stay), so the tab doesn't read as scored.
+
+## 2026-12-03 — Plan storyboard: plain tabs instead of numbered steps
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
+
+- Story, Script and Sketch lose their numbers and the "Done" / "1 of 2" counts. The **Step-by-step guide**
+  switch, its sheet-only view and the **Next** button are gone; "Open script in Evaluate" sits at the bottom of
+  every tab. The two guide tips that pointed at Next are gone. Guided help only controls tips and What to do.
+
+## 2026-12-03 — Plan storyboard: thumbnail delete shows on hover
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
+
+- The × on a frame thumbnail shows only while the pointer is over that frame or it has keyboard focus.
+  Touch screens keep it visible.
+
+## 2026-12-03 — Plan storyboard: colour and alt text cards read frame pictures
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
+
+- A frame picture is optional. When the open frame has one, the existing **Colour and contrast** and **Alt text**
+  cards show on the right and read it (line scan with numbered boxes on the picture, fixes, palette, colour-blind
+  view, alt text kept per frame). "Check colours and alt text" under the picture, ticked by default, turns them off
+  for that frame (a rough pencil sketch).
+- The per-frame Text/Background colour pickers, the contrast tick-box, "With a picture" and the two guide tips
+  about the pickers are gone. Captions and audio description tick-boxes stay.
+- Localhost on Windows: the text reader's integrity check fails because Git rewrites line endings in
+  `vendor/tesseract.min.js`. The committed file matches, so only local copies are affected.
+
+## 2026-12-03 — Plan storyboard: more room between fields
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
+
+- Label, fields, hint and "Add a point" now sit 8px apart (the key point fields were nearly touching),
+  with a bigger space between one question and the next. Applies to the Story and frame fields.
+
 ## 2026-12-03 — Plan storyboard: no Getting started guide on the right
 
 Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
