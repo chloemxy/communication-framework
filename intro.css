@@ -16,6 +16,12 @@
 .intro[hidden]{display:none}
 .intro cite{font-style:italic}
 
+/* Before intro.js has mounted the cover (index.html sets .intro-pending in the head): paint the cover's
+   colour only, so the Studio never flashes first */
+html.intro-pending body{background:var(--ink)}
+html.intro-pending[data-theme="dark"] body{background:var(--desk)}
+html.intro-pending body > :not(#intro){opacity:0 !important}
+
 /* Top bar */
 .intro-bar{position:relative;flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);
   min-height:56px;padding:var(--sp-2) var(--sp-5);border-bottom:var(--w-hair) solid color-mix(in srgb, var(--on-cover) 16%, transparent)}

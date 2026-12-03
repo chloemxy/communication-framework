@@ -4,6 +4,37 @@ Every change to the site is recorded here, newest first. Each entry names the br
 what changed, why, and where it is deployed on Vercel (pushes to a branch make a
 Preview deployment; `master` is Production).
 
+## 2026-12-03 — More motion: things close smoothly and clicks answer back
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
+
+- **Closing animates:** menus, popovers, tooltips, dialogs, the History drawer, the Files list and disclosures now
+  ease out as well as in. History slides the whole way in and out. The Sort menu's arrow turns when it opens.
+- **Feedback:** Apply shows a check and "Applied", then its card folds away before the list redraws; a chosen rating
+  takes a ✓, ✕ or – that slides in without changing the button's width; counts and status tags tick when they change;
+  score meters fill when their card appears.
+- All of it is in `design-system.css` and `motion.js`, and is off for people who ask for reduced motion. Older
+  browsers close things instantly. Not listed in What's new (look and feel).
+
+## 2026-12-03 — Easier-to-read tag pills
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
+
+- **Paler fill, more room:** tags use a new pale `--tag-bg` fill in both themes, and rows of tags have 8px
+  between pills (was 4px). Text size is unchanged; status tags keep their colours.
+
+## 2026-12-03 — Empty Studio: three text styles and less text
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
+
+- The empty Material panel and the "How to check your material" guide use three content styles: 20 bold title,
+  16 bold heading, 16 grey body (was nine styles). "Open a file" and the step numbers are 16; finished steps keep
+  dark headings, so the green tick alone marks them done.
+- Less text: shorter step lines; the privacy note is one line, "Nothing is uploaded. Clear removes it." (the
+  Private button in the top bar still gives it in full); "Word, PDF, text or image." replaces the list of
+  extensions; the paste shortcut and the "Word file" / "Image" sample captions are gone.
+- RULES.md: site screens keep to three text styles in a content area.
+
 ## 2026-12-03 — Tags are static pills that don't look like buttons
 
 Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)

@@ -147,6 +147,10 @@ Motion explains where something came from and where it went. It never decorates.
 - **Theme switch:** the new theme spreads from the theme button in a circle.
 - **Appearing:** menus, tooltips, dialogs, drawers and disclosures ease in each time they open.
   Buttons give a little under the finger (scale .97).
+- **Leaving mirrors arriving:** menus, popovers, tooltips, dialogs, drawers and disclosures animate closed too
+  (`display … allow-discrete`). A chevron in a button with `aria-expanded` takes `.turns`.
+- **Feedback:** a chosen rating's mark slides in (the button keeps its width), counts and status tags tick, meters
+  fill when their card appears, and Apply confirms before its card folds away (`PRISMMotion.applied`).
 - **Reduced motion** switches every animation and transition off.
 
 ## Never

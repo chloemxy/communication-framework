@@ -19,6 +19,7 @@
   /* ── Roles (DESIGN.md) ── */
   --desk:#D8DDE3;          /* page background: the same cool slate as dark mode's desk, so both themes read as one tool */
   --sheet:#FFFFFF;         /* panels, cards, the document paper, floating surfaces */
+  --tag-bg:#EEF1F4;        /* tag pill fill: pale, so its words stay easy to read */
   --sheet-2:#EEF1F4;       /* quiet fills, headers inside a sheet, neutral tags, disabled fill */
   --rule:#C9CFD6;          /* hairlines, score-sheet rules (decorative: never the only cue for a control) */
   --ink:#16181D;           /* text; primary button fill */
@@ -153,7 +154,7 @@
 /* ── Dark: chosen explicitly (same values; keep the two blocks identical) ── */
 :root[data-theme="dark"]{
   color-scheme: dark;
-  --desk:#121417; --sheet:#1B1E22; --sheet-2:#22262B; --rule:#343A41;
+  --desk:#121417; --sheet:#1B1E22; --sheet-2:#22262B; --rule:#343A41; --tag-bg:#292E34;
   --ink:#E9EBEE; --ink-2:#B4BAC2; --form-blue:#8DB4EC;
   --select-chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23B4BAC2' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --highlighter:rgba(255,214,0,.28);
@@ -346,7 +347,7 @@ input[type=checkbox], input[type=radio], input[type=range], progress{accent-colo
    Every tag carries its word or a glyph with sr-only text. ── */
 .tag{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--h-tag);padding:0 var(--sp-3);border-radius:var(--radius-pill);
   font-size:var(--fs-xs);font-weight:var(--fw-regular);line-height:var(--lh-snug);white-space:nowrap;font-variant-numeric:tabular-nums;
-  background:var(--rule);color:var(--ink);cursor:default}
+  background:var(--tag-bg);color:var(--ink);cursor:default}
 .tag-pass{background:var(--pass-bg);color:var(--pass);font-weight:var(--fw-strong)}
 .tag-warn{background:var(--warn-bg);color:var(--warn);font-weight:var(--fw-strong)}
 .tag-fail{background:var(--fail-bg);color:var(--fail);font-weight:var(--fw-strong)}
@@ -515,7 +516,7 @@ details.disclose > summary{cursor:pointer;list-style:none;display:inline-flex;al
   font-size:var(--fs-xs);font-weight:var(--fw-strong);color:var(--ink-2);border-radius:var(--radius-control)}
 details.disclose > summary::-webkit-details-marker{display:none}
 details.disclose > summary::before{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
-  transform:rotate(-45deg);transition:transform var(--dur-quick)}
+  transform:rotate(-45deg);transition:transform var(--dur) var(--ease-move)}
 details.disclose[open] > summary::before{transform:rotate(45deg)}
 details.disclose > summary:hover{color:var(--ink)}
 
@@ -581,6 +582,38 @@ dialog[open]::backdrop{animation:m-fade var(--dur-slow) var(--ease-out)}
 /* Disclosures (Compass "How it's scored", "All references"): the contents rise in as they open */
 details[open] > :not(summary){animation:m-rise var(--dur) var(--ease-out)}
 details > summary{transition:color var(--dur-quick)}
+
+/* Things that leave: closing mirrors opening. `display … allow-discrete` keeps the element painted until the
+   fade ends; a browser without it simply closes at once. */
+.pop, [role="menu"]{transition:opacity var(--dur) var(--ease-move),translate var(--dur) var(--ease-move),scale var(--dur) var(--ease-move),display var(--dur) allow-discrete}
+.pop[hidden], [role="menu"][hidden]{opacity:0;translate:0 calc(-1 * var(--sp-1));scale:.98;pointer-events:none}
+#tip{transition:opacity var(--dur-quick),display var(--dur-quick) allow-discrete}
+#tip:not(.on){opacity:0}
+dialog{transition:opacity var(--dur) var(--ease-move),scale var(--dur) var(--ease-move),overlay var(--dur) allow-discrete,display var(--dur) allow-discrete}
+dialog::backdrop{transition:background-color var(--dur),overlay var(--dur) allow-discrete,display var(--dur) allow-discrete}
+dialog:not([open]){opacity:0;scale:.96;pointer-events:none}
+dialog:not([open])::backdrop{background:transparent}
+@supports selector(::details-content){
+  :root{interpolate-size:allow-keywords}
+  details::details-content{height:0;overflow:clip;overflow-clip-margin:var(--sp-1);transition:height var(--dur) var(--ease-move),content-visibility var(--dur) allow-discrete}
+  details[open]::details-content{height:auto}
+}
+/* Arrows turn with what they open: add .turns to a chevron inside a button that has aria-expanded */
+.turns{transition:rotate var(--dur) var(--ease-move)}
+[aria-expanded="true"] > .turns{rotate:180deg}
+
+/* Feedback: a chosen rating takes a mark that slides in. The padding trades sides, so the button keeps its width. */
+.rate-b{position:relative}
+.rate-b.on{padding-left:var(--sp-5);padding-right:var(--sp-1)}
+.rate-b.on::before{content:"✓";content:"✓" / "";position:absolute;left:var(--sp-1);top:50%;translate:0 -50%;font-size:var(--fs-xs);line-height:1}
+.rate-b.on.neg::before{content:"✕";content:"✕" / ""}
+.rate-b.on.neu::before{content:"–";content:"–" / ""}
+.rate-b.just-on{animation:m-mark-pad var(--dur) var(--ease-out)}
+.rate-b.just-on::before{animation:m-mark var(--dur-slow) var(--ease-out)}
+@keyframes m-mark-pad{from{padding-left:var(--sp-3);padding-right:var(--sp-3)}}
+@keyframes m-mark{from{opacity:0;transform:translateX(calc(-1 * var(--sp-2)))}}
+/* An Apply button that has just done its job (motion.js → PRISMMotion.applied) */
+.btn.is-done, .btn.is-done:hover{color:var(--pass);border-color:var(--pass);background:var(--pass-bg);pointer-events:none}
 
 /* Theme switch: the new theme spreads from the button in a circle (theme-switch.js) */
 ::view-transition-old(root), ::view-transition-new(root){mix-blend-mode:normal}

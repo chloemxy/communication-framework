@@ -321,6 +321,7 @@
     wireLogo();
     if (forced) { try { history.replaceState(history.state, '', location.pathname + location.hash); } catch(e){} }
     if (auto) mount();
+    document.documentElement.classList.remove('intro-pending');   // the cover is up (or not wanted): the Studio may paint
   }
   window.PRISMIntro = { show: mount };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
