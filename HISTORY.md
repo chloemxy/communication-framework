@@ -6,7 +6,7 @@ Preview deployment; `master` is Production).
 
 ## 2026-12-02 — What's new: feature-name tags, aligned text, dates on the right
 
-Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+Branch: `refresh-and-fixes` · Merged to `master` in PR #77 (Production)
 
 - **Tags name the feature or section** that got better ("Contrast scan", "Plan from an idea", "Fixes",
   "Colour and contrast") instead of New / Improved / Fixed. `updates.js` entries now use `area` in place of
@@ -19,7 +19,7 @@ Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
 
 ## 2026-12-02 — What's new: top 3 shown, practical features and fixes only
 
-Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+Branch: `refresh-and-fixes` · Merged to `master` in PR #77 (Production)
 
 - **Shows the three newest** (was five); "Show all updates" opens the rest.
 - **`updates.js` trimmed to four entries** for now: Contrast scan, Plan from an idea's simpler outline, the
@@ -28,7 +28,7 @@ Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
 
 ## 2026-12-02 — What's new list filled with the major features and fixes
 
-Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+Branch: `refresh-and-fixes` · Merged to `master` in PR #77 (Production)
 
 - **`updates.js` now has ten entries**, newest first: the Contrast scan, the burger menu, Plan from an idea as
   a work in progress, the 14px text minimum, search for "PRISM Check", Word/PDF readers and fonts served from
@@ -41,7 +41,7 @@ Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
 
 ## 2026-12-02 — Burger menu: one place for the pages, What's new, theme and Clear all
 
-Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+Branch: `refresh-and-fixes` · Merged to `master` in PR #77 (Production)
 
 - **Site bar cleaned up:** it now holds the logo, the page's own controls (mode toggle, What to do), the Private note and one burger button. The Studio / Framework Compass / About tabs, the Clear all button, the corner What's new pill and the theme toggle are gone from view.
 - **The menu** (new global `.site-menu`, `site-menu.js`): Studio, Framework Compass, About, then What's new and Dark / Light mode, then Clear all after a divider. It opens under the button, closes on a choice, Escape or a click outside, and arrow keys move through it. What's new opens as a panel under the button, and a dot on the burger shows unseen updates.
@@ -50,7 +50,7 @@ Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
 
 ## 2026-12-02 — Font sizes: four steps, 14px smallest
 
-Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+Branch: `refresh-and-fixes` · Merged to `master` in PR #77 (Production)
 
 - **Four sizes only:** 14 (caption), 16 (body, reading), 20 (heading), 24 (display), all from `--fs-*` tokens. Before: 13, 14, 15, 17 and 24. `--fs-md` is gone (it was 15, now 16 like body).
 - **Front door:** its fluid sizes moved into `--fs-intro-*` tokens in `design-system.css`, with both ends on 4px steps; no raw font sizes are left in `intro.css`.
@@ -59,7 +59,7 @@ Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
 
 ## 2026-12-02 — Same job, same component: fields, titles and button forms
 
-Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+Branch: `refresh-and-fixes` · Merged to `master` in PR #77 (Production)
 
 - **Fields:** the three Brief and artwork text boxes use `.field` (their own copy of the padding is gone); the hex box in the contrast scan is `.field-code` (new token `--w-field-code`).
 - **Titles:** Brief, Frameworks and Material share one `.title`; the scan section labels use the Caption strong style. Their local font rules are gone.
@@ -68,7 +68,7 @@ Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
 
 ## 2026-12-02 — Layout primitives: rows, stacks and grids from the design system
 
-Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+Branch: `refresh-and-fixes` · Merged to `master` in PR #77 (Production)
 
 - **New in `design-system.css`:** `.row` (centred line, so an icon beside text lines up by default), `.stack`
   (one column), `.grid` (equal columns that fill the width), `.icon-label`, with modifiers `.row-wrap`,
@@ -85,7 +85,7 @@ Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
 
 ## 2026-12-02 — Spacing snapped to the 4/8 grid
 
-Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+Branch: `refresh-and-fixes` · Merged to `master` in PR #77 (Production)
 
 - **Off-grid spacing removed:** the 2px, 6px and 10px steps are gone. On the studio page the off-grid share of
   spacing values fell from 19% to about 4%, and what is left is browser-set (auto margins, scrollbar gutters).
@@ -99,7 +99,7 @@ Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
 
 ## 2026-12-02 — Design system consolidated: tokens, global components, icon sprite, components page
 
-Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+Branch: `refresh-and-fixes` · Merged to `master` in PR #77 (Production)
 
 - **Tokens for every value:** `design-system.css` now has variables for font family, weight, line height, named
   paddings and gaps, control heights, line widths, widths, layers (z-index), shadows and motion. The studio, Compass,
@@ -115,7 +115,7 @@ Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
 
 ## 2026-12-02 — RULES.md: all site and talk rules in one file
 
-Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+Branch: `refresh-and-fixes` · Merged to `master` in PR #77 (Production)
 
 - Added `RULES.md` at the repo root, gathering the workflow, layout, typography and talk rules
   from CLAUDE.md, the global CLAUDE.md and project memory, plus two pending talk notes.
@@ -123,7 +123,7 @@ Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
 
 ## 2026-12-02 — Plan from an idea marked as a work in progress
 
-Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+Branch: `refresh-and-fixes` · Merged to `master` in PR #77 (Production)
 
 - The **Plan from an idea** toggle carries a "Work in progress" tag, and the plan page shows a short
   "Work in progress" notice under its title.
@@ -133,7 +133,7 @@ Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
 
 ## 2026-12-02 — About: credits reworded
 
-Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+Branch: `refresh-and-fixes` · Merged to `master` in PR #77 (Production)
 
 - The "Made by" block now reads **Created and designed by** Chloe Ma (GoInvo) and **Content experts**
   Sonia Seto (Sonia Seto Studios): a heading above each card instead of one shared heading.
@@ -144,7 +144,7 @@ Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
 
 ## 2026-12-02 — Contrast scan: every line of text checked on upload
 
-Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+Branch: `refresh-and-fixes` · Merged to `master` in PR #77 (Production)
 
 - **New "Contrast scan" section at the top of Colour and contrast:** as soon as an image's text has been
   read (or a file with already-read text is opened), each line is checked at 4.5:1. The text and background
@@ -162,7 +162,7 @@ Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
 
 ## 2026-12-02 — "What's new" button in the Studio's bottom-right corner
 
-Branch: `refresh-and-fixes` · Not pushed yet (localhost only)
+Branch: `refresh-and-fixes` · Merged to `master` in PR #77 (Production)
 
 - **New pill, bottom right of the Studio:** "What's new" (icon only under 600px wide) opens a list upward
   showing the five newest entries, each with a date and a New / Improved / Fixed tag. A blue dot shows until
