@@ -4,6 +4,39 @@ Every change to the site is recorded here, newest first. Each entry names the br
 what changed, why, and where it is deployed on Vercel (pushes to a branch make a
 Preview deployment; `master` is Production).
 
+## 2026-12-04 — Framework checklists: no text showing above the pinned name
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-04 (Production)
+
+- The pinned framework row (for example UPL) stopped 12px below the card header, so scrolling items showed
+  through that strip. It now pins flush under the header (measured 0px gap at 1440, 1100, 800 and 375px).
+
+## 2026-12-04 — Editor: toolbar row removed
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-04 (Production)
+
+- The row above the text is gone. Undo, redo and Allow Grammarly are at the end of the footer under the text;
+  they hide for artwork. Bold and italic are by keyboard or the `/` menu.
+- Undo and redo are not choices in the `/` menu: typing `/` is an edit, so it would wipe what redo can restore.
+
+## 2026-12-04 — Editor: "/" menu and empty-line prompt
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-04 (Production)
+
+- An empty line with the cursor on it shows `Type / for commands`. The prompt is not part of the document.
+- `/` at the start of a line opens a menu: title, heading, subheading, numbered and bulleted lists, body text,
+  bold and italic. Typing filters; arrows and Enter or a click choose; Esc closes it and keeps the `/`.
+- Typed shortcuts are shown beside each block type; bold, italic, undo and redo show Mac and Windows keys.
+
+## 2026-12-04 — Editor: slimmer toolbar, typed headings
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-04 (Production)
+
+- Removed the `Style…` menu and the two list buttons. The toolbar is now undo, redo, bold, italic and
+  Allow Grammarly, on one row at 375px.
+- `#`, `##` or `###` then space makes a title, heading or subheading. Backspace or Ctrl/⌘+Z straight after
+  brings the typed characters back; Backspace at the start of a heading makes it body text.
+
 ## 2026-12-04 — Frameworks list: ticked rows are easier to read
 
 Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-04 (Production)
