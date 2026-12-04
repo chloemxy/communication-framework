@@ -4,6 +4,19 @@ Every change to the site is recorded here, newest first. Each entry names the br
 what changed, why, and where it is deployed on Vercel (pushes to a branch make a
 Preview deployment; `master` is Production).
 
+## 2026-12-04 — Score cards: two columns at most, each scrolling on its own
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-04 (Production)
+
+- The cards no longer flow into as many 300px columns as fit. There are never more than two, and they stretch to
+  fill the area: artwork cards and Plain language on the left, Readability, CCI, PEMAT, the checklists,
+  Section 508 and Accuracy on the right. Each column scrolls on its own, and an empty one gives its room to the other.
+- Both columns always keep room for a scrollbar, so nothing shifts when one appears.
+- Dragging still moves a card between columns, and a saved workspace remembers which column it was in.
+- Narrow areas (and screens of 1000px or less) show one column, as before.
+- Card left edges now start on the Frameworks bar's left edge (they sat 4px in).
+- Checked at 1700, 1440, 1100, 800 and 375px with no console errors.
+
 ## 2026-12-04 — Demo video; CCI/PEMAT cards and Export menu fixed
 
 Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-04 (Production)
