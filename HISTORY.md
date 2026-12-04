@@ -4,6 +4,22 @@ Every change to the site is recorded here, newest first. Each entry names the br
 what changed, why, and where it is deployed on Vercel (pushes to a branch make a
 Preview deployment; `master` is Production).
 
+## 2026-12-04 — Demo video; CCI/PEMAT cards and Export menu fixed
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-04 (Production)
+
+- Fixed: after the Brief ticked CCI and PEMAT, their cards stayed hidden until unticked and ticked again. The
+  cards now follow the Brief as well as the tick (an untick still wins). Left over from 2026-12-02, when the Brief
+  only suggested frameworks.
+- Fixed: the Export menu was clipped by the Material header, so only "Copy text" showed.
+- Both checked in a clean browser at 1600, 1440, 1100, 800 and 375px.
+- New: **PrismDemo**, an 88-second walkthrough video for the Vision post (`video/src/PrismDemo.tsx`). 12 beats with
+  on-screen text, camera zooms, spotlight and cursor over real Studio screenshots of the sample handout and poster.
+  With the local site running, `npm run capture:demo` retakes the screenshots and `npm run render:demo` writes
+  `video/out/prism-demo.mp4` (not committed). No sound.
+- Storyboard sheets are in `design/brainstorm/demo-storyboard/`. They and the screenshots in
+  `video/public/demo/` are not committed.
+
 ## 2026-12-04 — Click marked text to select its finding
 
 Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-04 (Production)

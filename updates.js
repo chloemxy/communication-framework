@@ -5,6 +5,8 @@
    text: one plain sentence for visitors; say what changed or what was fixed.
    Bump the ?v= on this file's script tag in index.html.   date: 'YYYY-MM-DD' (newest first) */
 window.PRISM_UPDATES = [
+  { date:'2026-12-04', area:'Frameworks',       text:'Fixed the CCI and PEMAT cards staying hidden after the Brief ticked them.' },
+  { date:'2026-12-04', area:'Export',           text:'Fixed the Export menu being cut off so only “Copy text” showed.' },
   { date:'2026-12-04', area:'Plain language',   text:'Click highlighted or underlined text to jump to its finding, which stays selected while you edit the sentence.' },
   { date:'2026-12-04', area:'Framework checklists', text:'Fixed text showing above the pinned framework name while you scroll a checklist.' },
   { date:'2026-12-04', area:'Editor',           text:'The toolbar above the text is gone. Undo, redo and Allow Grammarly are now under the text.' },
