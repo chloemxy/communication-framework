@@ -41,7 +41,7 @@
 <link rel="stylesheet" href="post-demo.css?v=20261204c">
 <script src="intro.js?v=20261204b" defer></script>
 <script src="post-demo.js?v=20261204d" defer></script>
-<script src="updates.js?v=20261204c" defer></script>
+<script src="updates.js?v=20261204g" defer></script>
 <script src="drag-scroll.js?v=20261116b" defer></script>
 <script src="plan.js?v=20261203o" defer></script>
 <script src="guide.js?v=20261203i" defer></script>
@@ -396,14 +396,7 @@ h2.canvas-title{flex-shrink:0}
 .export{position:relative}
 .export-menu{min-width:240px}
 
-/* Formatting toolbar: quiet controls on the same paper, a hairline below */
-.etb{padding:var(--sp-1) var(--sp-2);background:var(--sheet);border-bottom:var(--w-hair) solid var(--rule)}
-.etb-sel{min-height:var(--h-control);padding:0 var(--sp-2);border:var(--w-hair) solid transparent;border-radius:var(--radius-control);background:transparent;
-  font-size:var(--fs-xs);font-weight:var(--fw-strong);color:var(--ink-2);cursor:pointer}
-.etb-sel:hover{background:var(--hover);color:var(--ink)}
-.etb-sel:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:1px}
-.etb-sep{width:1px;height:16px;margin:0 var(--sp-1);background:var(--rule)}
-.etb-flex{flex:1;min-width:8px}
+/* Undo, redo and Allow Grammarly sit at the end of the footer; notes float just above it */
 .etb-check{min-height:var(--h-control);padding:0 var(--sp-2);font-size:var(--fs-xs);color:var(--ink-2);white-space:nowrap;cursor:pointer}
 .etb-check:hover{color:var(--ink)}
 .etb-check input{width:var(--icon-sm);height:var(--icon-sm);margin:0;accent-color:var(--form-blue)}
@@ -411,7 +404,6 @@ h2.canvas-title{flex-shrink:0}
   padding:var(--sp-1) var(--sp-3);border:var(--w-hair) solid var(--rule);border-radius:var(--radius-control);background:var(--sheet);box-shadow:var(--shadow-lift);
   font-size:var(--fs-xs);font-weight:var(--fw-regular);line-height:var(--lh-snug);color:var(--ink);text-align:center;white-space:normal;pointer-events:none}
 .etb-hint:empty{display:none}
-.etb-ital{font-style:normal}
 
 /* Warn banner: a quiet strip on the sheet, with the lead in the warn colour */
 .doc-warn{padding:var(--sp-2) var(--sp-4);background:var(--sheet-2);border-bottom:var(--w-hair) solid var(--rule);
@@ -464,6 +456,16 @@ h2.canvas-title{flex-shrink:0}
 #editor{min-height:100%;max-width:68ch;margin:0 auto;padding:var(--sp-8) var(--sp-6) var(--sp-12);outline:none;word-break:break-word;text-underline-offset:2px;
   font-family:var(--serif);font-size:var(--fs-sm);font-weight:var(--fw-regular);line-height:var(--lh-reading);color:var(--ink);background:var(--sheet)}
 #editor:focus-visible{outline:none}
+/* Empty line prompt and the "/" menu. The prompt sits over the editor, never inside the document. */
+.slash-hint{position:absolute;pointer-events:none;font-family:var(--serif);font-size:var(--fs-sm);color:var(--ink-2);white-space:nowrap}
+.slash-hint[hidden]{display:none}
+.slash-menu{position:fixed;right:auto;width:min(360px, calc(100vw - 2 * var(--sp-4)));overflow-y:auto}
+.slash-menu > .slash-row{display:grid;grid-template-columns:minmax(0,1fr) 64px 104px;column-gap:var(--sp-2);align-items:center;flex:none;width:100%;min-height:var(--h-control);padding:0 var(--sp-3);text-align:left;font-size:var(--fs-xs);font-weight:var(--fw-regular);color:var(--ink)}
+.slash-menu > .slash-row[aria-selected="true"]{background:var(--hover)}
+.slash-menu > .slash-head{color:var(--ink-2)}
+.slash-menu > [hidden]{display:none}
+.slash-k{justify-self:end;font-weight:var(--fw-regular);color:var(--ink-2);white-space:nowrap}
+.slash-wide{grid-column:2 / 4}
 #editor h1{margin:.8em 0 .35em;font-family:var(--sans);font-size:var(--fs-2xl);font-weight:var(--fw-strong);line-height:var(--lh-tight)}
 #editor h2, #editor h3, #editor h4{margin:.8em 0 .3em;font-family:var(--sans);font-size:var(--fs-lg);font-weight:var(--fw-strong);line-height:var(--lh-heading)}
 #editor p{margin-bottom:.75em}
@@ -535,6 +537,9 @@ h2.canvas-title{flex-shrink:0}
 .canvas-foot b{font-weight:var(--fw-strong);color:var(--ink)}
 .canvas-foot > span{white-space:nowrap}
 .canvas-foot .btn{margin-left:calc(-1 * var(--sp-2))}
+.canvas-foot .foot-edit{margin:0 calc(-1 * var(--sp-2)) 0 auto}
+.canvas-foot .foot-edit .btn{margin-left:0}
+.canvas-foot .foot-edit[hidden]{display:none}
 .canvas-foot #f-file{flex:1 1 96px;min-width:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .canvas.is-empty .foot-stat{display:none}
 #ver-btn{gap:var(--sp-1)}
@@ -753,6 +758,8 @@ h2.canvas-title{flex-shrink:0}
 .fwo-item{border-top:var(--w-hair) solid var(--rule)}
 /* an open framework's header row (chevron, name, "0 of 59 rated") sticks to the top while its items scroll */
 .fwo-item.open > .fwo-hdr{position:sticky;top:0;z-index:var(--z-sticky);background:var(--sheet);border-radius:0;box-shadow:0 1px 0 var(--rule)}
+/* in a card it pins above the body's top padding, flush under the card header, so no text shows between them */
+.mod-body .fwo-item.open > .fwo-hdr{top:calc(-1 * var(--sp-3))}
 /* the hover tint bleeds the same distance past the text on both sides, so the chevron lines up
    with the group label above and the count with "1 framework" (same pattern as the issue rows) */
 .fwo-hdr{display:grid;grid-template-columns:4ch minmax(0,1fr) auto;column-gap:var(--sp-3);align-items:baseline;max-width:none;margin:0 calc(-1 * min(var(--sp-2), var(--pad-r, var(--sp-2)))) 0 calc(-1 * var(--sp-2));padding:var(--sp-2) min(var(--sp-2), var(--pad-r, var(--sp-2))) var(--sp-2) var(--sp-2);cursor:pointer;user-select:none;border-radius:var(--radius-control)}
@@ -1145,7 +1152,7 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
 <body>
 <script>
 // Grammarly is off on every text field by default: its underlines pile on top of PRISM's own
-// flags. "Allow Grammarly" in the editor toolbar turns it back on (remembered in this browser).
+// flags. "Allow Grammarly" under the editor turns it back on (remembered in this browser).
 // These are the attributes Grammarly's extension checks; fields added later (the New lines in
 // Plain language, checklists) follow the setting as they appear.
 (function(){
@@ -1397,33 +1404,27 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
       <div id="fh-list"></div>
     </div>
 
-    <!-- ── EDITOR TOOLBAR ── -->
-    <div class="etb row row-wrap gap-tight no-shrink" id="etb" role="toolbar" aria-label="Formatting">
-      <button type="button" class="btn btn-quiet btn-icon" onclick="exec('undo')" title="Undo (Ctrl/⌘+Z)" aria-label="Undo">↶</button>
-      <button type="button" class="btn btn-quiet btn-icon" onclick="exec('redo')" title="Redo (Ctrl/⌘+Shift+Z)" aria-label="Redo">↷</button>
-      <span class="etb-sep"></span>
-      <select class="etb-sel" id="etb-block" onchange="exec('formatBlock', this.value); this.selectedIndex=0" title="Paragraph style" aria-label="Paragraph style">
-        <option value="">Style…</option>
-        <option value="h1">Title (H1)</option>
-        <option value="h2">Heading (H2)</option>
-        <option value="h3">Subheading (H3)</option>
-        <option value="p">Body text</option>
-      </select>
-      <span class="etb-sep"></span>
-      <button type="button" class="btn btn-quiet btn-icon etb-bold" onclick="exec('bold')" title="Bold (Ctrl/⌘+B)" aria-label="Bold">B</button>
-      <button type="button" class="btn btn-quiet btn-icon etb-ital" onclick="exec('italic')" title="Italic (Ctrl/⌘+I)" aria-label="Italic">𝘐</button>
-      <span class="etb-sep"></span>
-      <button type="button" class="btn btn-quiet" onclick="exec('insertUnorderedList')" title="Bulleted list" aria-label="Bulleted list">• —</button>
-      <button type="button" class="btn btn-quiet" onclick="exec('insertOrderedList')" title="Numbered list" aria-label="Numbered list">1. —</button>
-      <span class="etb-flex"></span>
-      <label class="etb-check row row-inline gap-tight" title="Grammarly is off here by default, so its underlines don’t cover PRISM’s highlights. Tick to let it check your text. If it doesn’t appear, click into the text or refresh."><input type="checkbox" id="allow-grammarly"> Allow Grammarly</label>
-    </div>
-
     <div id="doc-warn" class="doc-warn row row-top no-shrink" role="status" style="display:none"></div>
 
     <div class="canvas-body" id="canvas-body">
       <!-- TEXT MODE -->
       <div id="editor" contenteditable="true" spellcheck="false" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" role="textbox" aria-multiline="true" aria-label="Material text"></div>
+      <div class="slash-hint" id="slash-hint" aria-hidden="true" hidden>Type / for commands</div>
+      <div class="pop menu slash-menu" id="slash-menu" role="listbox" aria-label="Editor commands" hidden>
+          <div class="slash-row slash-head" data-group="block" role="presentation"><span>Turn line into</span><span class="slash-k slash-wide">Type, then space</span></div>
+          <button type="button" class="btn btn-quiet slash-row" role="option" tabindex="-1" id="slash-h1" data-slash="h1" data-words="title h1"><span>Title</span><span class="slash-k slash-wide">#</span></button>
+          <button type="button" class="btn btn-quiet slash-row" role="option" tabindex="-1" id="slash-h2" data-slash="h2" data-words="heading h2"><span>Heading</span><span class="slash-k slash-wide">##</span></button>
+          <button type="button" class="btn btn-quiet slash-row" role="option" tabindex="-1" id="slash-h3" data-slash="h3" data-words="subheading h3"><span>Subheading</span><span class="slash-k slash-wide">###</span></button>
+          <button type="button" class="btn btn-quiet slash-row" role="option" tabindex="-1" id="slash-ol" data-slash="ol" data-words="numbered list ol"><span>Numbered list</span><span class="slash-k slash-wide">1.</span></button>
+          <button type="button" class="btn btn-quiet slash-row" role="option" tabindex="-1" id="slash-ul" data-slash="ul" data-words="bulleted list ul"><span>Bulleted list</span><span class="slash-k slash-wide">*</span></button>
+          <button type="button" class="btn btn-quiet slash-row" role="option" tabindex="-1" id="slash-p" data-slash="p" data-words="body text paragraph"><span>Body text</span></button>
+          <div class="menu-sep" data-group="both" role="presentation"></div>
+          <div class="slash-row slash-head" data-group="key" role="presentation"><span>Keyboard</span><span class="slash-k">Mac</span><span class="slash-k">Windows</span></div>
+          <button type="button" class="btn btn-quiet slash-row" role="option" tabindex="-1" id="slash-bold" data-slash="bold" data-words="bold"><span>Bold</span><span class="slash-k">⌘ B</span><span class="slash-k">Ctrl B</span></button>
+          <button type="button" class="btn btn-quiet slash-row" role="option" tabindex="-1" id="slash-italic" data-slash="italic" data-words="italic"><span>Italic</span><span class="slash-k">⌘ I</span><span class="slash-k">Ctrl I</span></button>
+          <div class="slash-row" data-group="info" role="presentation"><span>Undo</span><span class="slash-k">⌘ Z</span><span class="slash-k">Ctrl Z</span></div>
+          <div class="slash-row" data-group="info" role="presentation"><span>Redo</span><span class="slash-k">⇧ ⌘ Z</span><span class="slash-k">Ctrl Shift Z</span></div>
+      </div>
 
       <!-- VISUAL MODE (image / poster / data-vis / PDF) -->
       <div id="visual-mode" style="display:none">
@@ -1511,6 +1512,11 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
       <span class="foot-stat foot-avg"><b id="f-avg">0</b> words per sentence</span>
       <button type="button" class="btn btn-quiet" id="ver-btn" onclick="toggleVersions()" aria-controls="ver-panel" aria-expanded="false" title="Open History: saved versions and applied changes"><b id="f-vers">0</b> <span id="f-vers-lbl">versions</span></button>
       <span id="f-file">unsaved draft</span>
+      <span class="foot-edit row row-inline gap-tight" id="foot-edit">
+        <button type="button" class="btn btn-quiet btn-icon" onclick="exec('undo')" title="Undo (Ctrl/⌘+Z)" aria-label="Undo">↶</button>
+        <button type="button" class="btn btn-quiet btn-icon" onclick="exec('redo')" title="Redo (Ctrl/⌘+Shift+Z)" aria-label="Redo">↷</button>
+        <label class="etb-check row row-inline gap-tight" title="Grammarly is off here by default, so its underlines don’t cover PRISM’s highlights. Tick to let it check your text. If it doesn’t appear, click into the text or refresh."><input type="checkbox" id="allow-grammarly"> Allow Grammarly</label>
+      </span>
     </div>
 
     <!-- version / change log drawer: Save version and Track changes live here -->
@@ -3658,7 +3664,7 @@ function openVisual(entry){
   $('canvas').classList.add('is-visual');
   editor.style.display = 'none';
   setCanvasEmpty(false);
-  $('etb').style.display = 'none';           // formatting bar is for text, not artwork
+  $('foot-edit').hidden = true;              // undo, redo and Grammarly are for text, not artwork
   setCanvasTitle(entry.name, entry.kind);
   vmZoom = null;                             // every artwork opens fitted to the panel
   pdfDoc = null; vmImage = null;
@@ -3696,7 +3702,7 @@ function exitVisual(){
   $('vm-pager').style.display = 'none';
   setOcrState('idle');
   editor.style.display = '';
-  $('etb').style.display = '';
+  $('foot-edit').hidden = false;
   updateApplicability();                     // and leave again
 }
 
@@ -5474,17 +5480,17 @@ editor.addEventListener('input', () => markFocus(null));
 editor.addEventListener('pointerdown', () => markFocus(null));
 
 // ════════════════════════════════════════
-// EDITOR TOOLBAR
+// EDITOR COMMANDS
 // ════════════════════════════════════════
 function exec(cmd, arg){
   editor.focus();
   if(cmd === 'formatBlock' && arg) document.execCommand(cmd, false, arg.toUpperCase());
   else document.execCommand(cmd, false, arg || null);
-  syncToolbar();
   scheduleAnalysis();
 }
-// Typed list shortcuts: "1." or "1)" then space starts a numbered list, "*" or "-" then space a bulleted
-// one. Only at the start of a line. Backspace or Ctrl/⌘+Z straight after brings the typed characters back.
+// Typed shortcuts: "1." or "1)" then space starts a numbered list, "*" or "-" then space a bulleted one,
+// "#", "##" or "###" then space a title, heading or subheading. Only at the start of a line. Backspace or
+// Ctrl/⌘+Z straight after brings the typed characters back. Backspace at the start of a heading makes it body text.
 let autoList = 0;   // 1 while converting, 2 just converted (the next Backspace or undo reverts it)
 editor.addEventListener('input', e => {
   if(autoList === 1) return;
@@ -5492,10 +5498,12 @@ editor.addEventListener('input', e => {
   if(e.inputType !== 'insertText' || !/[  ]$/.test(e.data || '') || e.isComposing) return;
   const sel = getSelection(), node = sel.anchorNode;
   if(!sel.isCollapsed || !node || node.nodeType !== 3) return;
-  const m = /^(1[.)]|[*-])[ \u00a0]$/.exec(node.data.slice(0, sel.anchorOffset));
+  const m = /^(1[.)]|[*-]|#{1,3})[ \u00a0]$/.exec(node.data.slice(0, sel.anchorOffset));
   if(!m) return;
+  const level = m[1][0] === '#' ? m[1].length : 0;
   for(let n = node; n && n !== editor; n = n.parentNode){
-    if(n.nodeType === 1 && /^(LI|H[1-6]|TD|TH|PRE)$/.test(n.tagName)) return;
+    if(n.nodeType === 1 && /^(LI|TD|TH|PRE)$/.test(n.tagName)) return;
+    if(n.nodeType === 1 && /^H[1-6]$/.test(n.tagName)){ if(level) break; return; }   // "#" can change a heading's level
     const before = n.previousSibling;
     if(before && before.nodeName !== 'BR') { if(n.nodeType === 1 && /^(P|DIV)$/.test(n.tagName)) break; return; }
     if(before) break;
@@ -5505,7 +5513,8 @@ editor.addEventListener('input', e => {
   sel.removeAllRanges(); sel.addRange(r);
   autoList = 1;
   document.execCommand('delete');
-  exec(/\d/.test(m[1]) ? 'insertOrderedList' : 'insertUnorderedList');
+  if(level) exec('formatBlock', 'h' + level);
+  else exec(/\d/.test(m[1]) ? 'insertOrderedList' : 'insertUnorderedList');
   autoList = 2;
 });
 editor.addEventListener('keydown', e => {
@@ -5518,21 +5527,153 @@ editor.addEventListener('keydown', e => {
   document.execCommand('undo'); document.execCommand('undo');   // the list, then the removed marker
   autoList = 0;
   const sel = getSelection(); if(!sel.isCollapsed) sel.collapseToEnd();
-  syncToolbar(); scheduleAnalysis();
+  scheduleAnalysis();
 });
 editor.addEventListener('pointerdown', () => { autoList = 0; });
+editor.addEventListener('keydown', e => {
+  if(e.key !== 'Backspace' || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+  const sel = getSelection();
+  if(!sel.isCollapsed || !sel.anchorNode) return;
+  const at = sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement;
+  const h = at && at.closest('h1,h2,h3,h4,h5,h6');
+  if(!h || !editor.contains(h)) return;
+  const r = document.createRange();
+  r.setStart(h, 0); r.setEnd(sel.anchorNode, sel.anchorOffset);
+  if(r.toString()) return;
+  e.preventDefault();
+  exec('formatBlock', 'p');
+});
+// ── Empty-line prompt and the "/" menu ──
+// "Type / for commands" shows on the empty line the cursor is on. "/" typed at the start of a line opens
+// the menu; typing filters it, arrows and Enter (or a click) choose, Esc closes it and keeps the "/".
+const slashHint = $('slash-hint'), slashMenu = $('slash-menu');
+document.body.appendChild(slashMenu);   // fixed to the window, so the editor's scroll box can't clip it
+let slash = null;                       // { node } while a "/" command is being typed
+let slashOn = 0;                        // highlighted choice
+const slashItems = () => [...slashMenu.querySelectorAll('[data-slash]')].filter(b => !b.hidden);
+// The line the cursor is on: its block, or the editor itself. null inside lists and tables.
+function caretBlock(){
+  const sel = getSelection();
+  if(!sel.rangeCount || !sel.isCollapsed || !editor.contains(sel.anchorNode)) return null;
+  for(let n = sel.anchorNode; n && n !== editor; n = n.parentNode){
+    if(n.nodeType !== 1) continue;
+    if(/^(LI|TD|TH|PRE)$/.test(n.tagName)) return null;
+    if(/^(P|DIV|H[1-6]|BLOCKQUOTE)$/.test(n.tagName)) return n;
+  }
+  return editor;
+}
+function updateSlashHint(){
+  const b = document.activeElement === editor && !slash ? caretBlock() : null;
+  const empty = b && !b.textContent && !b.querySelector('img,table,ul,ol,hr') &&
+    (b !== editor || [...editor.children].every(c => c.tagName === 'BR'));
+  slashHint.hidden = !empty;
+  if(!empty) return;
+  const box = $('canvas-body'), o = box.getBoundingClientRect(), r = b.getBoundingClientRect(), cs = getComputedStyle(b);
+  slashHint.style.left = (r.left + parseFloat(cs.paddingLeft) - o.left + box.scrollLeft) + 'px';
+  slashHint.style.top = (r.top + parseFloat(cs.paddingTop) - o.top + box.scrollTop) + 'px';
+  slashHint.style.lineHeight = cs.lineHeight;
+}
+function closeSlash(){
+  if(!slash) return;
+  slash = null;
+  slashMenu.hidden = true;
+  editor.removeAttribute('aria-controls'); editor.removeAttribute('aria-activedescendant');
+  updateSlashHint();
+}
+function slashQuery(){
+  const sel = getSelection();
+  if(!slash || !sel.isCollapsed || sel.anchorNode !== slash.node) return null;
+  const t = slash.node.data.slice(0, sel.anchorOffset);
+  return t[0] === '/' && !/^\/\s/.test(t) && t.length < 24 ? t.slice(1).toLowerCase() : null;
+}
+function markSlash(i){
+  const items = slashItems();
+  if(!items.length) return;
+  slashOn = (i + items.length) % items.length;
+  items.forEach((b, n) => b.setAttribute('aria-selected', n === slashOn));
+  editor.setAttribute('aria-activedescendant', items[slashOn].id);
+  items[slashOn].scrollIntoView({ block:'nearest' });
+}
+function placeSlash(){
+  const r = document.createRange();
+  r.setStart(slash.node, 0); r.setEnd(slash.node, 1);
+  const c = r.getBoundingClientRect(), gap = 8;
+  slashMenu.style.maxHeight = 'none';
+  const h = slashMenu.scrollHeight + 2, below = innerHeight - c.bottom - 2 * gap, above = c.top - 2 * gap;
+  const up = h > below && above > below, max = Math.max(120, Math.min(h, up ? above : below));
+  slashMenu.style.maxHeight = max + 'px';
+  slashMenu.style.top = (up ? c.top - gap - max : c.bottom + gap) + 'px';
+  // the choices' words sit on the same edge as the line being typed
+  const first = slashItems()[0], inset = first.offsetLeft + slashMenu.clientLeft + parseFloat(getComputedStyle(first).paddingLeft);
+  slashMenu.style.left = Math.max(gap, Math.min(c.left - inset, innerWidth - slashMenu.offsetWidth - gap)) + 'px';
+}
+function renderSlash(){
+  const q = slashQuery();
+  if(q === null) return closeSlash();
+  slashMenu.querySelectorAll('[data-slash]').forEach(b => {
+    b.hidden = !!q && !b.dataset.words.split(' ').some(w => w.startsWith(q)) && !b.dataset.words.startsWith(q);
+  });
+  const items = slashItems(), shown = g => items.some(b => /^(bold|italic)$/.test(b.dataset.slash) === (g === 'key'));
+  slashMenu.querySelectorAll('[data-group]').forEach(el => {
+    const g = el.dataset.group;
+    el.hidden = g === 'info' ? !!q : g === 'both' ? !(shown('block') && shown('key')) : !shown(g);
+  });
+  slashMenu.hidden = !items.length;
+  if(!items.length) return;
+  placeSlash(); markSlash(0);
+}
+function runSlash(cmd){
+  const node = slash && slash.node, q = slashQuery();
+  if(q === null) return closeSlash();
+  editor.focus();
+  const r = document.createRange();
+  r.setStart(node, 0); r.setEnd(node, q.length + 1);
+  const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  closeSlash();
+  document.execCommand('delete');
+  if(cmd === 'bold' || cmd === 'italic') exec(cmd);
+  else if(cmd === 'ol' || cmd === 'ul'){
+    const b = caretBlock();
+    if(b && /^H[1-6]$/.test(b.tagName)) exec('formatBlock', 'p');
+    exec(cmd === 'ol' ? 'insertOrderedList' : 'insertUnorderedList');
+  }
+  else exec('formatBlock', cmd);
+  updateSlashHint();
+}
+editor.addEventListener('input', e => {
+  if(slash) renderSlash();
+  else if(e.inputType === 'insertText' && e.data === '/'){
+    const sel = getSelection(), node = sel.anchorNode;
+    if(caretBlock() && node.nodeType === 3 && sel.anchorOffset === 1 && node.data[0] === '/' &&
+       (!node.previousSibling || node.previousSibling.nodeName === 'BR')){ slash = { node }; renderSlash(); }
+  }
+  updateSlashHint();
+});
+editor.addEventListener('keydown', e => {
+  if(!slash || slashMenu.hidden || e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+  if(e.key === 'ArrowDown') markSlash(slashOn + 1);
+  else if(e.key === 'ArrowUp') markSlash(slashOn - 1);
+  else if(e.key === 'Enter' || (e.key === 'Tab' && !e.shiftKey)) runSlash(slashItems()[slashOn].dataset.slash);
+  else if(e.key === 'Escape') closeSlash();
+  else return;
+  e.preventDefault(); e.stopImmediatePropagation();
+}, true);
+slashMenu.addEventListener('pointerdown', e => e.preventDefault());   // the cursor stays in the text
+slashMenu.addEventListener('click', e => { const b = e.target.closest('[data-slash]'); if(b) runSlash(b.dataset.slash); });
+document.addEventListener('selectionchange', () => {
+  if(slash && slashQuery() === null) closeSlash();
+  updateSlashHint();
+});
+editor.addEventListener('focus', () => requestAnimationFrame(updateSlashHint));
+editor.addEventListener('blur', () => { closeSlash(); slashHint.hidden = true; });
+window.addEventListener('resize', () => { if(slash && !slashMenu.hidden) placeSlash(); updateSlashHint(); });
+document.addEventListener('scroll', e => { if(slash && !slashMenu.hidden && e.target !== slashMenu) placeSlash(); }, true);
 function addLink(){
   editor.focus();
   const sel = window.getSelection();
   if(!sel || !sel.toString().trim()){ flashHint('Select the words you want to link first'); return; }
   const url = prompt('Link to:', 'https://');
   if(url) exec('createLink', url);
-}
-function syncToolbar(){
-  try {
-    document.querySelector('.etb-bold').classList.toggle('on', document.queryCommandState('bold'));
-    document.querySelector('.etb-ital').classList.toggle('on', document.queryCommandState('italic'));
-  } catch(e){ /* queryCommandState unsupported */ }
 }
 let hintT = null;
 // Status lines: the editor toolbar in text mode; in visual mode that toolbar is hidden, so the
@@ -5544,9 +5685,6 @@ function flashHint(msg){
   clearTimeout(hintT);
   hintT = setTimeout(() => { el.textContent = ''; }, 3200);
 }
-document.addEventListener('selectionchange', () => {
-  if(document.activeElement === editor) syncToolbar();
-});
 
 // keyboard shortcuts
 document.addEventListener('keydown', e => {
@@ -5554,7 +5692,7 @@ document.addEventListener('keydown', e => {
   if(!mod) return;
   const k = e.key.toLowerCase();
   if((k === 'b' || k === 'i') && !e.shiftKey && !e.altKey){
-    // in the editor: through the same path as the toolbar, so its B and I light up at once
+    // in the editor: through exec(), so the edit is re-checked
     if(editor.contains(e.target)){ e.preventDefault(); exec(k === 'b' ? 'bold' : 'italic'); }
   }
   else if(k === 'z'){ e.preventDefault(); exec(e.shiftKey ? 'redo' : 'undo'); }

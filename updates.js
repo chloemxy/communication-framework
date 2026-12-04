@@ -5,6 +5,10 @@
    text: one plain sentence for visitors; say what changed or what was fixed.
    Bump the ?v= on this file's script tag in index.html.   date: 'YYYY-MM-DD' (newest first) */
 window.PRISM_UPDATES = [
+  { date:'2026-12-04', area:'Framework checklists', text:'Fixed text showing above the pinned framework name while you scroll a checklist.' },
+  { date:'2026-12-04', area:'Editor',           text:'The toolbar above the text is gone. Undo, redo and Allow Grammarly are now under the text.' },
+  { date:'2026-12-04', area:'Editor',           text:'Type / on a new line for a menu of headings and lists, with the keyboard shortcuts for Mac and Windows.' },
+  { date:'2026-12-04', area:'Editor',           text:'Type # and a space for a title, ## for a heading or ### for a subheading. These and the list shortcuts replace the Style menu and list buttons.' },
   { date:'2026-12-04', area:'Editor',           text:'Type 1. or * and a space to start a list, and use Ctrl or ⌘ with B or I for bold and italic.' },
   { date:'2026-12-04', area:'Score cards',      text:'Fixed reading scores breaking onto two lines, and two cards scrolling sideways.' },
   { date:'2026-12-03', area:'Walkthrough',       text:'Watch the Studio run through three steps on a sample handout: add ?demo=post to the address.' },
