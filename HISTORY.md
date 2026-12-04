@@ -4,6 +4,23 @@ Every change to the site is recorded here, newest first. Each entry names the br
 what changed, why, and where it is deployed on Vercel (pushes to a branch make a
 Preview deployment; `master` is Production).
 
+## 2026-12-04 — Frameworks list: ticked rows are easier to read
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-04 (Production)
+
+- Ticked rows use a neutral fill with a blue bar on the left instead of a blue wash, which clashed with the
+  tags in dark mode. Tags in those rows use the card colour so they stay visible.
+- Contrast checked in dark and light: names 12.7:1 and 15.7:1, small text 7.8:1 and 7.2:1, tags 14:1 and 17.8:1.
+
+## 2026-12-04 — Editor: typed list shortcuts, bold and italic keys
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-04 (Production)
+
+- `1.` or `1)` then space starts a numbered list; `*` or `-` then space a bulleted one. Only at the start of a
+  line. Backspace or Ctrl/⌘+Z straight after brings the typed characters back.
+- Ctrl/⌘+B and I now go through the same command as the toolbar, so its B and I light up at once.
+- What's new line added.
+
 ## 2026-12-04 — Scores on one line, no sideways scroll in Plain language
 
 Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-04 (Production)

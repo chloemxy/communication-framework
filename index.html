@@ -41,7 +41,7 @@
 <link rel="stylesheet" href="post-demo.css?v=20261204c">
 <script src="intro.js?v=20261204b" defer></script>
 <script src="post-demo.js?v=20261204d" defer></script>
-<script src="updates.js?v=20261204b" defer></script>
+<script src="updates.js?v=20261204c" defer></script>
 <script src="drag-scroll.js?v=20261116b" defer></script>
 <script src="plan.js?v=20261203o" defer></script>
 <script src="guide.js?v=20261203i" defer></script>
@@ -326,7 +326,9 @@ body.resizing{cursor:col-resize;user-select:none}
 .fw-row:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:-2px;border-radius:var(--radius-control)}
 .fw-row.sug .fwc-box{border-style:dashed}
 .fwc-sug{color:var(--ink-2);font-style:italic}
-.fw-row.match{background:var(--selected)}
+/* ticked rows: a neutral fill and a blue bar at the edge; a blue wash under the tags was hard to read in dark */
+.fw-row.match{background:var(--sheet-2);box-shadow:inset var(--sp-1) 0 0 var(--form-blue)}
+.fw-row.match .fwc-tags .tag{background:var(--sheet)}
 .fwc-box{grid-area:box;width:var(--icon-sm);height:var(--icon-sm);margin-top:calc((1lh - var(--icon-sm)) / 2);border:var(--w-hair) solid var(--control-border);border-radius:var(--radius-xs);background:var(--sheet);
   display:flex;align-items:center;justify-content:center;font-size:var(--fs-xs);font-weight:var(--fw-strong);line-height:1;color:var(--sheet)}
 .fw-row.match .fwc-box{background:var(--form-blue);border-color:var(--form-blue)}
@@ -5481,6 +5483,44 @@ function exec(cmd, arg){
   syncToolbar();
   scheduleAnalysis();
 }
+// Typed list shortcuts: "1." or "1)" then space starts a numbered list, "*" or "-" then space a bulleted
+// one. Only at the start of a line. Backspace or Ctrl/⌘+Z straight after brings the typed characters back.
+let autoList = 0;   // 1 while converting, 2 just converted (the next Backspace or undo reverts it)
+editor.addEventListener('input', e => {
+  if(autoList === 1) return;
+  autoList = 0;
+  if(e.inputType !== 'insertText' || !/[  ]$/.test(e.data || '') || e.isComposing) return;
+  const sel = getSelection(), node = sel.anchorNode;
+  if(!sel.isCollapsed || !node || node.nodeType !== 3) return;
+  const m = /^(1[.)]|[*-])[ \u00a0]$/.exec(node.data.slice(0, sel.anchorOffset));
+  if(!m) return;
+  for(let n = node; n && n !== editor; n = n.parentNode){
+    if(n.nodeType === 1 && /^(LI|H[1-6]|TD|TH|PRE)$/.test(n.tagName)) return;
+    const before = n.previousSibling;
+    if(before && before.nodeName !== 'BR') { if(n.nodeType === 1 && /^(P|DIV)$/.test(n.tagName)) break; return; }
+    if(before) break;
+  }
+  const r = document.createRange();
+  r.setStart(node, 0); r.setEnd(node, sel.anchorOffset);
+  sel.removeAllRanges(); sel.addRange(r);
+  autoList = 1;
+  document.execCommand('delete');
+  exec(/\d/.test(m[1]) ? 'insertOrderedList' : 'insertUnorderedList');
+  autoList = 2;
+});
+editor.addEventListener('keydown', e => {
+  if(autoList !== 2) return;
+  if(['Shift', 'Control', 'Meta', 'Alt'].includes(e.key)) return;
+  const undo = (e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z';
+  if(!undo && !(e.key === 'Backspace' && !e.ctrlKey && !e.metaKey)){ autoList = 0; return; }
+  e.preventDefault(); e.stopPropagation();   // not also the page-wide undo shortcut
+  autoList = 1;
+  document.execCommand('undo'); document.execCommand('undo');   // the list, then the removed marker
+  autoList = 0;
+  const sel = getSelection(); if(!sel.isCollapsed) sel.collapseToEnd();
+  syncToolbar(); scheduleAnalysis();
+});
+editor.addEventListener('pointerdown', () => { autoList = 0; });
 function addLink(){
   editor.focus();
   const sel = window.getSelection();
@@ -5513,7 +5553,11 @@ document.addEventListener('keydown', e => {
   const mod = e.metaKey || e.ctrlKey;
   if(!mod) return;
   const k = e.key.toLowerCase();
-  if(k === 'z'){ e.preventDefault(); exec(e.shiftKey ? 'redo' : 'undo'); }
+  if((k === 'b' || k === 'i') && !e.shiftKey && !e.altKey){
+    // in the editor: through the same path as the toolbar, so its B and I light up at once
+    if(editor.contains(e.target)){ e.preventDefault(); exec(k === 'b' ? 'bold' : 'italic'); }
+  }
+  else if(k === 'z'){ e.preventDefault(); exec(e.shiftKey ? 'redo' : 'undo'); }
   else if(k === 'y'){ e.preventDefault(); exec('redo'); }
   else if(k === 's'){ e.preventDefault(); saveVersion(); }
 });

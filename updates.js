@@ -5,6 +5,7 @@
    text: one plain sentence for visitors; say what changed or what was fixed.
    Bump the ?v= on this file's script tag in index.html.   date: 'YYYY-MM-DD' (newest first) */
 window.PRISM_UPDATES = [
+  { date:'2026-12-04', area:'Editor',           text:'Type 1. or * and a space to start a list, and use Ctrl or ⌘ with B or I for bold and italic.' },
   { date:'2026-12-04', area:'Score cards',      text:'Fixed reading scores breaking onto two lines, and two cards scrolling sideways.' },
   { date:'2026-12-03', area:'Walkthrough',       text:'Watch the Studio run through three steps on a sample handout: add ?demo=post to the address.' },
   { date:'2026-12-03', area:'Plan storyboard',  text:'Upload a script you already have (Word or text) and get one frame for each paragraph.' },
