@@ -33,7 +33,7 @@
 }
 </script>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="design-system.css?v=20261203c">
+<link rel="stylesheet" href="design-system.css?v=20261204a">
 <script src="site-menu.js?v=20261202j" defer></script>
 <script src="theme-switch.js?v=20261202k" defer></script>
 <script src="motion.js?v=20261203b" defer></script>
@@ -41,7 +41,7 @@
 <link rel="stylesheet" href="post-demo.css?v=20261204c">
 <script src="intro.js?v=20261204b" defer></script>
 <script src="post-demo.js?v=20261204d" defer></script>
-<script src="updates.js?v=20261204g" defer></script>
+<script src="updates.js?v=20261204f" defer></script>
 <script src="drag-scroll.js?v=20261116b" defer></script>
 <script src="plan.js?v=20261203o" defer></script>
 <script src="guide.js?v=20261203i" defer></script>
@@ -666,6 +666,7 @@ h2.canvas-title{flex-shrink:0}
    rounded block (the rewrite box sits inside it, white with a rule, so the two never clash). */
 .issue{--hang:min(var(--sp-2), var(--pad-r, var(--sp-2)));margin:0 calc(-1 * var(--hang)) 0 calc(-1 * var(--sp-2));width:calc(100% + var(--sp-2) + var(--hang));max-width:none;border-bottom:var(--w-hair) solid var(--rule);border-radius:var(--radius-control)}  /* full width plus the hang on both sides, so Fix and Apply end on the card's right edge. The right hang is never wider than the card's right padding, so the card can't scroll sideways */
 /* hovering anywhere on a flag (title, Now, New, Based on) lights the whole row */
+.issue.sel, .issue.sel:hover{background:var(--selected);box-shadow:inset 0 0 0 var(--w-mark) var(--form-blue);border-bottom-color:transparent}   /* the finding whose marked words were clicked */
 .issue:hover{background:var(--hover);border-bottom-color:transparent}
 /* Apply keeps a white face on the lit row, and its own hover is the selected tint, so it never matches the row */
 .issue .sug-btns .btn{background:var(--sheet)}
@@ -3339,6 +3340,7 @@ function analyze(){
   $('scan-applyall').hidden = !window._fixable.length;
   $('scan-fixall-n').textContent = window._fixable.length === 1 ? '1 suggested change' : window._fixable.length + ' suggested changes';
   markFlags(empty || visualOn || !plainOn() ? [] : issues);
+  queueMicrotask(paintSel);                       // the list is rebuilt below; put the selection back
   if(!issues.length){
     list.innerHTML = '<div class="mod-note">'+(empty
       ? 'Issues appear here as you write.'
@@ -4139,7 +4141,11 @@ function vmPlaceScan(){
     d.style.top = 'calc(' + (it.box.y0 * 100) + '% - 4px)';
     d.style.width = 'calc(' + ((it.box.x1 - it.box.x0) * 100) + '% + 8px)';
     d.style.height = 'calc(' + ((it.box.y1 - it.box.y0) * 100) + '% + 8px)';
-    d.onclick = () => vmScanSel(i);
+    d.onclick = () => {                                       // the box selects its line in the colour card
+      vmScanSel(i);
+      const out = $('vm-scan');
+      if(vmScan.sel === i) revealInCard(out.closest('.mod'), () => out.querySelector('.scan-row.sel'));
+    };
     const n = document.createElement('span'); n.className = 'vm-scan-n'; n.textContent = String(i + 1);
     d.appendChild(n);
     layer.appendChild(d);
@@ -5305,7 +5311,81 @@ function jumpTo(idx){
   sel.removeAllRanges(); sel.addRange(range);
   scrollDocTo(range);
   markFocus(hlMarkRanges(ix, issue, at));
+  selectIssue(idx, at);
 }
+// ── Marked text ⇄ finding ──
+// Clicking marked words (or a dotted long sentence) in the document selects their finding: the card
+// opens, scrolls into view and stays selected, and the sentence stays tinted, until a click elsewhere.
+// Kept as the check and the sentence's start, so it survives edits made inside that sentence.
+let issueSel = null;   // { lbl, at }
+function selectIssue(idx, at){
+  const issue = (window._issues||[])[idx];
+  if(!issue) return;
+  issueSel = { lbl:issue.lbl, at };
+  paintSel();
+}
+function clearSel(){ if(issueSel){ issueSel = null; paintSel(); } }
+function paintSel(){
+  const cards = $('scan-list').querySelectorAll('.issue');
+  cards.forEach(c => { c.classList.remove('sel'); c.querySelector('.issue-main').removeAttribute('aria-current'); });
+  if(HL_OK) CSS.highlights.delete('pea-sel');
+  if(!issueSel || visualOn) return;
+  const ix = hlIndex();
+  const idx = (window._issues||[]).findIndex(i => i.lbl === issueSel.lbl && ix.text.startsWith(i.src, issueSel.at));
+  if(idx < 0 || !cards[idx]){ issueSel = null; return; }
+  cards[idx].classList.add('sel');
+  cards[idx].querySelector('.issue-main').setAttribute('aria-current', 'true');
+  const r = HL_OK && hlRange(ix, issueSel.at, issueSel.at + window._issues[idx].src.length, true);
+  if(r){ const h = new Highlight(r); h.priority = -1; CSS.highlights.set('pea-sel', h); }   // under the yellow words
+}
+// The finding at a point in the document: flagged words first, then a dotted long sentence
+function issueAt(x, y){
+  const ix = hlIndex(), list = window._issues || [];
+  const under = r => r && [...r.getClientRects()].some(b => x >= b.left && x <= b.right && y >= b.top && y <= b.bottom);
+  for(const wordsPass of [true, false]){
+    for(let i = 0; i < list.length; i++){
+      const issue = list[i];
+      if(!wordsPass && !(issue.basis === 'long' && issue.sev === 'error')) continue;
+      for(let at = ix.text.indexOf(issue.src); at !== -1; at = ix.text.indexOf(issue.src, at + issue.src.length)){
+        const ranges = wordsPass ? hlMarkRanges(ix, issue, at) : [hlRange(ix, at, at + issue.src.length, true)];
+        if(ranges.some(under)) return { idx:i, at };
+      }
+    }
+  }
+  return null;
+}
+// Open a card if folded, and bring one of its findings into view inside the panels only
+function revealInCard(card, find){
+  if(!card || !card.getClientRects().length) return;          // removed from the workspace
+  const show = () => {
+    const el = find();
+    if(!el) return;
+    for(let p = el.parentElement; p && p !== document.body; p = p.parentElement){
+      if(p.scrollHeight <= p.clientHeight + 1 || !/auto|scroll/.test(getComputedStyle(p).overflowY)) continue;
+      const r = el.getBoundingClientRect(), b = p.getBoundingClientRect();
+      p.scrollBy({ top:(r.top - b.top) - Math.max(0, (b.height - r.height) / 2), behavior:'instant' });
+    }
+    const r = el.getBoundingClientRect();
+    if(r.bottom < 0 || r.top > innerHeight) el.scrollIntoView({ block:'center' });   // stacked layout
+  };
+  if(card.classList.contains('collapsed')){ toggleCollapse(card.id); setTimeout(show, 360); }
+  else show();
+}
+const revealIssue = idx => revealInCard($('mod-scan'), () => $('scan-list').querySelectorAll('.issue')[idx]);
+editor.addEventListener('click', e => {
+  if(!HL_OK || !plainOn() || !window.getSelection().isCollapsed) return;   // a drag to select text isn't a click
+  const hit = issueAt(e.clientX, e.clientY);
+  if(!hit) return;
+  selectIssue(hit.idx, hit.at);
+  revealIssue(hit.idx);
+});
+// A press anywhere outside the selected finding lets it go (a press on marked text selects again)
+document.addEventListener('pointerdown', e => {
+  if(!issueSel || (e.target.closest && e.target.closest('.issue.sel'))) return;
+  const sel = CSS.highlights && CSS.highlights.get('pea-sel');   // so is a press back into its sentence, to edit it
+  if(sel && editor.contains(e.target) && [...sel].some(r => [...r.getClientRects()].some(b => e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom))) return;
+  clearSel();
+}, true);
 // Centre a range in the document panel. Inside the panel only (scrollIntoView would also shift
 // the page, whose overflow is hidden); in the stacked layout, the panel itself comes on screen too
 function scrollDocTo(range){
