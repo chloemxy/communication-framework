@@ -21,7 +21,7 @@
   function seen(){ try { return sessionStorage.getItem(KEY) === '1'; } catch(e){ return false; } }
   function markSeen(){ try { sessionStorage.setItem(KEY, '1'); } catch(e){} }
   var forced = /[?&]intro\b/.test(location.search);
-  var auto = forced || !(seen() || location.hash || /[?&]studio\b/.test(location.search) || (history.state && history.state.view && history.state.view !== 'studio'));
+  var auto = forced || !(seen() || location.hash || /[?&](studio\b|demo=)/.test(location.search) || (history.state && history.state.view && history.state.view !== 'studio'));
 
   // The handout at each step. <mark class="f"> = flagged, <ins class="fix"> = the fix just applied.
   var STEPS = [
