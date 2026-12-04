@@ -41,7 +41,7 @@
 <link rel="stylesheet" href="post-demo.css?v=20261204c">
 <script src="intro.js?v=20261204b" defer></script>
 <script src="post-demo.js?v=20261204d" defer></script>
-<script src="updates.js?v=20261204f" defer></script>
+<script src="updates.js?v=20261204h" defer></script>
 <script src="drag-scroll.js?v=20261116b" defer></script>
 <script src="plan.js?v=20261203o" defer></script>
 <script src="guide.js?v=20261203i" defer></script>
@@ -377,7 +377,7 @@ body.resizing{cursor:col-resize;user-select:none}
 /* ── Material panel: the sheet the document sits on ── */
 .canvas{grid-column:1;grid-row:2;position:relative;min-height:0;min-width:0;display:flex;flex-direction:column;overflow:hidden;
   background:var(--sheet);border:var(--w-hair) solid var(--rule);border-radius:var(--radius-sheet)}
-.canvas-hdr{display:flex;align-items:center;flex-wrap:nowrap;gap:var(--sp-2);min-height:48px;padding:var(--sp-2) var(--sp-3) var(--sp-2) var(--inset);flex-shrink:0;overflow:hidden;
+.canvas-hdr{display:flex;align-items:center;flex-wrap:nowrap;gap:var(--sp-2);min-height:48px;padding:var(--sp-2) var(--sp-3) var(--sp-2) var(--inset);flex-shrink:0;   /* no overflow:hidden: the Export menu drops out of this row */
   background:var(--sheet);border-bottom:var(--w-hair) solid var(--rule)}
 h2.canvas-title{flex-shrink:0}
 .canvas-file{flex:0 1 auto;min-width:0;overflow:hidden;padding-left:var(--sp-2);border-left:var(--w-hair) solid var(--rule)}
@@ -7113,7 +7113,7 @@ function resetLiveOverrides(){ Object.keys(FW_LIVE).forEach(k => { if(fwManual[k
 // Picked on purpose: ticked in Frameworks, or switched on by the Brief (an untick wins)
 // In Plan storyboard nothing switches itself on: only what the plan turns on (or you tick) counts
 function fwPlanning(){ const st = $('stage'); return !!st && st.classList.contains('is-plan'); }
-function fwChosen(f){ return fwManual[f] === true; }
+function fwChosen(f){ return fwManual[f] === true || (fwManual[f] !== false && briefPicks().includes(f)); }
 // briefSuggested: what the Brief suggests that is not ticked now (you unticked it)
 function briefSuggested(){
   if(fwPlanning()) return [];
