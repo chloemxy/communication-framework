@@ -1,0 +1,22 @@
+/* ?demo=post: the walkthrough's player bar (post-demo.js). A sheet under the Studio whose border
+   lines up with the panels above and whose text sits on their text edge. */
+.pd-bar{--pd-pad:var(--sp-4);flex-shrink:0;margin:0 var(--pd-edge, 20px) var(--pd-edge, 20px);padding:var(--sp-3) var(--pd-pad);
+  background:var(--sheet);border:var(--w-hair) solid var(--rule);border-radius:var(--radius-sheet)}
+.pd-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-3)}
+/* the step buttons hang by their padding, so the first number starts on the text edge */
+.pd-steps{display:flex;flex-wrap:wrap;gap:var(--sp-1);margin-left:calc(-1 * var(--sp-3) - var(--w-hair))}
+.pd-steps .btn{gap:var(--sp-2);padding-left:var(--sp-3);padding-right:var(--sp-3)}
+.pd-steps .btn[aria-pressed="true"], .pd-steps .btn[aria-pressed="true"]:hover{background:var(--brand);border-color:var(--ink);color:var(--on-brand);font-weight:var(--fw-strong)}
+.pd-controls{display:flex;gap:var(--sp-2);margin-left:auto}
+.pd-say{margin:var(--sp-3) 0 0;font-size:var(--fs-sm);line-height:var(--lh-ui);color:var(--ink);min-height:1lh}
+/* the piece being talked about */
+.pd-spot{outline:3px solid var(--brand);outline-offset:-3px}
+#editor .pd-spot, .scan-summary.pd-spot, .scan-fixall.pd-spot{outline-offset:4px}
+/* the "apply all" row wraps, so its button is not cut off in a narrow card */
+html.demo-post .scan-fixall{flex-wrap:wrap}
+/* narrow screens: the panels' margin is smaller, and only the current step keeps its name */
+@media (max-width:900px){
+  .pd-bar{--pd-edge:var(--sp-4)}
+  .pd-steps .btn[aria-pressed="false"] .pd-t{display:none}
+  .pd-controls .btn{white-space:nowrap}
+}

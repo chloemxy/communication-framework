@@ -4,6 +4,55 @@ Every change to the site is recorded here, newest first. Each entry names the br
 what changed, why, and where it is deployed on Vercel (pushes to a branch make a
 Preview deployment; `master` is Production).
 
+## 2026-12-04 — Scores on one line, no sideways scroll in Plain language
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-04 (Production)
+
+- Readability: "84.1" and "Grade 4.3" no longer break onto two lines in a narrow card; the label beside
+  them wraps instead.
+- Plain language: the flags hung 2px wider than the card's right padding, so the card scrolled sideways.
+  The right hang now never exceeds that padding, and text and Apply buttons keep the same right edge.
+- The same 2px sideways scroll in the Framework checklists card (its row headers) is fixed the same way.
+- Measured at 1440, 1100, 800 and 375px.
+
+## 2026-12-03 — Colour and contrast card: one text edge, room around the highlight
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-04 (Production)
+
+- The card has a wider left margin (48px). Title, labels, scan lines and links share one text edge, and the
+  round line numbers hang in the margin.
+- A highlighted scan row now runs to the card edges with 16px of room on both sides. Ratios end where the words
+  "Apply" and "Apply all" end.
+- The colour swatch sits after the hex field, whose text is on the shared edge.
+- The "Select a text colour" box and colour preview share one border edge with the colour-blind buttons.
+- In a narrow card, the colour-blind buttons and the scan's Apply wrap instead of cutting or stacking words.
+- Measured at 1440, 1100, 800 and 375px.
+
+## 2026-12-03 — Self-playing walkthrough for the Vision post (`?demo=post`)
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-04 (Production)
+
+- At `/?demo=post` the real Studio runs itself through the post's three steps on the built-in blood
+  pressure sample: add a draft, say who it's for, edit and check again. A player bar under the Studio
+  has the three steps, Pause / Play / Replay, "Try it yourself" (opens `/?studio`) and one caption.
+  Any click or key in the Studio pauses it; with reduced motion it waits for Play. `&step=2` or `3`
+  opens at that step. Nothing is read from or saved to the browser's stored work.
+- New files `post-demo.js` and `post-demo.css`. In `index.html` a click on the player no longer closes
+  the Brief or Frameworks panel, and every `?demo=` page now skips the opening intro.
+- In the walkthrough only, the "suggested changes · Apply all" row wraps so the button isn't cut off.
+- 2026-12-04: where the panels' column has its own scrollbar (800px wide), the player bar's right border
+  now lines up with the panels.
+- Added a "What's new" line in `updates.js`.
+
+## 2026-12-03 — No Studio flash before the opening logo
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)
+
+- On a first visit the Studio painted for a split second before the intro covered it, because `intro.js`
+  is deferred. A small script in the head now marks the page when the intro is about to open, and
+  `intro.css` paints only the cover colour until it is up. Return visits, `?studio` and links with a hash
+  are unchanged; if `intro.js` fails to load, the Studio shows once the page has loaded.
+
 ## 2026-12-03 — More motion: things close smoothly and clicks answer back
 
 Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-03 (Production)

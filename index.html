@@ -7,7 +7,7 @@
 <script>(function(){var m=location.search.match(/[?&]demo=([a-z]+)/);if(m){document.documentElement.classList.add('demo-'+m[1]);return}var t;try{t=localStorage.getItem('pea.theme')}catch(e){}if(t!=='light')document.documentElement.setAttribute('data-theme','dark')})()</script>
 <script>try{if((JSON.parse(localStorage.getItem('prism.guide'))||{}).off)document.documentElement.classList.add('guide-off')}catch(e){}</script>
 <!-- Front door about to open (same test as intro.js): keep the Studio unpainted until the intro covers it. "load" is the way out if intro.js never runs -->
-<script>(function(){var q=location.search,s=history.state,seen=false;try{seen=sessionStorage.getItem('pea.introSeen')==='1'}catch(e){}if(/[?&]intro\b/.test(q)||!(seen||location.hash||/[?&]studio\b/.test(q)||(s&&s.view&&s.view!=='studio'))){var c=document.documentElement.classList;c.add('intro-pending');addEventListener('load',function(){c.remove('intro-pending')})}})()</script>
+<script>(function(){var q=location.search,s=history.state,seen=false;try{seen=sessionStorage.getItem('pea.introSeen')==='1'}catch(e){}if(/[?&]intro\b/.test(q)||!(seen||location.hash||/[?&](studio\b|demo=)/.test(q)||(s&&s.view&&s.view!=='studio'))){var c=document.documentElement.classList;c.add('intro-pending');addEventListener('load',function(){c.remove('intro-pending')})}})()</script>
 <title>PRISM Check — Plain Language &amp; Communication Framework Checker</title>
 <meta name="description" content="Check health writing against 14 communication frameworks, including plain language and reading level. Free, runs in your browser, your text stays private.">
 <link rel="canonical" href="https://prismcheck.org/">
@@ -38,8 +38,10 @@
 <script src="theme-switch.js?v=20261202k" defer></script>
 <script src="motion.js?v=20261203b" defer></script>
 <link rel="stylesheet" href="intro.css?v=20261204a">
-<script src="intro.js?v=20261204a" defer></script>
-<script src="updates.js?v=20261203o" defer></script>
+<link rel="stylesheet" href="post-demo.css?v=20261204c">
+<script src="intro.js?v=20261204b" defer></script>
+<script src="post-demo.js?v=20261204d" defer></script>
+<script src="updates.js?v=20261204b" defer></script>
 <script src="drag-scroll.js?v=20261116b" defer></script>
 <script src="plan.js?v=20261203o" defer></script>
 <script src="guide.js?v=20261203i" defer></script>
@@ -583,7 +585,7 @@ h2.canvas-title{flex-shrink:0}
 .mod.collapsed .mod-fold{transform:rotate(-90deg)}
 /* the scrollbar sits inside the right padding (--msbw, measured on load), so every card's text ends
    the same distance from its edge whether or not it scrolls */
-.mod-body{padding:var(--sp-3) max(2px, calc(var(--inset) - var(--msbw, 0px))) var(--sp-4) var(--inset);scrollbar-gutter:stable;overflow-y:auto;scrollbar-width:thin;min-height:96px;max-height:640px;resize:vertical;container-type:inline-size}
+.mod-body{--pad-r:max(2px, calc(var(--inset) - var(--msbw, 0px)));padding:var(--sp-3) var(--pad-r) var(--sp-4) var(--inset);scrollbar-gutter:stable;overflow-y:auto;scrollbar-width:thin;min-height:96px;max-height:640px;resize:vertical;container-type:inline-size}
 .mod-note{font-size:var(--fs-xs);font-weight:var(--fw-regular);line-height:var(--lh-ui);color:var(--ink-2)}
 .status-line{margin-bottom:var(--sp-2);font-size:var(--fs-xs);font-weight:var(--fw-strong)}
 .status-line:empty{display:none}
@@ -627,7 +629,7 @@ h2.canvas-title{flex-shrink:0}
 .meter-lbl{margin-bottom:var(--sp-1)}
 .meter-lbl + .meter-lbl, .meter-track + .meter-lbl{margin-top:var(--sp-2)}
 .meter-name{font-size:var(--fs-xs);font-weight:var(--fw-strong);color:var(--ink-2)}
-.meter-num{font-size:var(--fs-2xl);font-weight:var(--fw-strong);line-height:var(--lh-tight);color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.meter-num{flex-shrink:0;white-space:nowrap;font-size:var(--fs-2xl);font-weight:var(--fw-strong);line-height:var(--lh-tight);color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
 .meter-num small{font-size:var(--fs-xs);font-weight:var(--fw-regular);color:var(--ink-2)}
 .meter-track{position:relative;height:8px;margin:0 0 var(--sp-1);border-radius:var(--radius-xs);background:var(--meter-track)}
 .meter-fill{height:100%;width:0;border-radius:var(--radius-xs);background:var(--ink);transition:width var(--dur-slow) cubic-bezier(.4,0,.2,1)}
@@ -655,7 +657,7 @@ h2.canvas-title{flex-shrink:0}
 /* Plain-language issues: buttons that find the words in the document or on the artwork */
 /* One row = the finding plus its suggested rewrite. Hovering the finding tints the whole row as one
    rounded block (the rewrite box sits inside it, white with a rule, so the two never clash). */
-.issue{margin:0 calc(-1 * var(--sp-2));width:calc(100% + 2 * var(--sp-2));max-width:none;border-bottom:var(--w-hair) solid var(--rule);border-radius:var(--radius-control)}  /* full width plus the hang on both sides, so Fix and Apply end on the card's right edge */
+.issue{--hang:min(var(--sp-2), var(--pad-r, var(--sp-2)));margin:0 calc(-1 * var(--hang)) 0 calc(-1 * var(--sp-2));width:calc(100% + var(--sp-2) + var(--hang));max-width:none;border-bottom:var(--w-hair) solid var(--rule);border-radius:var(--radius-control)}  /* full width plus the hang on both sides, so Fix and Apply end on the card's right edge. The right hang is never wider than the card's right padding, so the card can't scroll sideways */
 /* hovering anywhere on a flag (title, Now, New, Based on) lights the whole row */
 .issue:hover{background:var(--hover);border-bottom-color:transparent}
 /* Apply keeps a white face on the lit row, and its own hover is the selected tint, so it never matches the row */
@@ -663,9 +665,9 @@ h2.canvas-title{flex-shrink:0}
 .issue .sug-btns .btn:hover{background:var(--selected);border-color:var(--form-blue);color:var(--form-blue)}
 .issue:last-child{border-bottom:none}
 .issue-main{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--sp-3);width:100%;padding:var(--sp-2);
-  }
+  padding-right:var(--hang)}
 /* Suggested rewrite: removed words struck through, new words in strong ink with a pass-green underline */
-.issue-fix{display:grid;gap:var(--sp-1);justify-items:start;padding:0 var(--sp-2) var(--sp-3)}
+.issue-fix{display:grid;gap:var(--sp-1);justify-items:start;padding:0 var(--hang) var(--sp-3) var(--sp-2)}
 .issue-fix-lbl{font-size:var(--fs-xs);font-weight:var(--fw-strong);color:var(--ink)}
 .issue-fix-txt{margin:0;font-size:var(--fs-sm);font-weight:var(--fw-regular);line-height:var(--lh-ui);color:var(--ink);overflow-wrap:anywhere}
 .issue-fix-txt del{color:var(--ink-2);text-decoration:line-through}
@@ -673,7 +675,7 @@ h2.canvas-title{flex-shrink:0}
 .issue-fix-head{display:flex;align-items:baseline;gap:var(--sp-2)}
 /* Now / New: two rows with a fixed label column; old words struck, new words underlined in pass green */
 /* no outline or fill: Now / New sit on the card's own edges */
-.sug{display:grid;gap:var(--sp-2);max-width:none;margin:0 var(--sp-2) var(--sp-3);padding:var(--sp-2) 0;border:0 !important;background:none !important;border-radius:var(--radius-control);background:var(--sheet)}
+.sug{display:grid;gap:var(--sp-2);max-width:none;margin:0 var(--hang, var(--sp-2)) var(--sp-3) var(--sp-2);padding:var(--sp-2) 0;border:0 !important;background:none !important;border-radius:var(--radius-control);background:var(--sheet)}
 .sug-row{display:grid;grid-template-columns:36px minmax(0,1fr);gap:var(--sp-2);align-items:baseline}
 .sug-k{font-size:var(--fs-xs);font-weight:var(--fw-strong);color:var(--ink-2)}
 .sug-t{margin:0;font-size:var(--fs-sm);line-height:var(--lh-ui);color:var(--ink);overflow-wrap:anywhere}
@@ -751,7 +753,7 @@ h2.canvas-title{flex-shrink:0}
 .fwo-item.open > .fwo-hdr{position:sticky;top:0;z-index:var(--z-sticky);background:var(--sheet);border-radius:0;box-shadow:0 1px 0 var(--rule)}
 /* the hover tint bleeds the same distance past the text on both sides, so the chevron lines up
    with the group label above and the count with "1 framework" (same pattern as the issue rows) */
-.fwo-hdr{display:grid;grid-template-columns:4ch minmax(0,1fr) auto;column-gap:var(--sp-3);align-items:baseline;max-width:none;margin:0 calc(-1 * var(--sp-2));padding:var(--sp-2);cursor:pointer;user-select:none;border-radius:var(--radius-control)}
+.fwo-hdr{display:grid;grid-template-columns:4ch minmax(0,1fr) auto;column-gap:var(--sp-3);align-items:baseline;max-width:none;margin:0 calc(-1 * min(var(--sp-2), var(--pad-r, var(--sp-2)))) 0 calc(-1 * var(--sp-2));padding:var(--sp-2) min(var(--sp-2), var(--pad-r, var(--sp-2))) var(--sp-2) var(--sp-2);cursor:pointer;user-select:none;border-radius:var(--radius-control)}
 .fwo-hdr:hover{background:var(--hover)}
 .fwo-hdr:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:-2px}
 /* the chevron's stroke starts on the column's left edge, like the section heading and the item numbers */
@@ -840,8 +842,8 @@ h2.canvas-title{flex-shrink:0}
 .seg.seg-grid button:last-child:nth-child(odd){grid-column:1 / -1}
 /* the colour-blind picker: one row of five equal segments (short names; the full name is the tooltip
    and the accessible name) */
-.seg.seg-row5{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));width:100%}
-.seg.seg-row5 button{min-width:0;padding-left:var(--sp-1);padding-right:var(--sp-1);white-space:nowrap;text-align:center;justify-content:center}
+.seg.seg-row5{display:flex!important;flex-wrap:wrap;width:100%}   /* one row when it fits; wraps in a narrow card rather than cutting words */
+.seg.seg-row5 button{flex:1 0 auto;padding-left:var(--sp-1);padding-right:var(--sp-1);white-space:nowrap;text-align:center;justify-content:center}
 /* Contrast check: rows divided by hairlines; only the preview box shows the picked colours */
 .vm-pair{margin-top:var(--sp-3)}
 .cr-top{padding:0 0 var(--sp-2);border-bottom:var(--w-hair) solid var(--rule)}
@@ -859,7 +861,7 @@ h2.canvas-title{flex-shrink:0}
 .cr-g-v{display:block;font-weight:var(--fw-strong);color:var(--ink-2)}
 .cr-g.pass .cr-g-v{color:var(--pass)}
 .cr-g.fail .cr-g-v{color:var(--fail)}
-.cr-prev{margin:var(--sp-2) 0 0 calc(-1 * var(--sp-3));padding:var(--sp-2) var(--sp-3);border:var(--w-hair) solid var(--rule);border-radius:var(--radius-control)}
+.cr-prev{margin:var(--sp-2) 0 0;padding:var(--sp-2) var(--sp-3);border:var(--w-hair) solid var(--rule);border-radius:var(--radius-control)}
 .cr-prev-lg{margin-bottom:var(--sp-1);font-size:var(--fs-sm);font-weight:var(--fw-strong);line-height:var(--lh-tight)}
 .cr-prev-sm{font-size:var(--fs-xs);font-weight:var(--fw-regular);line-height:var(--lh-snug)}
 .cr-prev.idle{background:var(--sheet-2);font-size:var(--fs-xs);font-weight:var(--fw-regular);text-align:center;color:var(--ink-2)}
@@ -869,17 +871,27 @@ h2.canvas-title{flex-shrink:0}
 .cr-dl{margin-top:var(--sp-2);font-size:var(--fs-xs);color:var(--ink-2)}
 .cr-fix .cr-dot{align-self:center}
 /* Contrast scan: one row per failing line; numbered boxes on the artwork match the row numbers */
-.scan-top{padding:0 0 var(--sp-2);border-bottom:var(--w-hair) solid var(--rule);font-size:var(--fs-xs);color:var(--ink)}
+.scan-top{padding-bottom:var(--sp-2);border-bottom:var(--w-hair) solid var(--rule);font-size:var(--fs-xs);color:var(--ink)}
 .scan-btn{flex-shrink:0}
-.scan-row{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:var(--sp-2);padding:var(--sp-2) 0;border-bottom:var(--w-hair) solid var(--rule);font-size:var(--fs-xs);line-height:var(--lh-snug)}
+/* The colour card has a wider left margin: its text shares one edge and the round line numbers hang in the margin.
+   Row tints and rules run to the card edges, so a highlighted row has room on both sides */
+#mod-vcolour{--card-l:var(--sp-12);--card-r:var(--sp-4)}
+#mod-vcolour > .mod-hdr, #mod-vcolour > .mod-body{padding-left:var(--card-l)}
+#mod-vcolour > .mod-body{padding-right:var(--card-r)}
+.scan-top, .scan-row{max-width:none;margin:0 calc(-1 * var(--card-r)) 0 calc(-1 * var(--card-l));padding-right:var(--card-r);padding-left:var(--card-l)}
+.scan-row{padding-top:var(--sp-3);padding-bottom:var(--sp-3);border-bottom:var(--w-hair) solid var(--rule);font-size:var(--fs-xs);line-height:var(--lh-snug)}
+.scan-main{position:relative}
+.scan-n{position:absolute;right:calc(100% + var(--sp-2));top:calc((1lh - var(--h-control-sm)) / 2)}
+.scan-fix .field-code{padding-left:var(--sp-2);padding-right:var(--sp-2);margin-left:calc(-1 * (var(--sp-2) + var(--w-hair)))}   /* the hex sits on the text edge */
 .scan-row.sel{background:var(--sheet-2)}
 .scan-line{font-weight:var(--fw-strong);color:var(--ink)}
 .scan-txt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.scan-r{flex-shrink:0;font-variant-numeric:tabular-nums}
+.scan-r{flex-shrink:0;font-variant-numeric:tabular-nums;margin-right:calc(var(--pad-control-x) + var(--w-hair))}   /* ends where the words Apply and Apply all end */
 .scan-r.bad{color:var(--fail)} .scan-r.ok{color:var(--pass)}
 .scan-pair{color:var(--ink-2);font-variant-numeric:tabular-nums}
 .scan-fix{margin-top:var(--sp-1)}
-.scan-hint{flex:1;min-width:0;color:var(--ink-2)}
+.scan-hint{flex:1 0 auto;color:var(--ink-2);white-space:nowrap}
+.scan-fix .scan-btn{margin-left:auto}
 .scan-alt{display:block;margin-top:var(--sp-1);padding:0;border:0;background:none;color:var(--ink-2);font:inherit;text-decoration:underline;cursor:pointer;text-align:left}
 .vm-scan-layer{z-index:var(--z-sticky)}
 .vm-scan-box{position:absolute;border:var(--w-mark) solid var(--fail);border-radius:var(--radius-xs);pointer-events:auto;cursor:pointer}
@@ -4147,14 +4159,14 @@ function renderScan(){
     const ratioNew = x.cur ? contrastRatio(x.side === 'fg' ? x.cur : x.fg, x.side === 'bg' ? x.cur : x.bg) : 0;
     const label = x.label.length > 34 ? x.label.slice(0, 33) + '…' : x.label;
     return '<div class="scan-row'+(vmScan.sel === i ? ' sel' : '')+(x.applied ? ' done' : '')+'">'+
-      '<button type="button" class="btn-dot '+(x.applied ? 'is-pass' : 'is-fail')+' scan-n" aria-pressed="'+(vmScan.sel === i)+'" onclick="vmScanSel('+i+')" aria-label="Show line '+(i+1)+' on the artwork">'+(i+1)+'</button>'+
       '<div class="scan-main">'+
+        '<button type="button" class="btn-dot '+(x.applied ? 'is-pass' : 'is-fail')+' scan-n" aria-pressed="'+(vmScan.sel === i)+'" onclick="vmScanSel('+i+')" aria-label="Show line '+(i+1)+' on the artwork">'+(i+1)+'</button>'+
         '<div class="scan-line row row-stretch row-between"><span class="scan-txt">'+vmEsc(label)+'</span>'+
           '<span class="scan-r '+(x.applied ? (now >= SCAN_TARGET ? 'ok' : 'bad') : 'bad')+'">'+(Math.round(now*100)/100).toFixed(2)+':1</span></div>'+
         '<div class="scan-pair">'+vmEsc(x.fg)+' on '+vmEsc(x.bg)+(x.approx ? ' · approximate, the background isn’t flat' : '')+'</div>'+
         (x.cur
-          ? '<div class="scan-fix row row-wrap"><span class="cr-dot" style="background:'+vmEsc(vmIsHex(x.cur) ? x.cur : '#ffffff')+'"></span>'+
-              '<input class="field field-code" type="text" value="'+vmEsc(x.cur)+'" maxlength="7" spellcheck="false" aria-label="Suggested '+what+' colour for line '+(i+1)+', editable" onchange="vmScanHex('+i+',this.value)">'+
+          ? '<div class="scan-fix row row-wrap"><input class="field field-code" type="text" value="'+vmEsc(x.cur)+'" maxlength="7" spellcheck="false" aria-label="Suggested '+what+' colour for line '+(i+1)+', editable" onchange="vmScanHex('+i+',this.value)">'+
+              '<span class="cr-dot" style="background:'+vmEsc(vmIsHex(x.cur) ? x.cur : '#ffffff')+'"></span>'+
               '<span class="scan-hint">'+what+' → '+(Math.round(ratioNew*100)/100).toFixed(2)+':1</span>'+
               '<button type="button" class="btn btn-secondary scan-btn" aria-pressed="'+(!!x.applied)+'" onclick="vmScanApply('+i+')">'+(x.applied ? 'Undo' : 'Apply')+'</button></div>'+
             (other ? '<button type="button" class="link-btn cr-alt scan-alt" onclick="vmScanPick('+i+',\''+other.side+'\')">or change the '+(other.side === 'fg' ? 'text' : 'background')+' to '+vmEsc(other.hex)+(other.side === 'bg' ? ' (every area this colour)' : '')+'</button>' : '')
@@ -7158,7 +7170,7 @@ function toggleFwTop(){ toggleTopPanel('fw'); }
 function toggleBriefTop(){ toggleTopPanel('brief'); }
 // capture phase, so it runs before card clicks re-render (and detach) their targets
 document.addEventListener('click', e => {
-  if(!e.target.closest('.top-bar-col') && !e.target.closest('#tip')) closeTopPanels();
+  if(!e.target.closest('.top-bar-col') && !e.target.closest('#tip') && !e.target.closest('.pd-bar')) closeTopPanels();   // .pd-bar: the ?demo=post player, so Pause keeps the open panel
 }, true);
 // Escape closes an open panel; if focus was in it (or on its toggle) it goes back to the toggle
 document.addEventListener('keydown', e => {
