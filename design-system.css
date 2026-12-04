@@ -531,6 +531,8 @@ details.disclose > summary:hover{color:var(--ink)}
 ::highlight(pea-long){text-decoration-line:underline;text-decoration-style:dotted;text-decoration-thickness:2px;text-decoration-color:var(--link-long);color:var(--ink)}
 /* Just applied: the new words, in the pass colour, for a few seconds */
 ::highlight(pea-applied){background-color:color-mix(in srgb, var(--pass) 35%, transparent);color:var(--ink);text-decoration-line:underline;text-decoration-thickness:2px;text-decoration-color:var(--pass)}
+/* The sentence of the finding that is selected: stays tinted until you click somewhere else */
+::highlight(pea-sel){background-color:color-mix(in srgb, var(--form-blue) 22%, transparent);color:var(--ink)}
 ::highlight(pea-flag-focus){background-color:var(--highlighter);color:var(--ink);text-decoration-line:underline;text-decoration-thickness:4px;text-decoration-color:var(--ink)}
 @keyframes flashSel{0%,100%{background-color:transparent}35%{background-color:var(--highlighter)}}
 .flash-sel{animation:flashSel 1.1s ease;color:var(--ink)}

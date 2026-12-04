@@ -4,6 +4,16 @@ Every change to the site is recorded here, newest first. Each entry names the br
 what changed, why, and where it is deployed on Vercel (pushes to a branch make a
 Preview deployment; `master` is Production).
 
+## 2026-12-04 — Click marked text to select its finding
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-04 (Production)
+
+- Clicking highlighted words, or a sentence with the dotted underline, now unfolds **Plain language**, scrolls to
+  the matching finding and keeps it selected, with its sentence tinted, until you click somewhere else. Typing in
+  that sentence keeps the selection. Clicking a finding in the card selects it the same way.
+- Clicking a numbered box on poster artwork now also unfolds and scrolls to its line in **Colour and contrast**.
+- Only the first 30 findings are listed, so marks beyond those do nothing.
+
 ## 2026-12-04 — Framework checklists: no text showing above the pinned name
 
 Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-04 (Production)
