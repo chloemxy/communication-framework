@@ -4,6 +4,68 @@ Every change to the site is recorded here, newest first. Each entry names the br
 what changed, why, and where it is deployed on Vercel (pushes to a branch make a
 Preview deployment; `master` is Production).
 
+## 2026-12-05 — Guided help: the screen greys out behind a tip
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-05 (Production)
+
+- When a guided help tip appears, everything greys out except the tip and the control it points at (the same grey
+  as the About dialog). The bright control still works. A click or scroll on the grey, **Got it** or Escape clears it.
+
+## 2026-12-05 — Step lists: numbers removed, finished steps say Done
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-05 (Production)
+
+- **How to check your material** and the **What to do** menu (both modes) no longer number their steps.
+  A finished step reads quieter, with **Done** at the right edge, and every step's text starts on one left edge.
+
+## 2026-12-05 — Clear asks in a PRISM box under the button
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-05 (Production)
+
+- The browser's own pop-up is replaced by a PRISM box hanging under **Clear**, right edges together. The page
+  greys out; the Clear button stays bright. Cancel has the focus; Cancel, Esc or a click outside changes nothing.
+- New `.btn-danger` button variant in `design-system.css` (shown on the components page), used for
+  "Clear everything".
+- Checked at 1440, 1100, 800 and 375px, light and dark, with no console errors.
+- Added a rule to `CLAUDE.md`: checkboxes, icons and numbers sit level with the first line of their text.
+
+## 2026-12-05 — Bigger undo and redo arrows
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-05 (Production)
+
+- The footer's undo and redo were small text characters. They are now 20px icons (`undo`, `redo`, added to
+  `icons.svg`) centred in the same 32px buttons.
+
+## 2026-12-05 — Text zoom in the Material panel
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-05 (Production)
+
+- New − / percentage / + row above a text document, with the same buttons as the artwork zoom. Steps 75% to 200%;
+  the percentage goes back to 100%. Shift + / Shift − / Shift 0 and Ctrl/⌘ + wheel work over the panel too.
+- Only the document grows. The page margins and the text's left edge stay put, and the panel widens with the page
+  up to your divider position. The size is remembered in this browser; exports are unaffected.
+- Hidden on an empty panel and on artwork, which keeps its own zoom.
+- Checked at 1700, 1440, 1100, 800 and 375px: no horizontal scroll or console errors.
+
+## 2026-12-05 — Material panel stops at the page width
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-05 (Production)
+
+- A text document no longer sits in wide empty margins: the Material panel stops growing once its page fits
+  (the 68-character column and its scrollbar, measured from the editor), and the score cards get the rest. The
+  Brief bar above follows the same width. Dragging and arrow keys stop at that width too.
+- Artwork (images, PDFs) can still take more room, and your saved divider position is kept for it.
+- Checked at 1700, 1100, 800 and 375px with no console errors.
+
+## 2026-12-04 — Framework rows stay put when ticked or unticked
+
+Branch: `refresh-and-fixes` · Local only, not pushed
+
+- Fixed: an unticked suggested framework row moved sideways. Its class `sug` also styled the fix-suggestion boxes;
+  it is now `fw-sug`.
+- The checkbox and the source-link icon are now centred on the framework name's line.
+- Measured all 12 rows, ticked and unticked, at 1440, 1100, 800 and 375px: no sideways movement.
+
 ## 2026-12-04 — Score cards: two columns at most, each scrolling on its own
 
 Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-04 (Production)

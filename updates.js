@@ -5,6 +5,9 @@
    text: one plain sentence for visitors; say what changed or what was fixed.
    Bump the ?v= on this file's script tag in index.html.   date: 'YYYY-MM-DD' (newest first) */
 window.PRISM_UPDATES = [
+  { date:'2026-12-05', area:'Editor',           text:'Make your document’s text larger or smaller with the new − and + buttons above it.' },
+  { date:'2026-12-05', area:'Editor',           text:'Wide screens no longer leave big empty margins around your text; the score cards get the extra room.' },
+  { date:'2026-12-04', area:'Frameworks',       text:'Fixed suggested framework rows shifting when ticked or unticked, and lined up each checkbox with its name.' },
   { date:'2026-12-04', area:'Score cards',      text:'Score cards now sit in two columns at most, and each column scrolls on its own.' },
   { date:'2026-12-04', area:'Frameworks',       text:'Fixed the CCI and PEMAT cards staying hidden after the Brief ticked them.' },
   { date:'2026-12-04', area:'Export',           text:'Fixed the Export menu being cut off so only “Copy text” showed.' },

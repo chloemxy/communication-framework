@@ -52,6 +52,8 @@ All text shares one left edge. Containers (card borders, fills), icons and list 
 
 Borders line up too: boxes stacked in one column (field, button under it) share one border edge, with their text on the text edge. The page header follows the same edges: the logo with the left titles, the menu icon with the right-most arrow.
 
+**Boxes and icons sit level with their words.** A checkbox, icon or number beside text is centred on the first line of that text, not on the whole block. Size the offset from the text's own line height (not `1lh` on the box, which may have a different one), and measure the two centres: within 1px.
+
 **Nothing runs into anything else.** Text, icons, arrows and dividers keep visible padding (8px between a label and its arrow). Let flex or grid lay things out rather than fixed positions, and this applies to chat mockups as well. Check at 1440, 1100, 800 and 375px wide.
 
 ## Learn from repeat requests

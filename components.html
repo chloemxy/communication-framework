@@ -8,7 +8,7 @@
 <script>(function(){var t;try{t=localStorage.getItem('pea.theme')}catch(e){}if(t!=='light')document.documentElement.setAttribute('data-theme','dark')})()</script>
 <title>Components — PRISM</title>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="design-system.css?v=20261204a">
+<link rel="stylesheet" href="design-system.css?v=20261205a">
 <script src="site-menu.js?v=20261202j" defer></script>
 <script src="theme-switch.js?v=20261202k" defer></script>
 <script src="motion.js?v=20261203b" defer></script>
@@ -121,9 +121,9 @@
 
   <section class="ds-sec" id="buttons">
     <h2>Buttons</h2>
-    <p>One component, three variants, one 32px height. One primary per region. Labels are verbs.</p>
+    <p>One component, four variants, one 32px height. One primary per region. Danger only confirms removing work. Labels are verbs.</p>
     <div class="ds-stage">
-      <div class="row row-wrap"><button class="btn btn-primary" type="button">Save</button><button class="btn btn-secondary" type="button">Export</button><button class="btn btn-quiet" type="button">Clear</button><button class="btn btn-quiet btn-icon" type="button" aria-label="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#close"/></svg></button><button class="btn btn-secondary" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#upload"/></svg>Upload</button></div>
+      <div class="row row-wrap"><button class="btn btn-primary" type="button">Save</button><button class="btn btn-secondary" type="button">Export</button><button class="btn btn-quiet" type="button">Clear</button><button class="btn btn-danger" type="button">Clear everything</button><button class="btn btn-quiet btn-icon" type="button" aria-label="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#close"/></svg></button><button class="btn btn-secondary" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="/icons.svg#upload"/></svg>Upload</button></div>
       <h3 class="ds-sub">Other button forms: .row-btn (a whole row that opens), .link-btn (reads as a link), .btn-dot (round number)</h3>
       <div class="row row-wrap gap-group"><button class="row-btn" type="button" style="padding:var(--sp-2)">Whole row opens a card</button><button class="link-btn" type="button">or change the text colour</button><button class="btn-dot is-fail" type="button" aria-label="Line 1">1</button><button class="btn-dot is-pass" type="button" aria-label="Line 2">2</button></div>
       <h3 class="ds-sub">States</h3>
