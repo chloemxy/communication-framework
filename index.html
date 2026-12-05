@@ -41,7 +41,7 @@
 <link rel="stylesheet" href="post-demo.css?v=20261204c">
 <script src="intro.js?v=20261204b" defer></script>
 <script src="post-demo.js?v=20261204d" defer></script>
-<script src="updates.js?v=20261205b" defer></script>
+<script src="updates.js?v=20261205c" defer></script>
 <script src="drag-scroll.js?v=20261116b" defer></script>
 <script src="plan.js?v=20261203o" defer></script>
 <script src="guide.js?v=20261205s" defer></script>
@@ -249,6 +249,12 @@ body.on-compass .site-page{visibility:hidden}
   gap:var(--sp-4) 0;padding:var(--sp-4) var(--sp-5) var(--sp-5)}
 
 .stage:has(.canvas.is-visual){--doc-col:calc(var(--doc-w) - 8px)}
+/* dragged past the page (.doc-wide): the panel follows the divider and the lines stretch with it */
+.stage.doc-wide{--doc-col:calc(var(--doc-w) - 8px)}
+@media (min-width:1001px){
+  .stage.doc-wide #editor{min-width:100%}
+  .stage.doc-wide .doc-zoom{padding-left:var(--dz-pad)}
+}
 
 /* Divider between the document and the score cards */
 .splitter{grid-column:2;grid-row:2;cursor:col-resize;position:relative;touch-action:none}
@@ -8141,33 +8147,40 @@ if(location.hash === "#about") openAbout();
   };
   const save = f => { try { localStorage.setItem(KEY, String(f)); } catch(e){} };
   let saved = null; try { saved = parseFloat(localStorage.getItem(KEY)); } catch(e){}
-  // the document panel stops at the page width, at the saved text size
+  // the document panel fits the page at the saved text size, until the divider is dragged past it
   let z = 1; try { z = parseFloat(localStorage.getItem(DZ_KEY)); } catch(e){}
   docZoomSet(DZ_STEPS.includes(z) ? z : 1, true);
   window.addEventListener("load", fitDocPage);
   // the page is measured in characters, so measure again whenever a font arrives
   if(document.fonts){ document.fonts.ready.then(fitDocPage); document.fonts.addEventListener("loadingdone", fitDocPage); }
-  // dragging and arrow keys stop there too, so the divider never has a dead stretch
-  const reach = frac => { const { width } = inner(), page = parseFloat(stage.style.getPropertyValue("--doc-page"));
-    return width && page && !$("canvas").classList.contains("is-visual") ? Math.min(frac, (page + 8) / width) : frac; };
+  // wide: the person dragged past the page, so the panel and its lines follow the divider. Remembered too.
+  const WIDE = "pea.docWide";
+  const setWide = on => { stage.classList.toggle("doc-wide", on); try { localStorage.setItem(WIDE, on ? "1" : "0"); } catch(e){} };
+  const move = frac => {
+    const f = set(frac), page = parseFloat(stage.style.getPropertyValue("--doc-page"));
+    if(f && page && !$("canvas").classList.contains("is-visual")) setWide(f * inner().width > page + 9);
+    return f;
+  };
+  // where the divider is now (a snug panel can be narrower than the saved share)
+  const shown = () => ($("canvas").offsetWidth + 8) / inner().width;
   sp.setAttribute("aria-valuemin", "0"); sp.setAttribute("aria-valuemax", "100");
   set(saved > 0 && saved < 1 ? saved : 0.5);
+  try { stage.classList.toggle("doc-wide", localStorage.getItem(WIDE) === "1"); } catch(e){}
   sp.addEventListener("pointerdown", e => {
     e.preventDefault(); sp.setPointerCapture(e.pointerId); sp.classList.add("dragging"); document.body.classList.add("resizing");
-    const move = ev => { const { left, width } = inner(); set(reach((ev.clientX - left - 8) / width)); };
+    const drag = ev => { const { left, width } = inner(); move((ev.clientX - left - 8) / width); };
     const up = () => { sp.releasePointerCapture(e.pointerId); sp.classList.remove("dragging"); document.body.classList.remove("resizing");
-      sp.removeEventListener("pointermove", move); sp.removeEventListener("pointerup", up);
+      sp.removeEventListener("pointermove", drag); sp.removeEventListener("pointerup", up);
       save(parseFloat(stage.style.getPropertyValue("--doc-w")) / 100); };
-    sp.addEventListener("pointermove", move); sp.addEventListener("pointerup", up);
+    sp.addEventListener("pointermove", drag); sp.addEventListener("pointerup", up);
   });
   sp.addEventListener("keydown", e => {
-    const cur = reach(parseFloat(stage.style.getPropertyValue("--doc-w")) / 100 || 0.5);
-    const step = e.shiftKey ? 0.1 : 0.02;
+    const cur = shown(), step = e.shiftKey ? 0.1 : 0.02;
     const next = e.key === "ArrowLeft" ? cur - step : e.key === "ArrowRight" ? cur + step : e.key === "Home" ? 0 : e.key === "End" ? 1 : null;
     if(next === null) return;
-    e.preventDefault(); save(set(reach(next)));
+    e.preventDefault(); save(move(next));
   });
-  sp.addEventListener("dblclick", () => save(set(0.5)));
+  sp.addEventListener("dblclick", () => { setWide(false); save(set(0.5)); });   // back to the snug fit
 })();
 
 // ── Init ──
