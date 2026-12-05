@@ -1,7 +1,8 @@
 /* Guided help: the "What to do" checklist and the next-step nudges, with one on/off setting.
  *
  * A nudge is a small bubble on the control to use next. It shows only when the visitor's own state
- * calls for it and they have paused for 8 seconds. Each fires once, at most 3 per visit; doing the
+ * calls for it and they have paused for 8 seconds. The rest of the screen greys out around that control;
+ * a click on the grey, Got it or Escape clears it. Each fires once, at most 3 per visit; doing the
  * step retires it unseen. Switching guided help back on shows them again.
  * The choice and what has been seen stay in this browser (localStorage 'prism.guide').
  * Loaded after the page's own script: it reads brief, fwManual, vmScan and friends.
@@ -13,7 +14,7 @@
   if(/\bdemo-/.test(root.className)) return;
 
   var state = read();
-  var shown = 0, pending = null, active = null, bubble = null, ringed = null, lastInput = Date.now();
+  var shown = 0, pending = null, active = null, bubble = null, scrim = null, ringed = null, lastInput = Date.now();
 
   function read(){
     var s = null;
@@ -82,7 +83,7 @@
     var r = el.getBoundingClientRect();
     var x = r.left + r.width / 2, y = r.top + r.height / 2;
     if(x < 0 || y < 0 || x > innerWidth || y > innerHeight) return false;
-    var hit = document.elementFromPoint(x, y);   // scrolled out of its panel, or covered
+    var hit = document.elementsFromPoint(x, y).filter(function(h){ return h !== scrim; })[0];   // scrolled out of its panel, or covered
     return !!hit && (el.contains(hit) || (!!bubble && bubble.contains(hit)));
   }
   // The control itself, or, when it's further down its card, the card's heading (with "Show me")
@@ -106,11 +107,13 @@
   /* ── the bubble ── */
   function close(){
     if(bubble){ bubble.remove(); bubble = null; }
+    if(scrim){ scrim.remove(); scrim = null; }
     if(ringed){ ringed.classList.remove('nudge-target'); ringed = null; }
   }
   function place(el){
     if(ringed !== el){ if(ringed) ringed.classList.remove('nudge-target'); ringed = el; }
     el.classList.add('nudge-target');             // re-added each time: cards re-draw their buttons
+    spotlight(el);
     var r = el.getBoundingClientRect(), w = bubble.offsetWidth, h = bubble.offsetHeight;
     var below = r.bottom + 12 + h <= innerHeight;
     var left = Math.max(8, Math.min(r.left, innerWidth - w - 8));
@@ -118,6 +121,24 @@
     bubble.style.top = (below ? r.bottom + 12 : r.top - h - 12) + 'px';
     bubble.classList.toggle('above', !below);
     bubble.style.setProperty('--arrow', Math.max(12, Math.min(r.left + r.width / 2 - left, w - 12)) + 'px');
+  }
+  /* ── the grey-out: the whole screen but the control the tip points at ── */
+  function spotlight(el){
+    if(!scrim){
+      scrim = document.createElement('div');
+      scrim.className = 'nudge-scrim';
+      scrim.setAttribute('aria-hidden', 'true');
+      var away = function(e){ e.stopPropagation(); note = false; dismiss(); };
+      scrim.addEventListener('click', away);
+      scrim.addEventListener('wheel', away, { passive:true });   // scrolling means "not now"
+      scrim.addEventListener('touchmove', away, { passive:true });
+      document.body.insertBefore(scrim, bubble);
+    }
+    var r = el.getBoundingClientRect(), p = 8;       // room for the control's pulsing outline
+    var x1 = (r.left - p) + 'px', y1 = (r.top - p) + 'px', x2 = (r.right + p) + 'px', y2 = (r.bottom + p) + 'px';
+    // a hole cut out of the grey: clicks inside it reach the control
+    scrim.style.clipPath = 'polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ' +
+      x1 + ' ' + y1 + ', ' + x1 + ' ' + y2 + ', ' + x2 + ' ' + y2 + ', ' + x2 + ' ' + y1 + ', ' + x1 + ' ' + y1 + ')';
   }
   function build(text, actions){
     close();

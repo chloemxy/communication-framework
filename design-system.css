@@ -247,7 +247,8 @@ h4, h5, h6{font-size:var(--fs-sm);font-weight:var(--fw-strong)}
 .sheet, .surface{background:var(--sheet);border:var(--w-hair) solid var(--rule);border-radius:var(--radius-sheet)}
 .floating{background:var(--sheet);border:var(--w-hair) solid var(--rule);border-radius:var(--radius-sheet);box-shadow:var(--shadow-float)}
 
-/* ── Button: one component, three variants, one size (32px), Caption strong ──
+/* ── Button: one component, four variants, one size (32px), Caption strong ──
+   Danger    fail-colour fill; only to confirm something that removes work and can't be undone
    Primary   ink fill; the single most important action in a region (at most one per region)
    Secondary sheet + hairline border; normal actions
    Quiet     no border or fill until hover; utility and reversible actions
@@ -265,6 +266,9 @@ h4, h5, h6{font-size:var(--fs-sm);font-weight:var(--fw-strong)}
 .btn-primary:hover{background:var(--ink-hover);border-color:var(--ink-hover);color:var(--on-ink)}
 .btn-secondary{background:var(--sheet);border-color:var(--rule);color:var(--ink)}
 .btn-secondary:hover{background:var(--hover);border-color:var(--control-border);color:var(--ink)}
+.btn-danger{background:var(--fail);border-color:var(--fail);color:var(--sheet)}
+.btn-danger:hover{filter:brightness(.92);color:var(--sheet)}
+.btn-danger:active:not(:disabled){background:var(--fail);filter:brightness(.85)}
 .btn-quiet{color:var(--ink-2)}
 .btn-quiet:hover{background:var(--hover);color:var(--ink)}
 .btn-icon{width:32px;padding:0}

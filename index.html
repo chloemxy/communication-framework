@@ -33,7 +33,7 @@
 }
 </script>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="design-system.css?v=20261204a">
+<link rel="stylesheet" href="design-system.css?v=20261205a">
 <script src="site-menu.js?v=20261202j" defer></script>
 <script src="theme-switch.js?v=20261202k" defer></script>
 <script src="motion.js?v=20261203b" defer></script>
@@ -41,10 +41,10 @@
 <link rel="stylesheet" href="post-demo.css?v=20261204c">
 <script src="intro.js?v=20261204b" defer></script>
 <script src="post-demo.js?v=20261204d" defer></script>
-<script src="updates.js?v=20261204i" defer></script>
+<script src="updates.js?v=20261205b" defer></script>
 <script src="drag-scroll.js?v=20261116b" defer></script>
 <script src="plan.js?v=20261203o" defer></script>
-<script src="guide.js?v=20261203i" defer></script>
+<script src="guide.js?v=20261205s" defer></script>
 <script src="vendor/mammoth-1.6.0/mammoth.browser.min.js"></script>
 <script src="vendor/pdfjs-3.11.174/pdf.min.js"></script>
 <style>
@@ -242,9 +242,13 @@ body.on-compass .site-page{visibility:hidden}
 .stage{flex:1;min-height:0;position:relative;overflow:hidden;display:grid;
   /* --doc-w is the document column; the divider drags it (saved per browser) */
   --doc-w:50%;
-  grid-template-columns:minmax(320px, calc(var(--doc-w) - 8px)) 16px minmax(320px, 1fr);
+  /* a text document's panel stops growing once its page fits (--doc-page, measured from the editor); artwork may use more */
+  --doc-col:min(calc(var(--doc-w) - 8px), var(--doc-page, 200vw));
+  grid-template-columns:minmax(320px, var(--doc-col)) 16px minmax(320px, 1fr);
   grid-template-rows:auto minmax(0, 1fr);
   gap:var(--sp-4) 0;padding:var(--sp-4) var(--sp-5) var(--sp-5)}
+
+.stage:has(.canvas.is-visual){--doc-col:calc(var(--doc-w) - 8px)}
 
 /* Divider between the document and the score cards */
 .splitter{grid-column:2;grid-row:2;cursor:col-resize;position:relative;touch-action:none}
@@ -256,7 +260,7 @@ body.resizing{cursor:col-resize;user-select:none}
 /* ── Brief and Frameworks bars (sheets); their panels float ── */
 .top-bars{grid-column:1 / -1;grid-row:1;position:relative;display:flex;gap:var(--sp-4);z-index:var(--z-bar)}
 .top-bar-col{min-width:0;position:relative}
-.top-bar-col:first-child{flex:0 0 calc(var(--doc-w) - 8px);min-width:320px}
+.top-bar-col:first-child{flex:0 0 var(--doc-col);min-width:320px}
 .top-bar-col:last-child{flex:1}
 .fw-topbar{display:flex;align-items:center;gap:var(--sp-3);height:52px;background:var(--sheet);border:var(--w-hair) solid var(--rule);border-radius:var(--radius-sheet);transition:border-color var(--dur-quick)}
 .fw-topbar:hover{border-color:var(--ink-2)}
@@ -324,12 +328,12 @@ body.resizing{cursor:col-resize;user-select:none}
   align-items:start;margin:0 calc(-1 * var(--inset));padding:var(--sp-2) var(--inset);border-bottom:var(--w-hair) solid var(--rule);cursor:pointer;transition:background-color var(--dur-quick)}
 .fw-row:hover{background:var(--hover)}
 .fw-row:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:-2px;border-radius:var(--radius-control)}
-.fw-row.sug .fwc-box{border-style:dashed}
+.fw-row.fw-sug .fwc-box{border-style:dashed}   /* not "sug": that class styles the fix-suggestion boxes */
 .fwc-sug{color:var(--ink-2);font-style:italic}
 /* ticked rows: a neutral fill and a blue bar at the edge; a blue wash under the tags was hard to read in dark */
 .fw-row.match{background:var(--sheet-2);box-shadow:inset var(--sp-1) 0 0 var(--form-blue)}
 .fw-row.match .fwc-tags .tag{background:var(--sheet)}
-.fwc-box{grid-area:box;width:var(--icon-sm);height:var(--icon-sm);margin-top:calc((1lh - var(--icon-sm)) / 2);border:var(--w-hair) solid var(--control-border);border-radius:var(--radius-xs);background:var(--sheet);
+.fwc-box{grid-area:box;width:var(--icon-sm);height:var(--icon-sm);margin-top:calc((var(--fs-sm) * 1.5 - var(--icon-sm)) / 2);   /* centred on the name's line */border:var(--w-hair) solid var(--control-border);border-radius:var(--radius-xs);background:var(--sheet);
   display:flex;align-items:center;justify-content:center;font-size:var(--fs-xs);font-weight:var(--fw-strong);line-height:1;color:var(--sheet)}
 .fw-row.match .fwc-box{background:var(--form-blue);border-color:var(--form-blue)}
 .fw-row.match .fwc-box::after{content:"✓"}
@@ -337,7 +341,7 @@ body.resizing{cursor:col-resize;user-select:none}
 .fw-row .name{display:block;font-size:var(--fs-sm);font-weight:var(--fw-strong);color:var(--ink)}
 .fw-row .name[data-tip]{display:inline-block;border-bottom:var(--w-hair) dotted var(--ink-2);cursor:help}
 .fw-row .name[data-tip]:hover{border-bottom-style:solid}
-.fw-src{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin:-4px 0 -4px var(--sp-1);vertical-align:middle;
+.fw-src{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin:0 0 0 var(--sp-1);vertical-align:top;
   border-radius:var(--radius-control);color:var(--ink-2)}
 .fw-src:hover{background:var(--hover);color:var(--form-blue)}
 .fw-src:focus-visible{outline:var(--w-mark) solid var(--focus-ring);outline-offset:0}
@@ -453,11 +457,14 @@ h2.canvas-title{flex-shrink:0}
 .canvas-body{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-gutter:stable;position:relative}
 .canvas-body:has(#editor:focus){outline:var(--w-mark) solid var(--focus-ring);outline-offset:-2px}
 .canvas-body.drag-over{outline:2px dashed var(--form-blue);outline-offset:-8px;border-radius:var(--radius-sheet)}
-#editor{min-height:100%;max-width:68ch;margin:0 auto;padding:var(--sp-8) var(--sp-6) var(--sp-12);outline:none;word-break:break-word;text-underline-offset:2px;
+/* Text size: same buttons as the artwork bar. The "−" sign sits on the panel's text edge; its button hangs. */
+.doc-zoom{--dz-pad:var(--sp-3);padding:var(--sp-1) var(--sp-3);padding-left:calc(max(0px, (100% - var(--doc-page, 100%)) / 2) + var(--dz-pad));   /* follows a centred page */background:var(--sheet);border-bottom:var(--w-hair) solid var(--rule)}
+/* side padding is divided by the zoom, so the page margins and the text's left edge stay put as text grows */
+#editor{zoom:var(--doc-zoom, 1);min-height:100%;max-width:68ch;margin:0 auto;padding:var(--sp-8) calc(var(--sp-6) / var(--doc-zoom, 1)) var(--sp-12);outline:none;word-break:break-word;text-underline-offset:2px;
   font-family:var(--serif);font-size:var(--fs-sm);font-weight:var(--fw-regular);line-height:var(--lh-reading);color:var(--ink);background:var(--sheet)}
 #editor:focus-visible{outline:none}
 /* Empty line prompt and the "/" menu. The prompt sits over the editor, never inside the document. */
-.slash-hint{position:absolute;pointer-events:none;font-family:var(--serif);font-size:var(--fs-sm);color:var(--ink-2);white-space:nowrap}
+.slash-hint{position:absolute;pointer-events:none;font-family:var(--serif);font-size:calc(var(--fs-sm) * var(--doc-zoom, 1));color:var(--ink-2);white-space:nowrap}
 .slash-hint[hidden]{display:none}
 .slash-menu{position:fixed;right:auto;width:min(360px, calc(100vw - 2 * var(--sp-4)));overflow-y:auto}
 .slash-menu > .slash-row{display:grid;grid-template-columns:minmax(0,1fr) 64px 104px;column-gap:var(--sp-2);align-items:center;flex:none;width:100%;min-height:var(--h-control);padding:0 var(--sp-3);text-align:left;font-size:var(--fs-xs);font-weight:var(--fw-regular);color:var(--ink)}
@@ -952,11 +959,12 @@ h2.canvas-title{flex-shrink:0}
 .guide[hidden]{display:none}
 .rail-scroll.steps-only .mod{display:none}
 .guide-title{margin-bottom:var(--sp-3);font-size:var(--fs-lg);font-weight:var(--fw-strong);color:var(--ink)}
-.guide-steps{list-style:none;margin-left:calc(-1 * var(--sp-5));border-top:var(--w-hair) solid var(--rule)}
-.guide-step{position:relative;padding:var(--sp-3) 0 var(--sp-3) var(--sp-5);border-bottom:var(--w-hair) solid var(--rule)}
-.guide-n{position:absolute;left:0;top:var(--sp-3);width:var(--sp-3);text-align:right;font-size:var(--fs-sm);font-weight:var(--fw-strong);line-height:calc(var(--fs-sm) * 1.5);color:var(--ink);font-variant-numeric:tabular-nums}
-.guide-step.done .guide-n{color:var(--pass)}
+.guide-steps{list-style:none;border-top:var(--w-hair) solid var(--rule)}
+.guide-step{padding:var(--sp-3) 0;border-bottom:var(--w-hair) solid var(--rule)}
 .guide-body{min-width:0}
+/* Steps carry no numbers: a finished one reads quieter, with Done at the right edge */
+.step-done{font-weight:var(--fw-strong);color:var(--pass)}
+.guide-step.done .guide-h > :first-child{font-weight:var(--fw-regular);color:var(--ink-2)}
 .guide-h{font-size:var(--fs-sm);font-weight:var(--fw-strong);color:var(--ink)}
 .guide-body p,.guide-private p{margin:var(--sp-1) 0 var(--sp-2);font-size:var(--fs-sm);font-weight:var(--fw-regular);color:var(--ink-2)}
 .guide-body p:last-child,.guide-private p{margin-bottom:0}
@@ -969,6 +977,15 @@ h2.canvas-title{flex-shrink:0}
 /* Clear: one button for everything, in the same place in both modes */
 .clear-top{color:var(--fail);border:var(--w-hair) solid var(--fail);background:none;font-weight:var(--fw-strong)}
 .clear-top:hover{background:var(--fail-bg)}
+/* The question before Clear: a box hanging under the button, right edges together. The page greys out
+   except the button itself (--hole, measured when it opens). */
+.clear-ask{position:fixed;inset:auto;margin:0;width:min(340px, calc(100vw - 2 * var(--sp-4)));padding:0;overflow:auto;transform-origin:top right}
+.clear-ask::backdrop{background:var(--scrim);clip-path:var(--hole, none)}
+.clear-ask-in{padding:var(--pad-card);font-size:var(--fs-sm);line-height:var(--lh-ui);color:var(--ink)}
+.clear-ask h2{margin:0 0 var(--sp-2);font-size:var(--fs-sm);font-weight:var(--fw-strong)}
+.clear-ask p{margin:0}
+.clear-ask p + p{margin-top:var(--sp-2)}
+.clear-ask-act{justify-content:flex-end;margin-top:var(--sp-4)}
 .privacy{position:relative;display:flex}
 .privacy-btn{gap:var(--sp-1)}
 .privacy-btn[aria-expanded="true"]{background:var(--hover);color:var(--ink)}
@@ -1001,11 +1018,9 @@ h2.canvas-title{flex-shrink:0}
 
 
 .steps-list{list-style:none;margin:var(--sp-2) 0 0;padding:0;border-top:var(--w-hair) solid var(--rule)}
-.steps-list li{display:grid;grid-template-columns:2ch minmax(0,1fr);column-gap:var(--sp-2);padding:var(--sp-2) 0;border-bottom:var(--w-hair) solid var(--rule);font-size:var(--fs-xs);line-height:var(--lh-ui)}
+.steps-list li{padding:var(--sp-2) 0;border-bottom:var(--w-hair) solid var(--rule);font-size:var(--fs-xs);line-height:var(--lh-ui)}
 .steps-list li:last-child{border-bottom:0;padding-bottom:0}
-.steps-list .sn{font-weight:var(--fw-strong);color:var(--ink-2);font-variant-numeric:tabular-nums}
 .steps-list .sh{font-weight:var(--fw-strong);color:var(--ink)}
-.steps-list .done .sn{color:var(--pass)}
 .steps-list .done .sh{color:var(--ink-2);font-weight:var(--fw-regular)}
 .steps-list p{margin:var(--sp-1) 0 0;color:var(--ink-2)}
 .steps-list .btn{margin-top:var(--sp-2)}
@@ -1017,6 +1032,8 @@ html.guide-off .steps{display:none}
 [data-guide-switch][aria-checked="true"] .plan-sw{background:var(--ink);border-color:var(--ink)}
 [data-guide-switch][aria-checked="true"] .plan-sw::after{background:var(--sheet);transform:translateX(12px)}
 .nudge{position:fixed;z-index:var(--z-popover);width:min(300px,calc(100vw - 16px));padding:var(--sp-3) var(--sp-4);background:var(--sheet);color:var(--ink);border:var(--w-mark) solid var(--form-blue);border-radius:var(--radius-sheet);box-shadow:var(--shadow-float);font-size:var(--fs-xs);line-height:var(--lh-ui)}
+/* the grey behind a tip (guide.js cuts the hole around the control it points at) */
+.nudge-scrim{position:fixed;inset:0;z-index:var(--z-popover);background:var(--scrim);animation:m-fade var(--dur-slow) var(--ease-out)}
 .nudge::before{content:"";position:absolute;left:var(--arrow,24px);bottom:100%;border:6px solid transparent;border-bottom-color:var(--form-blue);transform:translateX(-50%)}
 .nudge.above::before{bottom:auto;top:100%;border-bottom-color:transparent;border-top-color:var(--form-blue)}
 .nudge p{margin:0}
@@ -1025,7 +1042,7 @@ html.guide-off .steps{display:none}
 .nudge-target{outline:var(--w-mark) solid var(--form-blue);outline-offset:2px;animation:nudge-pulse 1.6s ease-in-out 3}
 @keyframes nudge-pulse{50%{outline-offset:6px}}
 @media (prefers-reduced-motion: reduce){ .nudge-target{animation:none} }
-@media print{ .nudge{display:none} }
+@media print{ .nudge, .nudge-scrim{display:none} }
 
 /* ── About dialog (floating sheet) ── */
 /* About dialog — centred in the viewport (the global margin:0 reset had cancelled <dialog>'s auto-centring) */
@@ -1096,7 +1113,8 @@ html.guide-off .steps{display:none}
   .fw-top-btn{padding-left:var(--sp-1);padding-right:var(--inset)}
   .fw-top-chips .fw-top-empty{padding-left:var(--sp-3)}
   #steps-btn{margin-left:calc(-1 * var(--sp-4))}
-  #editor{padding:var(--sp-5) var(--sp-4) var(--sp-8)}
+  #editor{padding:var(--sp-5) calc(var(--sp-4) / var(--doc-zoom, 1)) var(--sp-8)}
+  .doc-zoom{--dz-pad:var(--sp-1)}
   .canvas-foot .foot-avg{display:none}
 }
 @media (prefers-reduced-motion: reduce){
@@ -1415,6 +1433,13 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
 
     <div id="doc-warn" class="doc-warn row row-top no-shrink" role="status" style="display:none"></div>
 
+    <!-- text size for the document only (artwork has its own zoom); saved in this browser -->
+    <div class="doc-zoom row gap-tight no-shrink hide-when-empty hide-in-visual" id="doc-zoom" role="toolbar" aria-label="Text size">
+      <button type="button" class="btn btn-quiet btn-icon" id="dz-out" onclick="docZoomStep(-1)" aria-label="Smaller text (Shift −)" title="Smaller text (Shift −)">−</button>
+      <button type="button" class="btn btn-quiet vm-zoom-pct" id="dz-pct" onclick="docZoomSet(1)" title="Back to 100% (Shift 0)">100%</button>
+      <button type="button" class="btn btn-quiet btn-icon" id="dz-in" onclick="docZoomStep(1)" aria-label="Larger text (Shift +)" title="Larger text (Shift +)">+</button>
+    </div>
+
     <div class="canvas-body" id="canvas-body">
       <!-- TEXT MODE -->
       <div id="editor" contenteditable="true" spellcheck="false" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" role="textbox" aria-multiline="true" aria-label="Material text"></div>
@@ -1522,8 +1547,8 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
       <button type="button" class="btn btn-quiet" id="ver-btn" onclick="toggleVersions()" aria-controls="ver-panel" aria-expanded="false" title="Open History: saved versions and applied changes"><b id="f-vers">0</b> <span id="f-vers-lbl">versions</span></button>
       <span id="f-file">unsaved draft</span>
       <span class="foot-edit row row-inline gap-tight" id="foot-edit">
-        <button type="button" class="btn btn-quiet btn-icon" onclick="exec('undo')" title="Undo (Ctrl/⌘+Z)" aria-label="Undo">↶</button>
-        <button type="button" class="btn btn-quiet btn-icon" onclick="exec('redo')" title="Redo (Ctrl/⌘+Shift+Z)" aria-label="Redo">↷</button>
+        <button type="button" class="btn btn-quiet btn-icon" onclick="exec('undo')" title="Undo (Ctrl/⌘+Z)" aria-label="Undo"><svg class="icon icon-md" aria-hidden="true" focusable="false"><use href="/icons.svg#undo"/></svg></button>
+        <button type="button" class="btn btn-quiet btn-icon" onclick="exec('redo')" title="Redo (Ctrl/⌘+Shift+Z)" aria-label="Redo"><svg class="icon icon-md" aria-hidden="true" focusable="false"><use href="/icons.svg#redo"/></svg></button>
         <label class="etb-check row row-inline gap-tight" title="Grammarly is off here by default, so its underlines don’t cover PRISM’s highlights. Tick to let it check your text. If it doesn’t appear, click into the text or refresh."><input type="checkbox" id="allow-grammarly"> Allow Grammarly</label>
       </span>
     </div>
@@ -1556,32 +1581,28 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
     <h2 class="guide-title" id="guide-title">How to check your material</h2>
     <ol class="guide-steps">
       <li class="guide-step" id="gs-brief">
-        <span class="guide-n" aria-hidden="true" data-n="1">1</span>
         <div class="guide-body">
-          <div class="guide-h">Set your Brief<span class="sr-only guide-sr"></span></div>
+          <div class="guide-h row row-between row-baseline"><span>Set your Brief</span><span class="step-done"></span></div>
           <p>Pick who it's for and what it is.</p>
           <button type="button" class="btn btn-secondary" onclick="toggleBriefTop()">Open Brief</button>
         </div>
       </li>
       <li class="guide-step" id="gs-text">
-        <span class="guide-n" aria-hidden="true" data-n="2">2</span>
         <div class="guide-body">
-          <div class="guide-h">Add your material<span class="sr-only guide-sr"></span></div>
+          <div class="guide-h row row-between row-baseline"><span>Add your material</span><span class="step-done"></span></div>
           <p>Upload, paste or type.</p>
         </div>
       </li>
       <li class="guide-step" id="gs-fw">
-        <span class="guide-n" aria-hidden="true" data-n="3">3</span>
         <div class="guide-body">
-          <div class="guide-h">Pick your frameworks<span class="sr-only guide-sr"></span></div>
+          <div class="guide-h row row-between row-baseline"><span>Pick your frameworks</span><span class="step-done"></span></div>
           <p>Such as CCI or PEMAT.</p>
           <button type="button" class="btn btn-secondary" onclick="toggleFwTop()">Open Frameworks</button>
         </div>
       </li>
       <li class="guide-step" id="gs-review">
-        <span class="guide-n" aria-hidden="true" data-n="4">4</span>
         <div class="guide-body">
-          <div class="guide-h">Review the results<span class="sr-only guide-sr"></span></div>
+          <div class="guide-h row row-between row-baseline"><span>Review the results</span><span class="step-done"></span></div>
           <p>Scores appear here.</p>
         </div>
       </li>
@@ -1810,6 +1831,19 @@ html.demo-checks:not(.demo-ready) body{opacity:0}
 </section>
 
 <div id="tip" role="status" aria-live="polite"></div>
+
+<!-- asked before Clear wipes the workspace -->
+<dialog class="clear-ask" id="clear-ask" aria-labelledby="clear-ask-h" aria-describedby="clear-ask-p" onclick="if(event.target === this) closeClearAsk()">
+  <div class="clear-ask-in">
+    <h2 id="clear-ask-h">Clear everything?</h2>
+    <p id="clear-ask-p">This removes the material, the Brief, the frameworks you picked, your ratings and the plan. It can’t be undone.</p>
+    <p>Your saved versions stay in History.</p>
+    <div class="clear-ask-act row row-wrap">
+      <button type="button" class="btn btn-secondary" onclick="closeClearAsk()" autofocus>Cancel</button>
+      <button type="button" class="btn btn-danger" onclick="clearAllNow()">Clear everything</button>
+    </div>
+  </div>
+</dialog>
 
 <dialog class="about" id="about" aria-labelledby="about-title" aria-describedby="about-lead">
   <div class="about-hdr row gap-group">
@@ -3066,12 +3100,11 @@ function syncGuide(){
   if(g.hidden) return;
   Object.keys(done).forEach(id => {
     const el = $(id); el.classList.toggle('done', done[id]);
-    const n = el.querySelector('.guide-n'); n.textContent = done[id] ? '✓' : n.dataset.n;
-    const sr = el.querySelector('.guide-sr'); if(sr) sr.textContent = done[id] ? ' (done)' : '';
+    el.querySelector('.step-done').textContent = done[id] ? 'Done' : '';
   });
 }
 // What to do: the same four steps in the Studio row, so they stay one click away once cards fill
-// the guide's place. Done steps get a tick; the first one left is open, with its button.
+// the guide's place. Done steps say Done; the first one left is open, with its button.
 const STEPS = [
   { id:'gs-brief', h:'Set your Brief', p:'Pick who it’s for and what it is: a handout, poster, video and so on.', btn:['Open Brief', 'toggleBriefTop'] },
   { id:'gs-text', h:'Add your material', p:'Upload a file, or paste or type your text in the Material panel.' },
@@ -3098,12 +3131,12 @@ function renderSteps(done, reviewing){
   const n = steps.filter(s => s.done).length;
   $('steps-count').textContent = n + ' of ' + steps.length;
   $('steps-btn').setAttribute('aria-label', 'What to do: ' + n + ' of ' + steps.length + ' steps done');
-  list.innerHTML = steps.map((s, i) => {
+  list.innerHTML = steps.map(s => {
     const d = s.done, open = s === next;
-    return '<li' + (d ? ' class="done"' : '') + '><span class="sn" aria-hidden="true">' + (d ? '✓' : i + 1) + '</span><div>'
-      + '<div class="sh">' + s.h + (d ? '<span class="sr-only"> (done)</span>' : '') + '</div>'
+    return '<li' + (d ? ' class="done"' : '') + '>'
+      + '<div class="row row-between row-baseline"><span class="sh">' + s.h + '</span>' + (d ? '<span class="step-done">Done</span>' : '') + '</div>'
       + (open ? '<p>' + s.p + '</p>' + (s.btn ? '<button type="button" class="btn btn-secondary" onclick="toggleSteps(false);' + s.btn[1] + '">' + s.btn[0] + '</button>' : '') : '')
-      + '</div></li>';
+      + '</li>';
   }).join('');
 }
 function toggleSteps(force){
@@ -3117,8 +3150,30 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('steps-p
 
 // Clear all: a fresh workspace. The material, Brief, frameworks, ratings and plan go; the saved
 // versions in History stay. Plain language goes back to its default (on).
+function placeClearAsk(){
+  const d = $('clear-ask'), b = $('clear-top');
+  if(!d.open) return;
+  const r = b.getBoundingClientRect(), gap = 8, edge = 16, W = document.documentElement.clientWidth, H = innerHeight;
+  const top = r.bottom + gap;
+  d.style.top = top + 'px';
+  d.style.left = Math.max(edge, Math.min(r.right - d.offsetWidth, W - d.offsetWidth - edge)) + 'px';
+  d.style.maxHeight = (H - top - gap) + 'px';
+  // grey everything except a rounded hole the shape of the Clear button
+  const c = parseFloat(getComputedStyle(b).borderTopLeftRadius) || 0, arc = (x, y) => 'A' + c + ' ' + c + ' 0 0 1 ' + x + ' ' + y;
+  d.style.setProperty('--hole', "path(evenodd, 'M0 0H" + innerWidth + 'V' + H + 'H0Z' +
+    'M' + (r.left + c) + ' ' + r.top + 'H' + (r.right - c) + arc(r.right, r.top + c) + 'V' + (r.bottom - c) + arc(r.right - c, r.bottom) +
+    'H' + (r.left + c) + arc(r.left, r.bottom - c) + 'V' + (r.top + c) + arc(r.left + c, r.top) + "Z')");
+}
 function clearAll(){
-  if(!confirm('Clear everything? This removes the material, the Brief, the frameworks you picked, your ratings and the plan. It can’t be undone.\n\nYour saved versions stay in History.')) return;
+  const d = $('clear-ask');
+  if(!d.open) d.showModal();
+  placeClearAsk();
+}
+function closeClearAsk(){ $('clear-ask').close(); $('clear-top').focus(); }
+window.addEventListener('resize', placeClearAsk);
+window.addEventListener('scroll', placeClearAsk, true);
+function clearAllNow(){
+  closeClearAsk();
   clearEditor();
   Object.assign(brief, { audience:null, format:null, notes:'', reqs:{} });
   document.querySelectorAll('#seg-aud button, #seg-fmt button').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
@@ -4358,6 +4413,31 @@ function warnBanner(html){
   w.style.display = 'flex';
 }
 
+// ── Document text zoom ──
+// Only the page in the Material panel grows or shrinks; the cards keep their size. Exports are unaffected.
+const DZ_STEPS = [0.75, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2], DZ_KEY = 'pea.docZoom';
+var docZoom = 1;
+// the widest a text document's panel gets: the editor's page at this zoom, its scrollbar space and the panel's hairlines
+function fitDocPage(){
+  const page = parseFloat(getComputedStyle($('editor')).maxWidth) * docZoom, body = $('canvas-body');
+  if(page) $('stage').style.setProperty('--doc-page', Math.ceil(page + body.offsetWidth - body.clientWidth + 2) + 'px');
+}
+function docZoomSet(z, quiet){
+  docZoom = z;
+  $('canvas').style.setProperty('--doc-zoom', z);
+  const pct = Math.round(z * 100) + '%';
+  $('dz-pct').textContent = pct;
+  $('dz-pct').setAttribute('aria-label', 'Text size ' + pct + ', back to 100%');
+  $('dz-out').disabled = z <= DZ_STEPS[0];
+  $('dz-in').disabled = z >= DZ_STEPS[DZ_STEPS.length - 1];
+  fitDocPage();
+  if(!quiet){ try { localStorage.setItem(DZ_KEY, String(z)); } catch(e){} updateSlashHint(); }
+}
+function docZoomStep(dir){
+  const next = dir > 0 ? DZ_STEPS.find(z => z > docZoom) : DZ_STEPS.slice().reverse().find(z => z < docZoom);
+  if(next) docZoomSet(next);
+}
+
 // ── Artwork zoom and pan ──
 // vmZoom null = fit to the panel (the default); otherwise a scale where 1 (100%) = the artwork's drawn pixel size.
 // Only the canvas's CSS size changes, so colour-blind simulation and palette sampling keep reading the same pixels.
@@ -4456,15 +4536,16 @@ function vmZoomFit(){ vmZoom = null; vmApplyZoom(); }
   if(window.ResizeObserver) new ResizeObserver(() => { if(visualOn) vmApplyZoom(); }).observe(box);
   else window.addEventListener('resize', () => { if(visualOn) vmApplyZoom(); });
 
-  // Keyboard zoom for the whole Material panel: Shift + = / Shift + + in, Shift + - out, Shift + 0 fits,
-  // numpad + / - too. Active while focus is in the panel or the pointer is over it. e.code keeps it
-  // independent of the character the layout produces. Never while typing in a field.
+  // Keyboard zoom for the whole Material panel: Shift + = / Shift + + in, Shift + - out, Shift + 0 fits
+  // artwork or returns text to 100%, numpad + / - too. Active while focus is in the panel or the pointer is
+  // over it. e.code keeps it independent of the character the layout produces. Never while typing in a field.
   const panel = $('canvas');
   let pointerIn = false;
   panel.addEventListener('pointerenter', () => { pointerIn = true; });
   panel.addEventListener('pointerleave', () => { pointerIn = false; });
   document.addEventListener('keydown', e => {
-    if(!visualOn || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+    if(e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+    if(!visualOn && panel.classList.contains('is-empty')) return;
     const t = e.target;
     if(t && t.nodeType === 1 && (t.isContentEditable || t.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])'))) return;
     if(!(pointerIn || panel.contains(document.activeElement))) return;
@@ -4476,8 +4557,17 @@ function vmZoomFit(){ vmZoom = null; vmApplyZoom(); }
     else if(e.shiftKey && e.code === 'Digit0') act = 0;
     if(act === null) return;
     e.preventDefault();
-    if(act === 0) vmZoomFit(); else vmZoomStep(act);
+    if(!visualOn){ if(act === 0) docZoomSet(1); else docZoomStep(act); }
+    else if(act === 0) vmZoomFit(); else vmZoomStep(act);
   });
+  // Ctrl/⌘ + wheel (or a pinch) over the document zooms its text, as it does over artwork
+  let textWheelT = 0;
+  $('canvas-body').addEventListener('wheel', e => {
+    if(visualOn || !(e.ctrlKey || e.metaKey) || panel.classList.contains('is-empty')) return;
+    e.preventDefault();
+    const now = Date.now(); if(now - textWheelT < 120) return; textWheelT = now;
+    docZoomStep(e.deltaY < 0 ? 1 : -1);
+  }, { passive:false });
 })();
 
 // ════════════════════════════════════════
@@ -5660,9 +5750,10 @@ function updateSlashHint(){
   slashHint.hidden = !empty;
   if(!empty) return;
   const box = $('canvas-body'), o = box.getBoundingClientRect(), r = b.getBoundingClientRect(), cs = getComputedStyle(b);
-  slashHint.style.left = (r.left + parseFloat(cs.paddingLeft) - o.left + box.scrollLeft) + 'px';
-  slashHint.style.top = (r.top + parseFloat(cs.paddingTop) - o.top + box.scrollTop) + 'px';
-  slashHint.style.lineHeight = cs.lineHeight;
+  // computed padding and line height are before text zoom; the rectangles are after it
+  slashHint.style.left = (r.left + parseFloat(cs.paddingLeft) * docZoom - o.left + box.scrollLeft) + 'px';
+  slashHint.style.top = (r.top + parseFloat(cs.paddingTop) * docZoom - o.top + box.scrollTop) + 'px';
+  slashHint.style.lineHeight = parseFloat(cs.lineHeight) * docZoom + 'px';
 }
 function closeSlash(){
   if(!slash) return;
@@ -7328,7 +7419,7 @@ function fwPickRow(f){
   const out = fwOutType(f);
   // clicks and Space/Enter are handled once on the list (below), not per row
   const sug = !isSel && briefSuggested().includes(f);
-  return '<div class="fw-row' + (isSel ? ' match' : '') + (sug ? ' sug' : '') + '" role="checkbox" tabindex="0" aria-checked="' + isSel + '" data-f="' + f + '" aria-describedby="fwd-' + f + '">'
+  return '<div class="fw-row' + (isSel ? ' match' : '') + (sug ? ' fw-sug' : '') + '" role="checkbox" tabindex="0" aria-checked="' + isSel + '" data-f="' + f + '" aria-describedby="fwd-' + f + '">'
     + '<span class="fwc-box" aria-hidden="true"></span>'
     // row 1 abbreviation · row 2 full name · then what it checks
     + '<span class="fwc-main"><span class="name" data-tip="' + escapeHtml(FW_FULL[f]) + '">' + FW_LABEL[f] + '</span>' + fwSourceLink(f)
@@ -8050,22 +8141,31 @@ if(location.hash === "#about") openAbout();
   };
   const save = f => { try { localStorage.setItem(KEY, String(f)); } catch(e){} };
   let saved = null; try { saved = parseFloat(localStorage.getItem(KEY)); } catch(e){}
+  // the document panel stops at the page width, at the saved text size
+  let z = 1; try { z = parseFloat(localStorage.getItem(DZ_KEY)); } catch(e){}
+  docZoomSet(DZ_STEPS.includes(z) ? z : 1, true);
+  window.addEventListener("load", fitDocPage);
+  // the page is measured in characters, so measure again whenever a font arrives
+  if(document.fonts){ document.fonts.ready.then(fitDocPage); document.fonts.addEventListener("loadingdone", fitDocPage); }
+  // dragging and arrow keys stop there too, so the divider never has a dead stretch
+  const reach = frac => { const { width } = inner(), page = parseFloat(stage.style.getPropertyValue("--doc-page"));
+    return width && page && !$("canvas").classList.contains("is-visual") ? Math.min(frac, (page + 8) / width) : frac; };
   sp.setAttribute("aria-valuemin", "0"); sp.setAttribute("aria-valuemax", "100");
   set(saved > 0 && saved < 1 ? saved : 0.5);
   sp.addEventListener("pointerdown", e => {
     e.preventDefault(); sp.setPointerCapture(e.pointerId); sp.classList.add("dragging"); document.body.classList.add("resizing");
-    const move = ev => { const { left, width } = inner(); set((ev.clientX - left - 8) / width); };
+    const move = ev => { const { left, width } = inner(); set(reach((ev.clientX - left - 8) / width)); };
     const up = () => { sp.releasePointerCapture(e.pointerId); sp.classList.remove("dragging"); document.body.classList.remove("resizing");
       sp.removeEventListener("pointermove", move); sp.removeEventListener("pointerup", up);
       save(parseFloat(stage.style.getPropertyValue("--doc-w")) / 100); };
     sp.addEventListener("pointermove", move); sp.addEventListener("pointerup", up);
   });
   sp.addEventListener("keydown", e => {
-    const cur = parseFloat(stage.style.getPropertyValue("--doc-w")) / 100 || 0.5;
+    const cur = reach(parseFloat(stage.style.getPropertyValue("--doc-w")) / 100 || 0.5);
     const step = e.shiftKey ? 0.1 : 0.02;
     const next = e.key === "ArrowLeft" ? cur - step : e.key === "ArrowRight" ? cur + step : e.key === "Home" ? 0 : e.key === "End" ? 1 : null;
     if(next === null) return;
-    e.preventDefault(); save(set(next));
+    e.preventDefault(); save(set(reach(next)));
   });
   sp.addEventListener("dblclick", () => save(set(0.5)));
 })();
