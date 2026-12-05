@@ -59,7 +59,7 @@ Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-05 (Product
 
 ## 2026-12-04 — Framework rows stay put when ticked or unticked
 
-Branch: `refresh-and-fixes` · Local only, not pushed
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-05 (Production)
 
 - Fixed: an unticked suggested framework row moved sideways. Its class `sug` also styled the fix-suggestion boxes;
   it is now `fw-sug`.
