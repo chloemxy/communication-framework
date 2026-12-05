@@ -4,6 +4,16 @@ Every change to the site is recorded here, newest first. Each entry names the br
 what changed, why, and where it is deployed on Vercel (pushes to a branch make a
 Preview deployment; `master` is Production).
 
+## 2026-12-05 — Material panel can be dragged wider
+
+Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-05 (Production)
+
+- The divider no longer stops at the page width. Drag past it (or use the arrow keys) and the panel follows,
+  with the lines of text stretching to fill it, until the score cards reach their 340px minimum.
+- Untouched, the panel still fits the page snugly. The wider setting is remembered; double-click the divider to
+  go back to the snug fit.
+- Checked with a drag at 1440px, and at 1100, 800 and 375px: no horizontal scroll or console errors.
+
 ## 2026-12-05 — Guided help: the screen greys out behind a tip
 
 Branch: `refresh-and-fixes` · Pushed and merged to `master` 2026-12-05 (Production)

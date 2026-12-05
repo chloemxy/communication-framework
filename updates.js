@@ -5,6 +5,7 @@
    text: one plain sentence for visitors; say what changed or what was fixed.
    Bump the ?v= on this file's script tag in index.html.   date: 'YYYY-MM-DD' (newest first) */
 window.PRISM_UPDATES = [
+  { date:'2026-12-05', area:'Editor',           text:'Drag the divider as wide as you like and your text stretches to fit; double-click it to reset.' },
   { date:'2026-12-05', area:'Editor',           text:'Make your document’s text larger or smaller with the new − and + buttons above it.' },
   { date:'2026-12-05', area:'Editor',           text:'Wide screens no longer leave big empty margins around your text; the score cards get the extra room.' },
   { date:'2026-12-04', area:'Frameworks',       text:'Fixed suggested framework rows shifting when ticked or unticked, and lined up each checkbox with its name.' },
